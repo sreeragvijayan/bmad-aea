@@ -1,0 +1,91 @@
+layer: strategy
+
+elements:
+  - id: cap-customer-onboarding
+    type: Business Capability
+    name: Customer Onboarding
+    description: Taking an applicant from first contact to an open account, through any channel.
+    source: "Architecture Vision, Capabilities in scope, CAP1"
+    gap: enhanced
+    gap_note: From mostly manual handling that takes days to end-to-end digital onboarding on the phone, with branches and brokers assisting.
+  - id: cap-identity-verification
+    type: Business Capability
+    name: Identity Verification
+    description: Establishing that a customer is who they claim to be, to the standard KYC requires.
+    source: "Architecture Vision, Capabilities in scope, CAP2"
+    gap: enhanced
+    gap_note: From checks run separately and inconsistently by each line to one verification to a consistent KYC standard, done once.
+  - id: cap-customer-identity-management
+    type: Business Capability
+    name: Customer Identity Management
+    description: Keeping a customer's verified identity and KYC evidence so every line can rely on and reuse it.
+    source: "Architecture Vision, Capabilities in scope, CAP3"
+    gap: enhanced
+    gap_note: From KYC evidence held inconsistently across retail, business banking and wealth to one verified identity every line can reuse.
+
+  # Phase B: value stream and its stages
+  - id: vs-onboard-customer
+    type: Value Stream
+    name: Onboard a Customer
+    description: From an applicant starting an application to an open account, in any line and through any channel.
+    source: "Architecture Vision, Capabilities in scope, CAP1"
+  - id: vs-onboard-customer-start-application
+    type: Value Stream
+    name: Start Application
+    description: The applicant starts an application, on their phone or helped by a branch or broker.
+    source: "Architecture Vision, Goals, G1"
+    order: 1
+    gap: enhanced
+    gap_note: Applicants can start and continue end to end on their phone; branches and brokers help rather than get in the way.
+  - id: vs-onboard-customer-verify-identity
+    type: Value Stream
+    name: Verify Identity
+    description: The applicant's identity is verified to the KYC standard, or an earlier verification is reused.
+    source: "Architecture Vision, Goals, G2"
+    order: 2
+    gap: enhanced
+    gap_note: Verified once and reused across retail, business banking and wealth, with consistent KYC evidence.
+  - id: vs-onboard-customer-open-account
+    type: Value Stream
+    name: Open Account
+    description: The applicant receives an open account on the current core banking platform.
+    source: "Architecture Vision, Objectives, O1.2"
+    order: 3
+    gap: enhanced
+    gap_note: Faster than today's wait of days; target time not yet set (O1.2).
+
+relationships:
+  # Capabilities realize the objectives they enable
+  - {source: cap-customer-onboarding, type: realization, target: obj-fewer-abandonments}
+  - {source: cap-customer-onboarding, type: realization, target: obj-faster-account-opening}
+  - {source: cap-customer-onboarding, type: realization, target: obj-lower-onboarding-cost}
+  - {source: cap-customer-onboarding, type: realization, target: obj-higher-onboarding-satisfaction}
+  - {source: cap-identity-verification, type: realization, target: obj-consistent-kyc-evidence}
+  - {source: cap-identity-verification, type: realization, target: obj-verification-reused}
+  - {source: cap-customer-identity-management, type: realization, target: obj-consistent-kyc-evidence}
+  - {source: cap-customer-identity-management, type: realization, target: obj-verification-reused}
+  # Phase B: the value stream composes and sequences its stages
+  - {source: vs-onboard-customer, type: composition, target: vs-onboard-customer-start-application}
+  - {source: vs-onboard-customer, type: composition, target: vs-onboard-customer-verify-identity}
+  - {source: vs-onboard-customer, type: composition, target: vs-onboard-customer-open-account}
+  - {source: vs-onboard-customer-start-application, type: flow, target: vs-onboard-customer-verify-identity}
+  - {source: vs-onboard-customer-verify-identity, type: flow, target: vs-onboard-customer-open-account}
+  # Phase B: capabilities serve the stages they enable
+  - {source: cap-customer-onboarding, type: serving, target: vs-onboard-customer-start-application}
+  - {source: cap-identity-verification, type: serving, target: vs-onboard-customer-verify-identity}
+  - {source: cap-customer-identity-management, type: serving, target: vs-onboard-customer-verify-identity}
+  - {source: cap-customer-onboarding, type: serving, target: vs-onboard-customer-open-account}
+  # Phase B: the value stream realizes the objectives it moves
+  - {source: vs-onboard-customer, type: realization, target: obj-fewer-abandonments, basis: inferred}
+  - {source: vs-onboard-customer, type: realization, target: obj-faster-account-opening, basis: inferred}
+
+open_questions:
+  - about: cap-identity-verification
+    question: "Who owns identity verification: Risk, centrally, or Operations?"
+    owner: CEO
+  - about: cap-customer-onboarding
+    question: "Which one unit owns Customer Onboarding across retail, business banking and wealth: Operations, one of the lines, or another unit?"
+    owner: CEO
+  - about: cap-customer-identity-management
+    question: "Which unit owns the shared verified identity and KYC evidence that every line reuses: Risk, Operations, or another unit?"
+    owner: CEO

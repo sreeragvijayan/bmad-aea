@@ -1,0 +1,18 @@
+# Eval runs and test caches
+.eval-results/
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# A BMad install into a clone of this repo (installed copies, runtime, lock file)
+_bmad/
+_bmad-output/
+.claude/
+.agents/
+skills-lock.json
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,726 @@
+# TOGAF 10 Content Metamodel -> ArchiMate 3.2 rule pack for the aea module.
+#
+# Every rule has a permanent `id` (E = entity mapping, R = relationship, G = governance).
+# New rules take the next free number in their series; ids are never renumbered or reused,
+# because findings, reports and sign-offs refer to them. A wrong rule is fixed or deleted
+# in Git, not kept with a rejected status.
+#
+# `status` is one of:
+#   unverified  - not yet checked; `citation` is only a hint where to look
+#   verified    - checked against the cited specification; needs `citation` (each with spec,
+#                 edition and section), `verified_by` and `verified_on` (YYYY-MM-DD)
+#   house-rule  - aea or organisation policy adopted rather than cited; needs `verified_by`
+#                 and `verified_on`, `citation` optional
+# `aea_model.py rules --status unverified` lists what is left to check.
+#
+# Organisations tailor by copying this file and pointing modules.aea.rule_pack at the copy.
+# The checker only allows what is listed: a valid ArchiMate relationship missing here is
+# reported as "not in rule pack", and the fix is to add it.
+#
+# Audit of 2026-11-30 (Chief Architect / project owner): all rules verified or adopted; R32
+# deleted (Contract -> Business Object is metamodel inheritance, ArchiMate 3.2 8.4.2, not a
+# model-level Specialization, 5.4.1). Citations are chapter-level where the audit gave no
+# section.
+
+version: "0.3.0"
+togaf: "10"
+archimate: "3.2"
+
+layers: [strategy, motivation, business, application, technology, other]
+
+# TOGAF entity (the `type` written in the model) -> ArchiMate element and layer, or how to
+# model an entity ArchiMate has no element for (`model_as`).
+elements:
+  - id: "E01"
+    togaf: "Business Capability"
+    archimate: "Capability"
+    layer: "strategy"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "7 Strategy Elements"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E02"
+    togaf: "Value Stream"
+    archimate: "Value Stream"
+    layer: "strategy"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "7"}, {spec: "TOGAF", edition: "10", section: "Series Guide: Value Streams"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E03"
+    togaf: "Course of Action"
+    archimate: "Course of Action"
+    layer: "strategy"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "7"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E04"
+    togaf: "Stakeholder"
+    archimate: "Stakeholder"
+    layer: "motivation"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "6 Motivation Elements"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E05"
+    togaf: "Driver"
+    archimate: "Driver"
+    layer: "motivation"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "6"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E06"
+    togaf: "Goal"
+    archimate: "Goal"
+    layer: "motivation"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "6"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E07"
+    togaf: "Objective"
+    archimate: "Outcome"
+    layer: "motivation"
+    note: "TOGAF Objective is time-bound and measurable; ArchiMate Outcome with `measures` attributes per E30 preserves measurability without overloading Goal."
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "6"}, {spec: "TOGAF", edition: "10", section: "Content Metamodel: Objective"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E08"
+    togaf: "Principle"
+    archimate: "Principle"
+    layer: "motivation"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "6"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E09"
+    togaf: "Requirement"
+    archimate: "Requirement"
+    layer: "motivation"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "6"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E10"
+    togaf: "Constraint"
+    archimate: "Constraint"
+    layer: "motivation"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "6"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E11"
+    togaf: "Assessment"
+    archimate: "Assessment"
+    layer: "motivation"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "6"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E12"
+    togaf: "Organization Unit"
+    archimate: "Business Actor"
+    layer: "business"
+    note: "Shares Business Actor with Actor (E13); the model's `togaf_entity` property tells them apart."
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8 Business Layer"}, {spec: "TOGAF", edition: "10", section: "Content Metamodel: Organization Unit"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E13"
+    togaf: "Actor"
+    archimate: "Business Actor"
+    layer: "business"
+    note: "Shares Business Actor with Organization Unit (E12); the model's `togaf_entity` property tells them apart."
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E14"
+    togaf: "Role"
+    archimate: "Business Role"
+    layer: "business"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E15"
+    togaf: "Business Service"
+    archimate: "Business Service"
+    layer: "business"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E16"
+    togaf: "Function"
+    archimate: "Business Function"
+    layer: "business"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E17"
+    togaf: "Process"
+    archimate: "Business Process"
+    layer: "business"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E18"
+    togaf: "Event"
+    archimate: "Business Event"
+    layer: "business"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E19"
+    togaf: "Product"
+    archimate: "Product"
+    layer: "business"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E20"
+    togaf: "Contract"
+    archimate: "Contract"
+    layer: "business"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E21"
+    togaf: "Business Information"
+    archimate: "Business Object"
+    layer: "business"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E22"
+    togaf: "Location"
+    archimate: "Location"
+    layer: "other"
+    note: "A composite element usable with any layer; modelled in model/other.yaml."
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "4.5"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E23"
+    togaf: "Data Entity"
+    archimate: "Data Object"
+    layer: "application"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "9 Application Layer"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E24"
+    togaf: "Logical Application Component"
+    archimate: "Application Component"
+    layer: "application"
+    note: "Shares Application Component with Physical Application Component (E25); `togaf_entity` tells them apart."
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "9"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E25"
+    togaf: "Physical Application Component"
+    archimate: "Application Component"
+    layer: "application"
+    note: "Shares Application Component with Logical Application Component (E24); `togaf_entity` tells them apart."
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "9"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E26"
+    togaf: "Information System Service"
+    archimate: "Application Service"
+    layer: "application"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "9"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E27"
+    togaf: "Technology Service"
+    archimate: "Technology Service"
+    layer: "technology"
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "10 Technology Layer"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E28"
+    togaf: "Logical Technology Component"
+    archimate: "System Software"
+    layer: "technology"
+    note: "v0.1 simplified mapping; expand with Device and Communication Network in Phase D."
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "10"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E29"
+    togaf: "Physical Technology Component"
+    archimate: "Node"
+    layer: "technology"
+    note: "v0.1 simplified mapping; expand with Device and Communication Network in Phase D."
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "10"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E30"
+    togaf: "Measure"
+    model_as: "attribute `measures` on its Objective"
+    status: "house-rule"
+    citation: [{spec: "TOGAF", edition: "10", section: "Content Metamodel: Measure"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "E31"
+    togaf: "Control"
+    model_as: "Requirement or Constraint, with attribute `togaf_entity: Control`"
+    status: "house-rule"
+    citation: [{spec: "TOGAF", edition: "10", section: "Content Metamodel: Control"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+
+# Allowed relationships. `source`/`target` are ArchiMate element types or `any`; `type` may
+# list several relationship types. Conditions on an `any` rule: `same_type`, `source_layers`,
+# `source_exclude`, `target_types`.
+relationships:
+  - id: "R01"
+    source: "any"
+    type: "association"
+    target: "any"
+    note: "Allowed between any two elements; carries the `owns` label for capability ownership."
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "5 Relationships (Association)"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R02"
+    source: "any"
+    type: "specialization"
+    target: "any"
+    same_type: true
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "5 (Specialization)"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R03"
+    source: "any"
+    type: "composition"
+    target: "any"
+    same_type: true
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "5 (Composition)"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R04"
+    source: "any"
+    type: "aggregation"
+    target: "any"
+    same_type: true
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "5 (Aggregation)"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R05"
+    source: "any"
+    type: "influence"
+    target: "any"
+    source_layers: ["motivation", "strategy", "business", "application", "technology"]
+    source_exclude: ["Stakeholder"]
+    target_types: ["Driver", "Assessment", "Goal", "Outcome", "Principle", "Requirement", "Constraint"]
+    note: "Any motivation (except Stakeholder), strategy or core element may influence a motivation element other than Stakeholder."
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "5.2.3"}, {spec: "ArchiMate", edition: "3.2", section: "Appendix B"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R06"
+    source: "Capability"
+    type: "serving"
+    target: ["Value Stream"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "7"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R07"
+    source: "Capability"
+    type: "realization"
+    target: ["Course of Action", "Outcome", "Requirement"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "7"}, {spec: "ArchiMate", edition: "3.2", section: "Appendix B"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R08"
+    source: "Value Stream"
+    type: "flow"
+    target: ["Value Stream"]
+    note: "Sequences the stages of one value stream."
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "7"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R09"
+    source: "Value Stream"
+    type: "triggering"
+    target: ["Value Stream"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "7"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R10"
+    source: "Value Stream"
+    type: "realization"
+    target: ["Outcome"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "7"}, {spec: "ArchiMate", edition: "3.2", section: "Appendix B"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R11"
+    source: "Course of Action"
+    type: "realization"
+    target: ["Outcome", "Goal"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "7"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R12"
+    source: "Value Stream"
+    type: "composition"
+    target: ["Value Stream"]
+    note: "A value stream composes its stages."
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "7"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R13"
+    source: "Outcome"
+    type: "realization"
+    target: ["Goal"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "6"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R14"
+    source: "Principle"
+    type: "realization"
+    target: ["Goal", "Outcome"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "6"}, {spec: "ArchiMate", edition: "3.2", section: "Appendix B"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R15"
+    source: "Requirement"
+    type: "realization"
+    target: ["Outcome", "Goal", "Principle"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "6"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R16"
+    source: "Constraint"
+    type: "realization"
+    target: ["Outcome", "Goal", "Principle"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "6"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R17"
+    source: "Assessment"
+    type: "association"
+    target: ["Driver"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "6"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R18"
+    source: "Stakeholder"
+    type: "association"
+    target: ["Driver", "Goal"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "6"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R19"
+    source: "Business Actor"
+    type: "assignment"
+    target: ["Business Role", "Business Process", "Business Function"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R20"
+    source: "Business Role"
+    type: "assignment"
+    target: ["Business Process", "Business Function"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R21"
+    source: "Business Process"
+    type: "realization"
+    target: ["Business Service", "Capability", "Requirement"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8"}, {spec: "ArchiMate", edition: "3.2", section: "7 (core elements realize capabilities)"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R22"
+    source: "Business Function"
+    type: "realization"
+    target: ["Business Service", "Capability", "Requirement"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8"}, {spec: "ArchiMate", edition: "3.2", section: "7"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R23"
+    source: "Business Actor"
+    type: "realization"
+    target: ["Requirement"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "6 (core elements realize requirements)"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R24"
+    source: "Business Service"
+    type: "serving"
+    target: ["Business Actor", "Business Role", "Business Process", "Business Function"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R25"
+    source: "Business Service"
+    type: "realization"
+    target: ["Requirement"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "6"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R26"
+    source: "Business Process"
+    type: "access"
+    target: ["Business Object", "Contract"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R27"
+    source: "Business Function"
+    type: "access"
+    target: ["Business Object", "Contract"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R28"
+    source: "Business Event"
+    type: "triggering"
+    target: ["Business Process"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R29"
+    source: "Business Process"
+    type: "triggering"
+    target: ["Business Process", "Business Event"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R30"
+    source: "Business Process"
+    type: "flow"
+    target: ["Business Process"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R31"
+    source: "Product"
+    type: "aggregation"
+    target: ["Business Service", "Contract", "Business Object"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "8"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R33"
+    source: "Location"
+    type: "aggregation"
+    target: ["Business Actor", "Business Role", "Business Process", "Business Function", "Capability"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "4 (Location)"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R34"
+    source: "Application Service"
+    type: "serving"
+    target: ["Business Process", "Business Function", "Business Role", "Business Actor"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "12 Relationships Between Core Layers"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R35"
+    source: "Application Component"
+    type: "realization"
+    target: ["Capability", "Application Service"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "9"}, {spec: "ArchiMate", edition: "3.2", section: "7"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R36"
+    source: "Data Object"
+    type: "realization"
+    target: ["Business Object"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "12"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R37"
+    source: "Technology Service"
+    type: "serving"
+    target: ["Application Component"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "12"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+  - id: "R38"
+    source: "Node"
+    type: ["composition", "aggregation"]
+    target: ["System Software"]
+    status: "verified"
+    citation: [{spec: "ArchiMate", edition: "3.2", section: "10.2.1"}, {spec: "ArchiMate", edition: "3.2", section: "Appendix B"}]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-11-30"
+
+# Per ADM phase: the layers it writes, relationships it must leave out, and the completeness
+# checks (`check`) `aea_model.py check --phase <p>` runs. Phases C and D add entries when built.
+# G10–G15 (Phase A) were adopted as house rules on 2026-11-30 by the Chief Architect / project owner.
+phases:
+  a:
+    layers: [motivation, strategy]
+    forbidden: []
+    completeness:
+      - id: "G10"
+        check: "source-traced"
+        rule: "Every element cites the Architecture Vision section it came from, or `assumption` (as G05)."
+        status: "house-rule"
+        citation: [{spec: "TOGAF", edition: "10", section: "ADM Phase A: Architecture Vision"}, {spec: "aea", edition: "0.3.0", section: "Phase A bar"}]
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-11-30"
+      - id: "G11"
+        check: "objective-measured"
+        rule: "Every Objective (TOGAF Objective, ArchiMate Outcome) has at least one `measures` value. Unmeasured with no open question is an error; unmeasured with an open question `about` it that names an `owner` for setting the measure is a `measure-pending` warning."
+        status: "house-rule"
+        citation: [{spec: "TOGAF", edition: "10", section: "ADM Phase A: Architecture Vision"}, {spec: "aea", edition: "0.3.0", section: "Phase A bar"}]
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-11-30"
+      - id: "G12"
+        check: "goal-driven"
+        rule: "Every Goal is influenced by a Driver, directly (Driver -[influence]-> Goal) or through an Assessment (Assessment -[influence]-> Goal, the Assessment associated to a Driver)."
+        status: "house-rule"
+        citation: [{spec: "TOGAF", edition: "10", section: "ADM Phase A: Architecture Vision"}, {spec: "aea", edition: "0.3.0", section: "Phase A bar"}]
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-11-30"
+      - id: "G13"
+        check: "vision-traced"
+        trace_to: ["Driver", "Goal", "Outcome"]
+        rule: "Every Objective realizes at least one Goal, and every Capability reaches a `trace_to` element along realization or influence relationships, or through a parent or child by composition or aggregation (as G09)."
+        status: "house-rule"
+        citation: [{spec: "TOGAF", edition: "10", section: "ADM Phase A: Architecture Vision"}, {spec: "aea", edition: "0.3.0", section: "Phase A bar"}]
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-11-30"
+      - id: "G14"
+        check: "question-owned"
+        rule: "Every open question names an `owner`: the role that should decide it."
+        status: "house-rule"
+        citation: [{spec: "TOGAF", edition: "10", section: "ADM Phase A: Architecture Vision"}, {spec: "aea", edition: "0.3.0", section: "Phase A bar"}]
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-11-30"
+      - id: "G15"
+        check: "phase-a-scope"
+        rule: "Until Phase B has added the business layer, the model holds no Value Stream and no Capability composed of or aggregating another Capability: decomposition and value streams are Phase B's work. Once the business layer exists, Phase B's checks judge them."
+        status: "house-rule"
+        citation: [{spec: "TOGAF", edition: "10", section: "ADM Phase A: Architecture Vision"}, {spec: "TOGAF", edition: "10", section: "ADM Phase B: Business Architecture"}, {spec: "aea", edition: "0.3.0", section: "Phase A bar"}]
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-11-30"
+  b:
+    layers: [strategy, motivation, business, other]
+    forbidden:
+      - id: "G01"
+        source: "Business Process"
+        type: "triggering"
+        target: "Business Process"
+        why: "Process sequencing is process design, not Phase B; model processes as named elements that realize services or capabilities."
+        status: "house-rule"
+        citation: [{spec: "TOGAF", edition: "10", section: "ADM Phase B: Business Architecture"}, {spec: "aea", edition: "0.2.0", section: "Phase B scope"}]
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-11-30"
+      - id: "G02"
+        source: "Business Process"
+        type: "flow"
+        target: "Business Process"
+        why: "Process flow detail belongs in a process tool."
+        status: "house-rule"
+        citation: [{spec: "TOGAF", edition: "10", section: "ADM Phase B: Business Architecture"}, {spec: "aea", edition: "0.2.0", section: "Phase B scope"}]
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-11-30"
+      - id: "G03"
+        source: "Business Process"
+        type: "triggering"
+        target: "Business Event"
+        why: "Event chains are process design."
+        status: "house-rule"
+        citation: [{spec: "TOGAF", edition: "10", section: "ADM Phase B: Business Architecture"}, {spec: "aea", edition: "0.2.0", section: "Phase B scope"}]
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-11-30"
+      - id: "G04"
+        source: "Business Event"
+        type: "triggering"
+        target: "Business Process"
+        why: "Event-driven sequencing is process design."
+        status: "house-rule"
+        citation: [{spec: "TOGAF", edition: "10", section: "ADM Phase B: Business Architecture"}, {spec: "aea", edition: "0.2.0", section: "Phase B scope"}]
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-11-30"
+    completeness:
+      - id: "G05"
+        check: "source-traced"
+        rule: "Every element has a `source` naming where in the input it came from, or `assumption`."
+        status: "house-rule"
+        citation: [{spec: "TOGAF", edition: "10", section: "ADM Phase B: Business Architecture"}, {spec: "aea", edition: "0.2.0", section: "Phase B bar"}]
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-11-30"
+      - id: "G06"
+        check: "stage-ordered"
+        rule: "Every stage of a value stream has an integer `order`, unique within its value stream."
+        status: "house-rule"
+        citation: [{spec: "TOGAF", edition: "10", section: "ADM Phase B: Business Architecture"}, {spec: "aea", edition: "0.2.0", section: "Phase B bar"}]
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-11-30"
+      - id: "G07"
+        check: "stage-served"
+        rule: "Every Value Stream that is a stage (has a parent) is served by at least one Capability."
+        status: "house-rule"
+        citation: [{spec: "TOGAF", edition: "10", section: "ADM Phase B: Business Architecture"}, {spec: "aea", edition: "0.2.0", section: "Phase B bar"}]
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-11-30"
+      - id: "G08"
+        check: "capability-owned"
+        rule: "Every Capability has exactly one Organization Unit associated to it with label `owns`. A Capability with no owner but an open question `about` it is a warning (`owner-pending`), not an error; two or more owners is always an error."
+        status: "house-rule"
+        citation: [{spec: "TOGAF", edition: "10", section: "ADM Phase B: Business Architecture"}, {spec: "aea", edition: "0.2.0", section: "Phase B bar"}]
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-11-30"
+      - id: "G09"
+        check: "motivation-trace"
+        trace_to: ["Driver", "Goal", "Outcome"]
+        rule: "Every Capability and Value Stream reaches a `trace_to` element along realization or influence relationships, through a parent or child by composition or aggregation, or, for a Value Stream, through a Capability serving it. Associations, `owns` included, carry no trace."
+        status: "house-rule"
+        citation: [{spec: "TOGAF", edition: "10", section: "ADM Phase B: Business Architecture"}, {spec: "aea", edition: "0.2.0", section: "Phase B bar"}]
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-11-30"

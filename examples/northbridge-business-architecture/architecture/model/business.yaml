@@ -1,0 +1,139 @@
+layer: business
+
+elements:
+  # Organization Units
+  - id: ou-retail-banking
+    type: Organization Unit
+    name: Retail Banking
+    description: Runs retail acquisition and product offers.
+    source: "Architecture Vision §8"
+    gap: unchanged
+  - id: ou-sme-banking
+    type: Organization Unit
+    name: SME Banking
+    description: Runs SME relationships.
+    source: "Architecture Vision §8"
+    gap: unchanged
+  - id: ou-wealth-management
+    type: Organization Unit
+    name: Wealth Management
+    description: Runs wealth client acquisition.
+    source: "Architecture Vision §8"
+    gap: unchanged
+  - id: ou-group-operations
+    type: Organization Unit
+    name: Group Operations
+    description: Runs back-office processing, including account provisioning.
+    source: "Architecture Vision §8"
+  - id: ou-financial-crime-compliance
+    type: Organization Unit
+    name: Financial Crime Compliance
+    description: Within Risk. Sets KYC/AML policy and runs screening.
+    source: "Architecture Vision §8"
+  - id: ou-digital-channels
+    type: Organization Unit
+    name: Digital Channels
+    description: Within Technology. Runs the website and mobile app.
+    source: "Architecture Vision §8"
+    gap: unchanged
+
+  # Functions and processes that realize capabilities
+  - id: fn-retail-acquisition
+    type: Function
+    name: Retail Customer Acquisition
+    source: "Architecture Vision §8"
+  - id: fn-wealth-client-acquisition
+    type: Function
+    name: Wealth Client Acquisition
+    source: "Architecture Vision §8"
+  - id: fn-sme-relationship-management
+    type: Function
+    name: SME Relationship Management
+    source: "Architecture Vision §8"
+  - id: fn-digital-channel-operation
+    type: Function
+    name: Digital Channel Operation
+    description: Runs the website and mobile app through which applications are captured digitally.
+    source: assumption
+    gap: enhanced
+    gap_note: "Every onboarding journey, retail, SME and wealth, must be completable digitally, with branches and the contact centre assisting rather than owning it (§3); today branch-assisted onboarding remains common (D3)."
+  - id: proc-verify-customer-identity
+    type: Process
+    name: Verify Customer Identity
+    description: Identity checks, performed today by Group Operations.
+    source: "Architecture Vision §8, §7 process note"
+    gap: enhanced
+    gap_note: "Today a manual identity check by Group Operations handed over by email (§7 process note, §8); target: document and biometric checks with verification reused across business lines (§3, §9)."
+  - id: proc-screen-customer
+    type: Process
+    name: Screen Customer for KYC/AML
+    description: KYC/AML screening run by Financial Crime Compliance.
+    source: "Architecture Vision §8, §6"
+    gap: enhanced
+    gap_note: "Today a manual sanctions screen after the identity check (§7 process note); target: KYC/AML screening applied consistently across business lines to the AML/CTF Act (D2, §3)."
+  - id: proc-onboard-sme-customer
+    type: Process
+    name: Onboard SME Customer
+    description: Handled partly by SME Banking relationship managers and partly by Group Operations.
+    source: "Architecture Vision §8"
+    gap: enhanced
+    gap_note: "Today split between SME Banking relationship managers and Group Operations (§8); target: completable digitally, relationship managers assisting rather than owning the journey (§3)."
+  - id: proc-provision-account
+    type: Process
+    name: Provision Account
+    source: "Architecture Vision §8"
+    gap: enhanced
+    gap_note: "Inferred: Group Operations provisions accounts today (§8); target supports <10-minute end-to-end opening (O1.2) without core banking change (§3)."
+
+  # Business information
+  - id: bi-verified-customer-record
+    type: Business Information
+    name: Verified Customer Record
+    description: The one verified record of a customer, reused across retail, SME and wealth.
+    source: "Architecture Vision §6, §3"
+
+relationships:
+  # Ownership (one owner per capability, only where the Vision settles it)
+  - {source: ou-group-operations, type: association, target: cap-account-provisioning, label: owns}
+  - {source: ou-financial-crime-compliance, type: association, target: cap-customer-due-diligence, label: owns}
+  - {source: ou-financial-crime-compliance, type: association, target: cap-compliance-management, label: owns}
+  - {source: ou-retail-banking, type: association, target: cap-product-selection-offer, label: owns}
+
+  # Participation through functions and processes
+  - {source: ou-retail-banking, type: assignment, target: fn-retail-acquisition}
+  - {source: ou-wealth-management, type: assignment, target: fn-wealth-client-acquisition}
+  - {source: ou-sme-banking, type: assignment, target: fn-sme-relationship-management}
+  - {source: ou-digital-channels, type: assignment, target: fn-digital-channel-operation}
+  - {source: ou-group-operations, type: assignment, target: proc-verify-customer-identity}
+  - {source: ou-financial-crime-compliance, type: assignment, target: proc-screen-customer}
+  - {source: ou-sme-banking, type: assignment, target: proc-onboard-sme-customer}
+  - {source: ou-group-operations, type: assignment, target: proc-onboard-sme-customer}
+  - {source: ou-group-operations, type: assignment, target: proc-provision-account}
+
+  - {source: fn-retail-acquisition, type: realization, target: cap-customer-acquisition}
+  - {source: fn-wealth-client-acquisition, type: realization, target: cap-customer-acquisition}
+  - {source: fn-sme-relationship-management, type: realization, target: cap-customer-acquisition}
+  - {source: fn-digital-channel-operation, type: realization, target: cap-application-capture}
+  - {source: proc-verify-customer-identity, type: realization, target: cap-identity-verification}
+  - {source: proc-screen-customer, type: realization, target: cap-customer-due-diligence}
+  - {source: proc-onboard-sme-customer, type: realization, target: cap-customer-onboarding}
+  - {source: proc-provision-account, type: realization, target: cap-account-provisioning}
+
+  - {source: proc-verify-customer-identity, type: access, target: bi-verified-customer-record}
+
+open_questions:
+  - about: model
+    question: The Vision names parent units "Risk" (over Financial Crime Compliance) and "Technology" (over Digital Channels); should they be modelled as Organization Units composing these?
+  - about: model
+    question: Should the branch, contact centre and broker channels, and the external broker, be modelled as Actors or Roles in this phase?
+  - about: fn-sme-relationship-management
+    question: Does SME Banking's relationship management take part in Customer Acquisition (as modelled) for SME customers, or only in onboarding?
+  # Gap assessment (baseline to target), raised in the gap-analysis refinement
+  - about: ou-group-operations
+    question: "Gap not assessed: Group Operations performs identity checks and part of SME onboarding today (§8). Whether its remit is unchanged or reduced depends on the open ownership questions on Identity Verification and Customer Onboarding."
+  - about: ou-financial-crime-compliance
+    question: "Gap not assessed: whether Financial Crime Compliance's remit is unchanged or enhanced depends on whether it takes ownership of Identity Verification end to end (§8)."
+  - about: fn-retail-acquisition
+    question: "Gap not assessed for the acquisition functions (Retail Customer Acquisition, Wealth Client Acquisition, SME Relationship Management): they exist today (§8) but the Vision does not say whether they change; follows the Customer Acquisition gap question."
+  - about: ou-sme-banking
+    question: "Confirm the gap: SME Banking, Retail Banking, Wealth Management and Digital Channels are marked unchanged as units because the Vision proposes no organisational change; confirm no change to their remit is intended (for example SME relationship managers moving to an assisting role under §3)."

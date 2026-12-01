@@ -1,0 +1,34 @@
+# Shape of one layer file at {architecture_repository}/model/<layer>.yaml.
+# Phase A writes motivation.yaml and top-level capabilities in strategy.yaml; Phase B adds the
+# rest of strategy.yaml, business.yaml and, for Locations, other.yaml; Phases C and D add
+# application.yaml and technology.yaml.
+
+layer: business            # one of the rule pack's layers; must match the file name
+
+elements:
+  - id: ou-retail-banking  # kebab-case, unique across the whole repository; relationships use it
+    type: Organization Unit  # a TOGAF entity name
+    name: Retail Banking
+    description: Serves personal customers through branches and digital channels.
+    source: "Architecture Vision, Stakeholders, S5"  # input section and label; "assumption" when inferred
+    order: 1               # whole number; required on a value stream stage, unique within its stream
+    gap: enhanced          # baseline to target: unchanged | enhanced | new | eliminated; absent = not assessed
+    gap_note: Extend to SME and wealth customers.  # optional; what changes, shown in the gap analysis
+    attributes: {}         # optional free map, e.g. {measures: ["NPS >= 45 by FY27"]} on an Objective
+  # An Objective keeps `type: Objective` here; which ArchiMate element it maps to is the organisation's
+  # decision, recorded once in the rule pack's Objective entry (E07: `archimate`, `note` and its
+  # verification), not per model.
+
+relationships:
+  # Kept in the file of the source element's layer. Endpoints may live in any layer file.
+  - source: ou-retail-banking
+    type: association      # an ArchiMate relationship the rule pack allows between these types
+    target: cap-customer-onboarding
+    label: owns            # optional; `owns` on an association marks capability ownership
+    basis: inferred        # optional: stated | inferred | assumed; absent means stated by the input
+
+open_questions:
+  # Gaps the input did not settle, kept visible instead of guessed.
+  - about: cap-customer-onboarding   # element id, or "model"; an unowned capability needs one about it
+    question: Does Retail Banking or Group Operations own onboarding for SME customers?
+    owner: Chief Executive   # optional; the role that should decide it

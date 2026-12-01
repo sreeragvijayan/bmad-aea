@@ -1,0 +1,33 @@
+# Everything true of the whole aea module. Unknown keys and tables are ignored.
+
+[bmod]
+code = "aea"
+version = "0.1.0"
+update_source = "github:sreeragvijayan/bmad-aea/skills/aea"
+skills = ["aea-phase-b-biz-arch", "aea-agent-chief-architect", "aea-phase-a-vision"]
+required_skills = [
+  { skill = "bmad", version = "7.1.0", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad-facilitate", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+]
+
+# Nice to have alongside. `bmad` mentions these once and does not insist.
+recommended_skills = [{ skill = "bmad-ingest", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+# Shared by every member: the checker, the rule pack and the model schema, shipped into _bmad/aea/scripts.
+scripts = ["scripts/aea_model.py", "scripts/togaf-archimate-rules.yaml", "scripts/model-schema.yaml"]
+pre_install_message = ""
+post_install_message = '''
+Automated Enterprise Architecture (aea) is installed: TOGAF 10 ADM phases modelled in the TOGAF Content Metamodel and checked against ArchiMate 3.2.
+Every rule in the shipped rule pack has a permanent id and a status: verified against a cited TOGAF 10 or ArchiMate 3.2 section, or adopted as a house rule. Copy it and point modules.aea.rule_pack at your copy to tailor it; `uv run _bmad/aea/scripts/aea_model.py rules --status unverified` lists anything you add that is not yet checked.
+Talk to Vijay, the Chief Enterprise Architect, or start with `aea-phase-a-vision`: "write an architecture vision" from your executive memo or strategy brief, then `aea-phase-b-biz-arch` builds the business architecture on it.
+'''
+
+# Asked by `bmad setup` in this order. Members read each answer as modules.aea.<key>.
+[[bmod.config_questions]]
+key = "architecture_repository"
+prompt = "Folder that holds the enterprise architecture model (one YAML file per ArchiMate layer, plus rendered views). It outlives any single initiative, so keep it outside the initiative folders."
+default = "{project-root}/architecture"
+scope = "team"
+
+# Seeded into _bmad/config.toml without asking. Point it at your organisation's own copy to tailor the rules.
+[bmod.config_defaults]
+rule_pack = "{project-root}/_bmad/aea/scripts/togaf-archimate-rules.yaml"

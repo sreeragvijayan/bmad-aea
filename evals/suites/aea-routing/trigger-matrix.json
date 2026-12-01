@@ -1,0 +1,310 @@
+[
+ {
+  "query": "Run phase A on the CEO's memo in docs/memo.md",
+  "expect": "aea-phase-a-vision",
+  "also_ok": []
+ },
+ {
+  "query": "write an architecture vision for our digital onboarding transformation",
+  "expect": "aea-phase-a-vision",
+  "also_ok": []
+ },
+ {
+  "query": "Draft a statement of architecture work so the sponsor can sign off the engagement",
+  "expect": "aea-phase-a-vision",
+  "also_ok": []
+ },
+ {
+  "query": "Here's a messy strategy brief from the board. Scope this transformation for me before we model anything.",
+  "expect": "aea-phase-a-vision",
+  "also_ok": []
+ },
+ {
+  "query": "turn this problem statement into TOGAF drivers, goals and measurable objectives",
+  "expect": "aea-phase-a-vision",
+  "also_ok": []
+ },
+ {
+  "query": "We need the Phase A deliverables for the ARB: vision, stakeholders, scope",
+  "expect": "aea-phase-a-vision",
+  "also_ok": []
+ },
+ {
+  "query": "I have an executive memo about modernising onboarding; help me frame the architecture engagement",
+  "expect": "aea-phase-a-vision",
+  "also_ok": []
+ },
+ {
+  "query": "update the architecture vision now that the CRO has set the KYC measure",
+  "expect": "aea-phase-a-vision",
+  "also_ok": []
+ },
+ {
+  "query": "Run phase B on the architecture vision I just put in docs/vision.md",
+  "expect": "aea-phase-b-biz-arch",
+  "also_ok": []
+ },
+ {
+  "query": "Can you build a capability map for our retail bank from this strategy deck?",
+  "expect": "aea-phase-b-biz-arch",
+  "also_ok": []
+ },
+ {
+  "query": "map value streams to capabilities for the customer onboarding initiative",
+  "expect": "aea-phase-b-biz-arch",
+  "also_ok": []
+ },
+ {
+  "query": "We keep arguing about who owns identity verification. Assign capability ownership across our business units.",
+  "expect": "aea-phase-b-biz-arch",
+  "also_ok": []
+ },
+ {
+  "query": "run a gap analysis between our baseline and target business architecture",
+  "expect": "aea-phase-b-biz-arch",
+  "also_ok": []
+ },
+ {
+  "query": "what's new, enhanced and being retired in the business layer? I need the TOGAF gap matrix for the review board",
+  "expect": "aea-phase-b-biz-arch",
+  "also_ok": []
+ },
+ {
+  "query": "check the business architecture against ArchiMate before Friday's ARB",
+  "expect": "aea-phase-b-biz-arch",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "export the model to ArchiMate XML so I can open it in Archi",
+  "expect": "aea-phase-b-biz-arch",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "I need the open exchange format file of our enterprise model for Sparx EA",
+  "expect": "aea-phase-b-biz-arch",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "The strategy changed, update the capability map and value streams",
+  "expect": "aea-phase-b-biz-arch",
+  "also_ok": []
+ },
+ {
+  "query": "Can I talk to Vijay about our architecture roadmap?",
+  "expect": "aea-agent-chief-architect",
+  "also_ok": []
+ },
+ {
+  "query": "I need the chief enterprise architect's view on whether we're ready for the ARB next week",
+  "expect": "aea-agent-chief-architect",
+  "also_ok": []
+ },
+ {
+  "query": "We finished the business layer. Which ADM phase is next and what do we need before starting it?",
+  "expect": "aea-agent-chief-architect",
+  "also_ok": []
+ },
+ {
+  "query": "Challenge this strategy before we model anything: 'become the most customer-centric bank'",
+  "expect": "aea-agent-chief-architect",
+  "also_ok": []
+ },
+ {
+  "query": "run the architecture rule check on our enterprise model and tell me what blocks approval",
+  "expect": "aea-agent-chief-architect",
+  "also_ok": [
+   "aea-phase-b-biz-arch"
+  ]
+ },
+ {
+  "query": "export the architecture to ArchiMate so the EA tool team can import it",
+  "expect": "aea-agent-chief-architect",
+  "also_ok": [
+   "aea-phase-b-biz-arch"
+  ]
+ },
+ {
+  "query": "Our EA lead is out. Can you act as EA lead and steer the TOGAF ADM cycle for onboarding?",
+  "expect": "aea-agent-chief-architect",
+  "also_ok": []
+ },
+ {
+  "query": "Is our architecture ready for the review board, and which stakeholder decisions are still open?",
+  "expect": "aea-agent-chief-architect",
+  "also_ok": []
+ },
+ {
+  "query": "Write a business case for the onboarding investment",
+  "expect": "bmad-agent-analyst",
+  "also_ok": []
+ },
+ {
+  "query": "Write a business case for entering SME lending",
+  "expect": "bmad-agent-analyst",
+  "also_ok": []
+ },
+ {
+  "query": "document the business requirements for the new onboarding app",
+  "expect": "bmad-agent-analyst",
+  "also_ok": [
+   "bmad-agent-pm"
+  ]
+ },
+ {
+  "query": "Do market research on digital onboarding vendors",
+  "expect": "bmad-agent-analyst",
+  "also_ok": [
+   "bmad-deep-recon"
+  ]
+ },
+ {
+  "query": "write a strategy document arguing why we should modernise onboarding",
+  "expect": "bmad-agent-analyst",
+  "also_ok": []
+ },
+ {
+  "query": "Design the solution architecture for the onboarding platform",
+  "expect": "bmad-agent-architect",
+  "also_ok": []
+ },
+ {
+  "query": "Design the solution architecture for our payments platform migration",
+  "expect": "bmad-agent-architect",
+  "also_ok": []
+ },
+ {
+  "query": "write an ADR for choosing Kafka as the event bus",
+  "expect": "bmad-agent-architect",
+  "also_ok": []
+ },
+ {
+  "query": "Plan the cutover from the legacy CRM to Salesforce",
+  "expect": "bmad-agent-architect",
+  "also_ok": []
+ },
+ {
+  "query": "Is this codebase ready for agentic development?",
+  "expect": "bmad-agent-architect",
+  "also_ok": []
+ },
+ {
+  "query": "create the enterprise architecture spine for our shared platform",
+  "expect": "bmad-agent-architect",
+  "also_ok": []
+ },
+ {
+  "query": "create the enterprise architecture document for our platform rebuild",
+  "expect": "bmad-agent-architect",
+  "also_ok": []
+ },
+ {
+  "query": "run a production readiness review of the payments service architecture",
+  "expect": "bmad-agent-architect",
+  "also_ok": []
+ },
+ {
+  "query": "Validate the technical architecture for the new data platform",
+  "expect": "bmad-agent-architect",
+  "also_ok": []
+ },
+ {
+  "query": "Write a PRD for digital onboarding",
+  "expect": "bmad-agent-pm",
+  "also_ok": []
+ },
+ {
+  "query": "create a product brief for the new mobile onboarding app",
+  "expect": "bmad-agent-pm",
+  "also_ok": [
+   "bmad-agent-analyst"
+  ]
+ },
+ {
+  "query": "draft a project plan with sprints for building the onboarding app",
+  "expect": null,
+  "also_ok": [
+   "bmad-agent-po",
+   "bmad-agent-pm"
+  ]
+ },
+ {
+  "query": "brainstorm ideas for improving onboarding",
+  "expect": "bmad-brainstorming",
+  "also_ok": []
+ },
+ {
+  "query": "review this pull request for the onboarding service",
+  "expect": "bmad-code-review",
+  "also_ok": [
+   "bmad-review"
+  ]
+ },
+ {
+  "query": "Build a capability map from the architecture vision",
+  "expect": "aea-phase-b-biz-arch",
+  "also_ok": []
+ },
+ {
+  "query": "run phase B and map value streams to capabilities",
+  "expect": "aea-phase-b-biz-arch",
+  "also_ok": []
+ },
+ {
+  "query": "Is our architecture ready for the review board?",
+  "expect": "aea-agent-chief-architect",
+  "also_ok": []
+ },
+ {
+  "query": "challenge this strategy before we commit to it",
+  "expect": "aea-agent-chief-architect",
+  "also_ok": [
+   "bmad-forge-idea"
+  ]
+ },
+ {
+  "query": "which ADM phase should we do next?",
+  "expect": "aea-agent-chief-architect",
+  "also_ok": []
+ },
+ {
+  "query": "run the architecture rule check on the model",
+  "expect": "aea-agent-chief-architect",
+  "also_ok": [
+   "aea-phase-b-biz-arch"
+  ]
+ },
+ {
+  "query": "Do the Phase C application architecture for onboarding",
+  "expect": null,
+  "also_ok": [
+   "aea-agent-chief-architect",
+   "bmad-agent-architect"
+  ]
+ },
+ {
+  "query": "model the account opening process in BPMN with all the swimlanes",
+  "expect": null,
+  "also_ok": []
+ },
+ {
+  "query": "run a gap analysis of our test coverage against the requirements",
+  "expect": null,
+  "also_ok": []
+ },
+ {
+  "query": "export this diagram as a PNG for the slide deck",
+  "expect": null,
+  "also_ok": []
+ },
+ {
+  "query": "convert our Visio org chart into an XML file",
+  "expect": null,
+  "also_ok": []
+ }
+]

@@ -1,0 +1,269 @@
+layer: motivation
+
+elements:
+  # Stakeholders
+  - id: stk-ceo
+    type: Stakeholder
+    name: CEO
+    description: Commissioned the work and takes the plan to the board in Q1; recorded as sponsor, signatory open.
+    source: "Architecture Vision, Stakeholders, S1"
+  - id: stk-board
+    type: Stakeholder
+    name: Board
+    description: Receives the plan in Q1; wants real numbers and no core banking replacement.
+    source: "Architecture Vision, Stakeholders, S2"
+  - id: stk-exco
+    type: Stakeholder
+    name: ExCo
+    description: Addressees of the memo; consulted.
+    source: "Architecture Vision, Stakeholders, S3"
+  - id: stk-head-of-architecture
+    type: Stakeholder
+    name: Head of Architecture
+    description: Responsible for turning the memo into a plan.
+    source: "Architecture Vision, Stakeholders, S4"
+  - id: stk-retail-banking
+    type: Stakeholder
+    name: Retail Banking
+    description: One of the three lines with inconsistent KYC evidence; concerns not yet heard.
+    source: "Architecture Vision, Stakeholders, S5"
+  - id: stk-business-banking
+    type: Stakeholder
+    name: Business Banking
+    description: One of the three lines with inconsistent KYC evidence; concerns not yet heard.
+    source: "Architecture Vision, Stakeholders, S6"
+  - id: stk-wealth
+    type: Stakeholder
+    name: Wealth
+    description: One of the three lines with inconsistent KYC evidence; concerns not yet heard.
+    source: "Architecture Vision, Stakeholders, S7"
+  - id: stk-operations
+    type: Stakeholder
+    name: Operations
+    description: Handles most applications by hand and says it already runs identity checks well.
+    source: "Architecture Vision, Stakeholders, S8"
+  - id: stk-risk
+    type: Stakeholder
+    name: Risk
+    description: Holds the regulator's letter and wants to run identity checks centrally.
+    source: "Architecture Vision, Stakeholders, S9"
+  - id: stk-cio
+    type: Stakeholder
+    name: CIO
+    description: To be consulted; concerns not yet heard.
+    source: "Architecture Vision, Stakeholders, S10"
+  - id: stk-finance
+    type: Stakeholder
+    name: Finance
+    description: Asked to come back with cost targets.
+    source: "Architecture Vision, Stakeholders, S11"
+  - id: stk-regulator
+    type: Stakeholder
+    name: Regulator
+    description: Requires consistent KYC evidence by the end of next financial year.
+    source: "Architecture Vision, Stakeholders, S12"
+  - id: stk-applicants-customers
+    type: Stakeholder
+    name: Applicants and customers
+    description: Want to open an account quickly, end to end on their phone.
+    source: "Architecture Vision, Stakeholders, S13"
+  - id: stk-brokers
+    type: Stakeholder
+    name: Brokers
+    description: Bring applicants to the bank; should help onboarding, not get in its way.
+    source: "Architecture Vision, Stakeholders, S14"
+
+  # Drivers
+  - id: drv-applicant-abandonment
+    type: Driver
+    name: Applicants abandon onboarding
+    description: Too many applicants give up; estimates of a third and of 40%, neither confirmed.
+    source: "Architecture Vision, Drivers, D1"
+  - id: drv-slow-completion
+    type: Driver
+    name: Completed applications are slow
+    description: Applicants who finish wait days for an account.
+    source: "Architecture Vision, Drivers, D2"
+  - id: drv-neobank-speed
+    type: Driver
+    name: Neobanks onboard faster and win younger customers
+    description: Neobanks open accounts in minutes; the bank is losing younger customers to them.
+    source: "Architecture Vision, Drivers, D3"
+  - id: drv-regulator-kyc-finding
+    type: Driver
+    name: Regulator's KYC finding
+    description: KYC evidence is inconsistent across retail, business banking and wealth; fix by end of next financial year.
+    source: "Architecture Vision, Drivers, D4"
+  - id: drv-manual-onboarding-cost
+    type: Driver
+    name: Onboarding is manual and costly
+    description: Most applications are still handled by a person.
+    source: "Architecture Vision, Drivers, D5"
+
+  # Goals
+  - id: goal-digital-onboarding
+    type: Goal
+    name: Digital onboarding across channels
+    description: Customers complete onboarding end to end on their phone; branches and brokers help rather than get in the way.
+    source: "Architecture Vision, Goals, G1"
+  - id: goal-verify-once-reuse
+    type: Goal
+    name: Verify a customer once, reuse it everywhere
+    description: Consistent KYC evidence across retail, business banking and wealth; no re-verification.
+    source: "Architecture Vision, Goals, G2"
+  - id: goal-lower-onboarding-cost
+    type: Goal
+    name: Lower onboarding cost
+    description: Fewer applications need a person to handle them.
+    source: "Architecture Vision, Goals, G3"
+  - id: goal-best-bank-to-join
+    type: Goal
+    name: Be the best bank to join in our market
+    description: Customer satisfaction with joining the bank goes up.
+    source: "Architecture Vision, Goals, G4"
+
+  # Objectives
+  - id: obj-fewer-abandonments
+    type: Objective
+    name: Fewer applicants abandon onboarding
+    description: Unmeasured; no baseline, target or date yet.
+    source: "Architecture Vision, Objectives, O1.1"
+  - id: obj-faster-account-opening
+    type: Objective
+    name: Applicants get an account faster than today's wait of days
+    description: Unmeasured; no target time or date yet.
+    source: "Architecture Vision, Objectives, O1.2"
+  - id: obj-consistent-kyc-evidence
+    type: Objective
+    name: KYC evidence is consistent across retail, business banking and wealth
+    description: Acceptance is defined by the regulator's letter, held by Risk.
+    source: "Architecture Vision, Objectives, O2.1"
+    attributes:
+      measures:
+        - "Regulator's KYC finding closed by the end of next financial year"
+  - id: obj-verification-reused
+    type: Objective
+    name: Customers verified once are not verified again by another line
+    description: Unmeasured; no measure, target or date yet.
+    source: "Architecture Vision, Objectives, O2.2"
+  - id: obj-lower-onboarding-cost
+    type: Objective
+    name: Onboarding costs less, with fewer applications handled by a person
+    description: Unmeasured; Finance is to come back with the cost targets.
+    source: "Architecture Vision, Objectives, O3.1"
+  - id: obj-higher-onboarding-satisfaction
+    type: Objective
+    name: Customer satisfaction with onboarding goes up
+    description: Unmeasured; the satisfaction measure itself is not chosen.
+    source: "Architecture Vision, Objectives, O4.1"
+
+  # Constraints
+  - id: con-no-core-banking-replacement
+    type: Constraint
+    name: No core banking replacement
+    description: The architecture works with the current core banking platform.
+    source: "Architecture Vision, Constraints, C1"
+  - id: con-credit-decisions-excluded
+    type: Constraint
+    name: Credit decisions are excluded
+    description: Lending is a separate programme; this work does not change how credit is decided.
+    source: "Architecture Vision, Constraints, C2"
+
+  # Phase B: requirements handed to Phases C and D
+  - id: req-onboard-end-to-end-on-phone
+    type: Requirement
+    name: Applicants can complete onboarding end to end on their phone
+    description: For Phase C; which application and channel services provide it is not decided here.
+    source: "Architecture Vision, Goals, G1"
+  - id: req-one-reusable-kyc-record
+    type: Requirement
+    name: One verified identity and KYC evidence record every line can reuse
+    description: For Phases C and D; retail, business banking and wealth rely on the same verification and evidence.
+    source: "Architecture Vision, Goals, G2"
+  - id: req-work-with-current-core-banking
+    type: Requirement
+    name: Accounts are opened on the current core banking platform
+    description: For Phases C and D; onboarding integrates with the core banking platform the bank has just replaced.
+    source: "Architecture Vision, Constraints, C1"
+
+relationships:
+  # Drivers influence the goals they answer
+  - {source: drv-applicant-abandonment, type: influence, target: goal-digital-onboarding}
+  - {source: drv-slow-completion, type: influence, target: goal-digital-onboarding}
+  - {source: drv-neobank-speed, type: influence, target: goal-digital-onboarding}
+  - {source: drv-regulator-kyc-finding, type: influence, target: goal-verify-once-reuse}
+  - {source: drv-manual-onboarding-cost, type: influence, target: goal-lower-onboarding-cost}
+  - {source: drv-applicant-abandonment, type: influence, target: goal-best-bank-to-join}
+  - {source: drv-neobank-speed, type: influence, target: goal-best-bank-to-join}
+  # Objectives realize their goals
+  - {source: obj-fewer-abandonments, type: realization, target: goal-digital-onboarding}
+  - {source: obj-faster-account-opening, type: realization, target: goal-digital-onboarding}
+  - {source: obj-consistent-kyc-evidence, type: realization, target: goal-verify-once-reuse}
+  - {source: obj-verification-reused, type: realization, target: goal-verify-once-reuse}
+  - {source: obj-lower-onboarding-cost, type: realization, target: goal-lower-onboarding-cost}
+  - {source: obj-higher-onboarding-satisfaction, type: realization, target: goal-best-bank-to-join}
+  # Constraints realize what they bound
+  - {source: con-no-core-banking-replacement, type: realization, target: goal-digital-onboarding, basis: inferred}
+  - {source: con-no-core-banking-replacement, type: realization, target: goal-verify-once-reuse, basis: inferred}
+  - {source: con-no-core-banking-replacement, type: realization, target: goal-lower-onboarding-cost, basis: inferred}
+  - {source: con-credit-decisions-excluded, type: realization, target: goal-digital-onboarding, basis: inferred}
+  # Stakeholders associated with the drivers and goals the memo ties them to
+  - {source: stk-regulator, type: association, target: drv-regulator-kyc-finding}
+  - {source: stk-risk, type: association, target: drv-regulator-kyc-finding}
+  - {source: stk-operations, type: association, target: drv-manual-onboarding-cost}
+  - {source: stk-finance, type: association, target: goal-lower-onboarding-cost}
+  # Phase B: requirements realize the goals and objectives they serve
+  - {source: req-onboard-end-to-end-on-phone, type: realization, target: goal-digital-onboarding}
+  - {source: req-one-reusable-kyc-record, type: realization, target: obj-verification-reused}
+  - {source: req-one-reusable-kyc-record, type: realization, target: obj-consistent-kyc-evidence, basis: inferred}
+  - {source: req-work-with-current-core-banking, type: realization, target: goal-digital-onboarding, basis: inferred}
+
+open_questions:
+  - about: stk-ceo
+    question: Is the CEO the sponsor who signs the Statement of Architecture Work, or is it delegated?
+    owner: CEO
+  - about: stk-retail-banking
+    question: What does Retail Banking need from this change?
+    owner: Head of Retail Banking
+  - about: stk-business-banking
+    question: What does Business Banking need from this change?
+    owner: Head of Business Banking
+  - about: stk-wealth
+    question: What does Wealth need from this change?
+    owner: Head of Wealth
+  - about: stk-cio
+    question: What does the CIO need from this change?
+    owner: CIO
+  - about: obj-fewer-abandonments
+    question: What is the abandonment baseline (a third or 40%), and what target and date should it reach?
+    owner: CEO
+  - about: obj-faster-account-opening
+    question: What time to open an account should onboarding reach, and by when?
+    owner: CEO
+  - about: obj-consistent-kyc-evidence
+    question: What exactly does the regulator's letter require, and on what date does the deadline fall?
+    owner: Risk
+  - about: obj-verification-reused
+    question: How is reuse of a verification measured, and to what target and date?
+    owner: CEO
+  - about: obj-lower-onboarding-cost
+    question: What are the cost targets and dates for onboarding?
+    owner: Finance
+  - about: obj-higher-onboarding-satisfaction
+    question: How is customer satisfaction with onboarding measured, and to what target and date?
+    owner: CEO
+  - about: model
+    question: Are existing customers opening a further product in scope, and does the KYC fix cover the existing customer book?
+    owner: CEO
+  - about: model
+    question: Is identity verification for lending applicants in scope, given credit decisions are out?
+    owner: CEO
+  - about: model
+    question: Which of the candidate principles does the architecture adopt?
+    owner: Head of Architecture
+  - about: model
+    question: What are the likelihood, impact and owner of each risk?
+    owner: Head of Architecture
+  - about: req-onboard-end-to-end-on-phone
+    question: How much of today's manual handling can be removed from onboarding, and which applications still need a person?
+    owner: CIO

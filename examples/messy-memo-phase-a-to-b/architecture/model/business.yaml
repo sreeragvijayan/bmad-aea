@@ -1,0 +1,163 @@
+layer: business
+
+elements:
+  # Organization Units named by the input
+  - id: ou-retail-banking
+    type: Organization Unit
+    name: Retail Banking
+    description: Line of business onboarding personal customers; its KYC evidence is inconsistent with the other lines.
+    source: "Architecture Vision, Stakeholders, S5"
+  - id: ou-business-banking
+    type: Organization Unit
+    name: Business Banking
+    description: Line of business onboarding business customers; its KYC evidence is inconsistent with the other lines.
+    source: "Architecture Vision, Stakeholders, S6"
+  - id: ou-wealth
+    type: Organization Unit
+    name: Wealth
+    description: Line of business onboarding wealth customers; its KYC evidence is inconsistent with the other lines.
+    source: "Architecture Vision, Stakeholders, S7"
+  - id: ou-operations
+    type: Organization Unit
+    name: Operations
+    description: Handles most applications by hand today and runs identity checks.
+    source: "Architecture Vision, Stakeholders, S8"
+    gap: enhanced
+    gap_note: Handles fewer applications by hand; whether it keeps identity checks is open.
+  - id: ou-risk
+    type: Organization Unit
+    name: Risk
+    description: Holds the regulator's letter and wants to run identity checks centrally.
+    source: "Architecture Vision, Stakeholders, S9"
+  - id: ou-branches
+    type: Organization Unit
+    name: Branches
+    description: The bank's branch channel, which should help applicants through onboarding rather than get in the way.
+    source: "Architecture Vision, Goals, G1"
+
+  # External actors and roles
+  - id: act-broker
+    type: Actor
+    name: Broker
+    description: Brings applicants to the bank; should help onboarding, not get in its way.
+    source: "Architecture Vision, Stakeholders, S14"
+  - id: role-applicant
+    type: Role
+    name: Applicant
+    description: A person or business applying to become a customer of retail, business banking or wealth.
+    source: "Architecture Vision, Stakeholders, S13"
+
+  # Business services
+  - id: bsvc-account-opening
+    type: Business Service
+    name: Account Opening
+    description: Takes an applicant from application to an open account, on their phone or assisted.
+    source: "Architecture Vision, Capabilities in scope, CAP1"
+    gap: enhanced
+    gap_note: End to end on the phone and faster than today's wait of days.
+  - id: bsvc-identity-verification
+    type: Business Service
+    name: Identity Verification
+    description: Verifies a customer once to the KYC standard and offers the result to every line.
+    source: "Architecture Vision, Goals, G2"
+    gap: new
+    gap_note: No shared verification exists today; each line's evidence is inconsistent.
+
+  # Functions
+  - id: fn-identity-checking
+    type: Function
+    name: Identity Checking
+    description: Carries out identity checks on applicants to the KYC standard.
+    source: "Architecture Vision, Stakeholders, S8"
+    gap: enhanced
+    gap_note: One consistent standard across the three lines, done once per customer.
+  - id: fn-kyc-evidence-keeping
+    type: Function
+    name: KYC Evidence Keeping
+    description: Keeps each customer's verified identity and KYC evidence so it can be relied on and reused.
+    source: "Architecture Vision, Capabilities in scope, CAP3"
+    gap: enhanced
+    gap_note: From inconsistent evidence across retail, business banking and wealth to one consistent record.
+
+  # Processes
+  - id: proc-digital-self-service-onboarding
+    type: Process
+    name: Digital Self-Service Onboarding
+    description: The applicant completes onboarding end to end on their phone.
+    source: "Architecture Vision, Goals, G1"
+    gap: new
+    gap_note: Customers cannot do the whole thing on their phone today.
+  - id: proc-assisted-onboarding
+    type: Process
+    name: Assisted Onboarding
+    description: A branch or broker helps an applicant through onboarding.
+    source: "Architecture Vision, Goals, G1"
+  - id: proc-manual-application-handling
+    type: Process
+    name: Manual Application Handling
+    description: A person in Operations handles an application by hand.
+    source: "Architecture Vision, Drivers, D5"
+    gap: enhanced
+    gap_note: Fewer applications need a person; Finance's cost targets will set how many fewer.
+
+  # Business information
+  - id: info-kyc-evidence
+    type: Business Information
+    name: KYC Evidence
+    description: The evidence that establishes a customer's identity to the KYC standard.
+    source: "Architecture Vision, Drivers, D4"
+
+relationships:
+  # Who performs what (participation, not ownership)
+  - {source: ou-operations, type: assignment, target: fn-identity-checking}
+  - {source: ou-operations, type: assignment, target: proc-manual-application-handling}
+  - {source: ou-branches, type: assignment, target: proc-assisted-onboarding}
+  - {source: act-broker, type: assignment, target: proc-assisted-onboarding}
+  - {source: role-applicant, type: assignment, target: proc-digital-self-service-onboarding}
+  - {source: ou-risk, type: association, target: fn-identity-checking, basis: inferred}
+  # Functions and processes realize capabilities and services
+  - {source: proc-digital-self-service-onboarding, type: realization, target: cap-customer-onboarding}
+  - {source: proc-assisted-onboarding, type: realization, target: cap-customer-onboarding}
+  - {source: proc-manual-application-handling, type: realization, target: cap-customer-onboarding}
+  - {source: proc-digital-self-service-onboarding, type: realization, target: bsvc-account-opening}
+  - {source: proc-assisted-onboarding, type: realization, target: bsvc-account-opening}
+  - {source: proc-digital-self-service-onboarding, type: realization, target: req-onboard-end-to-end-on-phone}
+  - {source: fn-identity-checking, type: realization, target: cap-identity-verification}
+  - {source: fn-identity-checking, type: realization, target: bsvc-identity-verification}
+  - {source: fn-kyc-evidence-keeping, type: realization, target: cap-customer-identity-management}
+  - {source: fn-kyc-evidence-keeping, type: realization, target: req-one-reusable-kyc-record}
+  - {source: fn-identity-checking, type: access, target: info-kyc-evidence}
+  - {source: fn-kyc-evidence-keeping, type: access, target: info-kyc-evidence}
+  # Services serve who uses them
+  - {source: bsvc-account-opening, type: serving, target: role-applicant}
+  - {source: bsvc-identity-verification, type: serving, target: ou-retail-banking}
+  - {source: bsvc-identity-verification, type: serving, target: ou-business-banking}
+  - {source: bsvc-identity-verification, type: serving, target: ou-wealth}
+  - {source: bsvc-identity-verification, type: serving, target: proc-digital-self-service-onboarding}
+  - {source: bsvc-identity-verification, type: serving, target: proc-assisted-onboarding}
+
+open_questions:
+  - about: ou-retail-banking
+    question: How does Retail Banking onboard and keep KYC evidence today, and does its role in onboarding change?
+    owner: Head of Retail Banking
+  - about: ou-business-banking
+    question: How does Business Banking onboard and keep KYC evidence today, and does its role in onboarding change?
+    owner: Head of Business Banking
+  - about: ou-wealth
+    question: How does Wealth onboard and keep KYC evidence today, and does its role in onboarding change?
+    owner: Head of Wealth
+  - about: ou-risk
+    question: Does Risk run identity checks in the target, or set the standard that Operations applies?
+    owner: CEO
+  - about: ou-branches
+    question: Which unit runs the branches, and how do branches take part in onboarding today?
+    owner: Head of Retail Banking
+  - about: proc-assisted-onboarding
+    question: How do branches and brokers take part in onboarding today, and what gets in the applicant's way?
+    owner: Head of Architecture
+  - about: fn-kyc-evidence-keeping
+    question: Who keeps KYC evidence today in each line, and who performs this function in the target?
+    owner: Risk
+  - about: info-kyc-evidence
+    question: Does the KYC fix cover the existing customer book or only new onboarding?
+    owner: CEO

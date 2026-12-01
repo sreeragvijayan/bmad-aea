@@ -1,0 +1,416 @@
+{
+  "elements": {
+    "ou-retail-banking": {
+      "name": "Retail Banking",
+      "type": "Organization Unit",
+      "file": "model/business.yaml",
+      "layer": "business"
+    },
+    "ou-sme-banking": {
+      "name": "SME Banking",
+      "type": "Organization Unit",
+      "file": "model/business.yaml",
+      "layer": "business"
+    },
+    "ou-wealth-management": {
+      "name": "Wealth Management",
+      "type": "Organization Unit",
+      "file": "model/business.yaml",
+      "layer": "business"
+    },
+    "ou-group-operations": {
+      "name": "Group Operations",
+      "type": "Organization Unit",
+      "file": "model/business.yaml",
+      "layer": "business"
+    },
+    "ou-financial-crime-compliance": {
+      "name": "Financial Crime Compliance",
+      "type": "Organization Unit",
+      "file": "model/business.yaml",
+      "layer": "business"
+    },
+    "ou-digital-channels": {
+      "name": "Digital Channels",
+      "type": "Organization Unit",
+      "file": "model/business.yaml",
+      "layer": "business"
+    },
+    "fn-retail-acquisition": {
+      "name": "Retail Customer Acquisition",
+      "type": "Function",
+      "file": "model/business.yaml",
+      "layer": "business"
+    },
+    "fn-wealth-client-acquisition": {
+      "name": "Wealth Client Acquisition",
+      "type": "Function",
+      "file": "model/business.yaml",
+      "layer": "business"
+    },
+    "fn-sme-relationship-management": {
+      "name": "SME Relationship Management",
+      "type": "Function",
+      "file": "model/business.yaml",
+      "layer": "business"
+    },
+    "fn-digital-channel-operation": {
+      "name": "Digital Channel Operation",
+      "type": "Function",
+      "file": "model/business.yaml",
+      "layer": "business"
+    },
+    "proc-verify-customer-identity": {
+      "name": "Verify Customer Identity",
+      "type": "Process",
+      "file": "model/business.yaml",
+      "layer": "business"
+    },
+    "proc-screen-customer": {
+      "name": "Screen Customer for KYC/AML",
+      "type": "Process",
+      "file": "model/business.yaml",
+      "layer": "business"
+    },
+    "proc-onboard-sme-customer": {
+      "name": "Onboard SME Customer",
+      "type": "Process",
+      "file": "model/business.yaml",
+      "layer": "business"
+    },
+    "proc-provision-account": {
+      "name": "Provision Account",
+      "type": "Process",
+      "file": "model/business.yaml",
+      "layer": "business"
+    },
+    "bi-verified-customer-record": {
+      "name": "Verified Customer Record",
+      "type": "Business Information",
+      "file": "model/business.yaml",
+      "layer": "business"
+    },
+    "drv-onboarding-attrition": {
+      "name": "Customer attrition at onboarding",
+      "type": "Driver",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "drv-regulatory-pressure": {
+      "name": "Regulatory pressure on KYC",
+      "type": "Driver",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "drv-cost-to-serve": {
+      "name": "Cost to serve",
+      "type": "Driver",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "goal-grow-customer-base": {
+      "name": "Grow the customer base profitably",
+      "type": "Goal",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "goal-compliant-by-design": {
+      "name": "Be compliant by design",
+      "type": "Goal",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "goal-reduce-cost-to-serve": {
+      "name": "Reduce cost to serve",
+      "type": "Goal",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "obj-onboarding-completion": {
+      "name": "Raise onboarding completion rate",
+      "type": "Objective",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "obj-fast-account-opening": {
+      "name": "Open a standard retail account in under 10 minutes",
+      "type": "Objective",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "obj-kyc-reinspection": {
+      "name": "Pass the KYC re-inspection",
+      "type": "Objective",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "obj-reduce-manual-review": {
+      "name": "Cut manual review of applications",
+      "type": "Objective",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "prn-one-customer-one-identity": {
+      "name": "One customer, one identity",
+      "type": "Principle",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "prn-digital-first": {
+      "name": "Digital first, assisted where needed",
+      "type": "Principle",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "con-aml-ctf-act": {
+      "name": "KYC and AML checks meet the national AML/CTF Act",
+      "type": "Constraint",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "con-identity-data-in-country": {
+      "name": "Customer identity data stays in-country",
+      "type": "Constraint",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "con-no-core-banking-change": {
+      "name": "No change to the core banking platform",
+      "type": "Constraint",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "req-identity-verification-service": {
+      "name": "Identity verification with document and biometric checks",
+      "type": "Requirement",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "req-e-signature": {
+      "name": "E-signature of account agreements",
+      "type": "Requirement",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "req-customer-master-record": {
+      "name": "Single verified customer record held in a customer master",
+      "type": "Requirement",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "stk-chief-executive": {
+      "name": "Chief Executive (sponsor)",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "stk-chief-risk-officer": {
+      "name": "Chief Risk Officer",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "stk-head-retail-banking": {
+      "name": "Head of Retail Banking",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "stk-head-sme-banking": {
+      "name": "Head of SME Banking",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "stk-head-wealth": {
+      "name": "Head of Wealth",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "stk-head-group-operations": {
+      "name": "Head of Group Operations",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "stk-chief-information-officer": {
+      "name": "Chief Information Officer",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "stk-regulator": {
+      "name": "The regulator",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation"
+    },
+    "cap-customer-acquisition": {
+      "name": "Customer Acquisition",
+      "type": "Business Capability",
+      "file": "model/strategy.yaml",
+      "layer": "strategy"
+    },
+    "cap-lead-management": {
+      "name": "Lead Management",
+      "type": "Business Capability",
+      "file": "model/strategy.yaml",
+      "layer": "strategy"
+    },
+    "cap-product-selection-offer": {
+      "name": "Product Selection & Offer",
+      "type": "Business Capability",
+      "file": "model/strategy.yaml",
+      "layer": "strategy"
+    },
+    "cap-customer-onboarding": {
+      "name": "Customer Onboarding",
+      "type": "Business Capability",
+      "file": "model/strategy.yaml",
+      "layer": "strategy"
+    },
+    "cap-application-capture": {
+      "name": "Application Capture",
+      "type": "Business Capability",
+      "file": "model/strategy.yaml",
+      "layer": "strategy"
+    },
+    "cap-identity-verification": {
+      "name": "Identity Verification",
+      "type": "Business Capability",
+      "file": "model/strategy.yaml",
+      "layer": "strategy"
+    },
+    "cap-customer-due-diligence": {
+      "name": "Customer Due Diligence",
+      "type": "Business Capability",
+      "file": "model/strategy.yaml",
+      "layer": "strategy"
+    },
+    "cap-account-provisioning": {
+      "name": "Account Provisioning",
+      "type": "Business Capability",
+      "file": "model/strategy.yaml",
+      "layer": "strategy"
+    },
+    "cap-customer-information-management": {
+      "name": "Customer Information Management",
+      "type": "Business Capability",
+      "file": "model/strategy.yaml",
+      "layer": "strategy"
+    },
+    "cap-compliance-management": {
+      "name": "Compliance Management",
+      "type": "Business Capability",
+      "file": "model/strategy.yaml",
+      "layer": "strategy"
+    },
+    "vs-onboard-customer": {
+      "name": "Onboard Customer",
+      "type": "Value Stream",
+      "file": "model/strategy.yaml",
+      "layer": "strategy"
+    },
+    "vs-onboard-customer-discover-choose": {
+      "name": "Discover & Choose",
+      "type": "Value Stream",
+      "file": "model/strategy.yaml",
+      "layer": "strategy"
+    },
+    "vs-onboard-customer-apply": {
+      "name": "Apply",
+      "type": "Value Stream",
+      "file": "model/strategy.yaml",
+      "layer": "strategy"
+    },
+    "vs-onboard-customer-verify": {
+      "name": "Verify",
+      "type": "Value Stream",
+      "file": "model/strategy.yaml",
+      "layer": "strategy"
+    },
+    "vs-onboard-customer-approve": {
+      "name": "Approve",
+      "type": "Value Stream",
+      "file": "model/strategy.yaml",
+      "layer": "strategy"
+    },
+    "vs-onboard-customer-activate": {
+      "name": "Activate",
+      "type": "Value Stream",
+      "file": "model/strategy.yaml",
+      "layer": "strategy"
+    }
+  },
+  "open_questions": [
+    {
+      "about": "model",
+      "question": "The Vision names parent units \"Risk\" (over Financial Crime Compliance) and \"Technology\" (over Digital Channels); should they be modelled as Organization Units composing these?"
+    },
+    {
+      "about": "model",
+      "question": "Should the branch, contact centre and broker channels, and the external broker, be modelled as Actors or Roles in this phase?"
+    },
+    {
+      "about": "fn-sme-relationship-management",
+      "question": "Does SME Banking's relationship management take part in Customer Acquisition (as modelled) for SME customers, or only in onboarding?"
+    },
+    {
+      "about": "con-no-core-banking-change",
+      "question": "The constraint bounds the solution rather than a goal; which goal or principle should it be traced to, if any, or is it a Phase C/D constraint only?"
+    },
+    {
+      "about": "model",
+      "question": "Which stakeholder concerns does each stakeholder hold? The Vision lists stakeholders without concerns; the associations to drivers and goals here follow their titles and need confirming."
+    },
+    {
+      "about": "prn-one-customer-one-identity",
+      "question": "Which goal does \"One customer, one identity\" chiefly serve (compliance, cost, or customer experience)? It is linked to G2 here."
+    },
+    {
+      "about": "prn-digital-first",
+      "question": "Which goal does \"Digital first, assisted where needed\" chiefly serve? It is linked to G3 here."
+    },
+    {
+      "about": "cap-identity-verification",
+      "question": "Who owns Identity Verification? Group Operations performs the checks today; Financial Crime Compliance argues it should own the capability end to end (Vision \u00a78). Left unowned pending the review board."
+    },
+    {
+      "about": "cap-customer-onboarding",
+      "question": "Who owns Customer Onboarding end to end, across retail, SME and wealth? SME onboarding is split between SME Banking relationship managers and Group Operations (Vision \u00a78)."
+    },
+    {
+      "about": "cap-customer-acquisition",
+      "question": "Who owns Customer Acquisition? Retail Banking runs retail acquisition and Wealth Management runs wealth client acquisition (Vision \u00a78); one owner across business lines is not named."
+    },
+    {
+      "about": "cap-lead-management",
+      "question": "Who owns Lead Management? The Vision does not say."
+    },
+    {
+      "about": "cap-product-selection-offer",
+      "question": "Retail Banking runs product offers for retail (Vision \u00a78); does it own Product Selection & Offer for SME and wealth products too? Assigned to Retail Banking pending confirmation."
+    },
+    {
+      "about": "cap-application-capture",
+      "question": "Who owns Application Capture? Digital Channels runs the website and app, but the digital-first principle says channels assist rather than own the journey, and branch and broker channels also capture applications."
+    },
+    {
+      "about": "cap-customer-information-management",
+      "question": "Who owns Customer Information Management (the single verified customer record)? The Vision does not say."
+    },
+    {
+      "about": "cap-compliance-management",
+      "question": "Confirm Financial Crime Compliance owns Compliance Management (evidencing KYC for audit and regulators); it is inferred from FCC setting KYC/AML policy."
+    },
+    {
+      "about": "vs-onboard-customer-approve",
+      "question": "Which capability makes the accept-or-refer decision at the Approve stage? Only Customer Due Diligence (risk rating) is mapped; is a separate application decisioning capability in scope, given credit decisioning is out of scope?"
+    },
+    {
+      "about": "cap-account-provisioning",
+      "question": "Is agreement signing (e-signature, Vision \u00a79) part of Account Provisioning, or a separate capability?"
+    }
+  ]
+}

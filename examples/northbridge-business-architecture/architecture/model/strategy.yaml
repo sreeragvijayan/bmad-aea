@@ -1,0 +1,190 @@
+layer: strategy
+
+elements:
+  # Capabilities
+  - id: cap-customer-acquisition
+    type: Business Capability
+    name: Customer Acquisition
+    source: "Architecture Vision §6"
+  - id: cap-lead-management
+    type: Business Capability
+    name: Lead Management
+    source: "Architecture Vision §6"
+  - id: cap-product-selection-offer
+    type: Business Capability
+    name: Product Selection & Offer
+    source: "Architecture Vision §6"
+  - id: cap-customer-onboarding
+    type: Business Capability
+    name: Customer Onboarding
+    source: "Architecture Vision §6"
+    gap: enhanced
+    gap_note: "Today 38% of applicants abandon, 70% of applications need manual review and branch-assisted onboarding costs ~4x digital (§1); target: 85% completion, standard retail account in <10 min, manual review 25%, every journey completable digitally (§2, §3)."
+  - id: cap-application-capture
+    type: Business Capability
+    name: Application Capture
+    source: "Architecture Vision §6"
+    gap: enhanced
+    gap_note: "Today a web form feeding a back-office queue with emailed hand-offs, plus branch-assisted capture (§1, §7 process note); target: every application, retail, SME and wealth, completable digitally, branch and broker assisting (§3, §5)."
+  - id: cap-identity-verification
+    type: Business Capability
+    name: Identity Verification
+    source: "Architecture Vision §6"
+    gap: enhanced
+    gap_note: "Today a manual identity check by Group Operations, repeated per business line (§7 process note, §8, D2); target: document and biometric checks, verified once and reused across retail, SME and wealth (§3, §9)."
+  - id: cap-customer-due-diligence
+    type: Business Capability
+    name: Customer Due Diligence
+    description: KYC/AML screening and risk rating.
+    source: "Architecture Vision §6"
+    gap: enhanced
+    gap_note: "Today a manual sanctions screen with inconsistent KYC evidence across business lines (§7 process note, D2); target: consistent KYC/AML screening and risk rating that meets the AML/CTF Act and lets manual review fall from 70% to 25% (§2 O3.1, §3)."
+  - id: cap-account-provisioning
+    type: Business Capability
+    name: Account Provisioning
+    source: "Architecture Vision §6"
+    gap: enhanced
+    gap_note: "Inferred: Group Operations provisions accounts today (§8); the target's <10-minute end-to-end opening (O1.2) requires faster provisioning, within the no-core-banking-change constraint (§3)."
+  - id: cap-customer-information-management
+    type: Business Capability
+    name: Customer Information Management
+    description: Keeps one verified customer record.
+    source: "Architecture Vision §6"
+  - id: cap-compliance-management
+    type: Business Capability
+    name: Compliance Management
+    description: Evidences KYC for audit and regulators.
+    source: "Architecture Vision §6"
+    gap: enhanced
+    gap_note: "Today the regulator found inconsistent KYC evidence across business lines (D2); target: KYC evidenced consistently for audit and regulators, passing the Q4 FY27 re-inspection with no material findings (O2.1)."
+
+  # Value stream and stages
+  - id: vs-onboard-customer
+    type: Value Stream
+    name: Onboard Customer
+    description: Onboarding of new retail, SME and wealth customers through digital, branch and broker channels.
+    source: "Architecture Vision §7, §5"
+    gap: enhanced
+    gap_note: "The onboarding journey exists today with 62% completion (§1, §2 O1.1); target: 85% completion and <10 minutes for a standard retail account."
+  - id: vs-onboard-customer-discover-choose
+    type: Value Stream
+    name: Discover & Choose
+    description: The prospect finds and selects a product.
+    source: "Architecture Vision §7 stage 1"
+    order: 1
+  - id: vs-onboard-customer-apply
+    type: Value Stream
+    name: Apply
+    description: The applicant provides personal or business details and documents.
+    source: "Architecture Vision §7 stage 2"
+    order: 2
+    gap: enhanced
+    gap_note: "Today the web form hands applications to a back-office queue by email (§7 process note); target: completable digitally for every journey (§3)."
+  - id: vs-onboard-customer-verify
+    type: Value Stream
+    name: Verify
+    description: Identity and documents are verified and due-diligence screening is run.
+    source: "Architecture Vision §7 stage 3"
+    order: 3
+    gap: enhanced
+    gap_note: "Today a manual identity check then a sanctions screen, each handed over by email (§7 process note); target: verification once, reused across business lines, with consistent due diligence (§3, O2.1)."
+  - id: vs-onboard-customer-approve
+    type: Value Stream
+    name: Approve
+    description: The application is accepted or referred for review.
+    source: "Architecture Vision §7 stage 4"
+    order: 4
+    gap: enhanced
+    gap_note: "Today a supervisor signs off applications after emailed hand-off, with 70% needing manual review (§7 process note, D3); target: 25% referred for manual review (O3.1)."
+  - id: vs-onboard-customer-activate
+    type: Value Stream
+    name: Activate
+    description: The account is opened and the customer can transact.
+    source: "Architecture Vision §7 stage 5"
+    order: 5
+    gap: enhanced
+    gap_note: "Inferred: account opening by Group Operations exists today (§8); target: account open and transacting within the <10-minute end-to-end goal (O1.2)."
+
+relationships:
+  # Capability decomposition
+  - {source: cap-customer-acquisition, type: composition, target: cap-lead-management}
+  - {source: cap-customer-acquisition, type: composition, target: cap-product-selection-offer}
+  - {source: cap-customer-onboarding, type: composition, target: cap-application-capture}
+  - {source: cap-customer-onboarding, type: composition, target: cap-identity-verification}
+  - {source: cap-customer-onboarding, type: composition, target: cap-customer-due-diligence}
+  - {source: cap-customer-onboarding, type: composition, target: cap-account-provisioning}
+
+  # Motivation trace
+  - {source: cap-customer-acquisition, type: realization, target: obj-onboarding-completion}
+  - {source: cap-customer-onboarding, type: realization, target: obj-onboarding-completion}
+  - {source: cap-customer-onboarding, type: realization, target: obj-fast-account-opening}
+  - {source: cap-identity-verification, type: realization, target: obj-kyc-reinspection}
+  - {source: cap-identity-verification, type: realization, target: req-identity-verification-service}
+  - {source: cap-customer-due-diligence, type: realization, target: obj-kyc-reinspection}
+  - {source: cap-customer-due-diligence, type: realization, target: obj-reduce-manual-review}
+  - {source: cap-account-provisioning, type: realization, target: obj-fast-account-opening}
+  - {source: cap-account-provisioning, type: realization, target: req-e-signature}
+  - {source: cap-customer-information-management, type: realization, target: req-customer-master-record}
+  - {source: cap-customer-information-management, type: realization, target: obj-kyc-reinspection}
+  - {source: cap-compliance-management, type: realization, target: obj-kyc-reinspection}
+
+  # Value stream composition and sequence
+  - {source: vs-onboard-customer, type: composition, target: vs-onboard-customer-discover-choose}
+  - {source: vs-onboard-customer, type: composition, target: vs-onboard-customer-apply}
+  - {source: vs-onboard-customer, type: composition, target: vs-onboard-customer-verify}
+  - {source: vs-onboard-customer, type: composition, target: vs-onboard-customer-approve}
+  - {source: vs-onboard-customer, type: composition, target: vs-onboard-customer-activate}
+  - {source: vs-onboard-customer-discover-choose, type: flow, target: vs-onboard-customer-apply}
+  - {source: vs-onboard-customer-apply, type: flow, target: vs-onboard-customer-verify}
+  - {source: vs-onboard-customer-verify, type: flow, target: vs-onboard-customer-approve}
+  - {source: vs-onboard-customer-approve, type: flow, target: vs-onboard-customer-activate}
+  - {source: vs-onboard-customer, type: realization, target: obj-onboarding-completion}
+  - {source: vs-onboard-customer, type: realization, target: obj-fast-account-opening}
+
+  # Capabilities serving stages
+  - {source: cap-lead-management, type: serving, target: vs-onboard-customer-discover-choose}
+  - {source: cap-product-selection-offer, type: serving, target: vs-onboard-customer-discover-choose}
+  - {source: cap-application-capture, type: serving, target: vs-onboard-customer-apply}
+  - {source: cap-identity-verification, type: serving, target: vs-onboard-customer-verify}
+  - {source: cap-customer-due-diligence, type: serving, target: vs-onboard-customer-verify}
+  - {source: cap-customer-due-diligence, type: serving, target: vs-onboard-customer-approve}
+  - {source: cap-compliance-management, type: serving, target: vs-onboard-customer-verify}
+  - {source: cap-account-provisioning, type: serving, target: vs-onboard-customer-activate}
+  - {source: cap-customer-information-management, type: serving, target: vs-onboard-customer-activate}
+
+open_questions:
+  - about: cap-identity-verification
+    question: Who owns Identity Verification? Group Operations performs the checks today; Financial Crime Compliance argues it should own the capability end to end (Vision §8). Left unowned pending the review board.
+  - about: cap-customer-onboarding
+    question: Who owns Customer Onboarding end to end, across retail, SME and wealth? SME onboarding is split between SME Banking relationship managers and Group Operations (Vision §8).
+  - about: cap-customer-acquisition
+    question: Who owns Customer Acquisition? Retail Banking runs retail acquisition and Wealth Management runs wealth client acquisition (Vision §8); one owner across business lines is not named.
+  - about: cap-lead-management
+    question: Who owns Lead Management? The Vision does not say.
+  - about: cap-product-selection-offer
+    question: Retail Banking runs product offers for retail (Vision §8); does it own Product Selection & Offer for SME and wealth products too? Assigned to Retail Banking pending confirmation.
+  - about: cap-application-capture
+    question: Who owns Application Capture? Digital Channels runs the website and app, but the digital-first principle says channels assist rather than own the journey, and branch and broker channels also capture applications.
+  - about: cap-customer-information-management
+    question: Who owns Customer Information Management (the single verified customer record)? The Vision does not say.
+  - about: cap-compliance-management
+    question: Confirm Financial Crime Compliance owns Compliance Management (evidencing KYC for audit and regulators); it is inferred from FCC setting KYC/AML policy.
+  - about: vs-onboard-customer-approve
+    question: Which capability makes the accept-or-refer decision at the Approve stage? Only Customer Due Diligence (risk rating) is mapped; is a separate application decisioning capability in scope, given credit decisioning is out of scope?
+  - about: cap-account-provisioning
+    question: Is agreement signing (e-signature, Vision §9) part of Account Provisioning, or a separate capability?
+  # Gap assessment (baseline to target), raised in the gap-analysis refinement
+  - about: cap-customer-acquisition
+    question: "Gap not assessed: the Vision says Retail Banking and Wealth Management run acquisition today (§8) but not whether acquisition changes in this initiative. Is Customer Acquisition unchanged, or enhanced under the digital-first principle that every journey can be completed digitally (§3)?"
+  - about: cap-product-selection-offer
+    question: "Gap not assessed: Retail Banking runs product offers today (§8); does Product Selection & Offer change in the target (for example digital product selection for SME and wealth), or stay unchanged?"
+  - about: cap-lead-management
+    question: "Gap not assessed: the Vision does not describe lead management today. Is Lead Management an existing capability (unchanged or enhanced) or new?"
+  - about: cap-customer-information-management
+    question: "Gap not assessed: the Vision implies customers are verified separately per business line today (§3 principle, D2) but does not describe today's customer records. Is the single verified customer record a new capability, or an enhancement of existing customer information management?"
+  - about: vs-onboard-customer-discover-choose
+    question: "Gap not assessed: the baseline process note (§7) starts at the web form and does not describe how prospects discover and choose products today. Is Discover & Choose unchanged or enhanced?"
+  - about: cap-account-provisioning
+    question: "Confirm the gap: Account Provisioning, the Activate stage and Provision Account are marked enhanced by inference from the <10-minute end-to-end objective (O1.2); the Vision does not describe provisioning today beyond Group Operations running it."
+  - about: model
+    question: "The baseline process note (§7) describes a back-office queue, a supervisor sign-off and email hand-offs. Should any of these be modelled as Processes marked eliminated in the target, or are they process design left to process tooling?"

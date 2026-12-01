@@ -1,0 +1,948 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["pyyaml>=6.0.2,<7"]
+# ///
+"""Tests for aea_model.py. Run: uv run tests/aea/bmod-aea/test_aea_model.py"""
+
+import contextlib
+import importlib.util
+import io
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[3]
+SCRIPT = ROOT / "skills" / "aea" / "bmod-aea" / "scripts" / "aea_model.py"
+spec = importlib.util.spec_from_file_location("aea_model", SCRIPT)
+aea_model = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(aea_model)
+
+
+def valid_model():
+    return {
+        "strategy": {
+            "layer": "strategy",
+            "elements": [
+                {"id": "cap-onboarding", "type": "Business Capability", "name": "Customer Onboarding", "source": "vision 2.1"},
+                {"id": "cap-kyc", "type": "Business Capability", "name": "Identity Verification", "source": "vision 2.1"},
+                {"id": "vs-acquire", "type": "Value Stream", "name": "Acquire Customer", "source": "vision 3"},
+                {"id": "vs-acquire-apply", "type": "Value Stream", "name": "Apply", "order": 1, "source": "vision 3"},
+                {"id": "vs-acquire-verify", "type": "Value Stream", "name": "Verify", "order": 2, "source": "vision 3"},
+            ],
+            "relationships": [
+                {"source": "cap-onboarding", "type": "composition", "target": "cap-kyc"},
+                {"source": "vs-acquire", "type": "composition", "target": "vs-acquire-apply"},
+                {"source": "vs-acquire", "type": "composition", "target": "vs-acquire-verify"},
+                {"source": "vs-acquire-apply", "type": "flow", "target": "vs-acquire-verify"},
+                {"source": "cap-onboarding", "type": "serving", "target": "vs-acquire-apply"},
+                {"source": "cap-kyc", "type": "serving", "target": "vs-acquire-verify"},
+                {"source": "cap-onboarding", "type": "realization", "target": "obj-faster"},
+            ],
+        },
+        "motivation": {
+            "layer": "motivation",
+            "elements": [
+                {"id": "drv-churn", "type": "Driver", "name": "Customer churn", "source": "vision 1"},
+                {"id": "goal-growth", "type": "Goal", "name": "Grow retail customers", "source": "vision 1"},
+                {"id": "obj-faster", "type": "Objective", "name": "Onboard in one day", "source": "vision 1", "attributes": {"measures": ["90% within 24h"]}},
+            ],
+            "relationships": [
+                {"source": "drv-churn", "type": "influence", "target": "goal-growth"},
+                {"source": "obj-faster", "type": "realization", "target": "goal-growth"},
+            ],
+        },
+        "business": {
+            "layer": "business",
+            "elements": [
+                {"id": "ou-retail", "type": "Organization Unit", "name": "Retail Banking", "source": "vision 4"},
+                {"id": "ou-ops", "type": "Organization Unit", "name": "Group Operations", "source": "vision 4"},
+                {"id": "proc-open-account", "type": "Process", "name": "Open Account", "source": "vision 3"},
+                {"id": "proc-check-id", "type": "Process", "name": "Check Identity", "source": "vision 3"},
+            ],
+            "relationships": [
+                {"source": "ou-retail", "type": "association", "target": "cap-onboarding", "label": "owns"},
+                {"source": "ou-ops", "type": "association", "target": "cap-kyc", "label": "owns"},
+                {"source": "ou-retail", "type": "assignment", "target": "proc-open-account"},
+                {"source": "proc-open-account", "type": "realization", "target": "cap-onboarding"},
+            ],
+            "open_questions": [{"about": "cap-kyc", "question": "Is KYC owned centrally?"}],
+        },
+    }
+
+
+class AeaModelTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.repo = Path(self.tmp.name)
+        self.write(valid_model())
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write(self, model):
+        folder = self.repo / "model"
+        folder.mkdir(exist_ok=True)
+        for old in folder.glob("*.yaml"):
+            old.unlink()
+        for layer, data in model.items():
+            (folder / f"{layer}.yaml").write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+
+    def run_cli(self, *argv):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            code = aea_model.main(list(argv))
+        return code, (json.loads(out.getvalue()) if out.getvalue() else None)
+
+    def check(self, phase="b"):
+        return self.run_cli("check", "--repository", str(self.repo), "--phase", phase)
+
+    def rules_hit(self, result):
+        return {f["rule"] for f in result["findings"] if f["severity"] == "error"}
+
+    def test_valid_model_passes_phase_b(self):
+        code, result = self.check()
+        self.assertEqual(code, 0, result["findings"])
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["counts"]["open_questions"], 1)
+        self.assertEqual(result["counts"]["unverified_rules_in_pack"], 0)
+        self.assertEqual(result["rules_by_status"], {"unverified": 0, "verified": 66, "house-rule": 17})
+
+    def test_capability_without_owner_fails(self):
+        model = valid_model()
+        model["business"]["relationships"] = [r for r in model["business"]["relationships"] if r["target"] != "cap-kyc"]
+        model["business"]["open_questions"] = []
+        self.write(model)
+        code, result = self.check()
+        self.assertEqual(code, 1)
+        self.assertIn("capability-owned", self.rules_hit(result))
+
+    def test_owner_must_be_organization_unit(self):
+        model = valid_model()
+        model["business"]["elements"].append({"id": "actor-clerk", "type": "Actor", "name": "Clerk", "source": "x"})
+        for rel in model["business"]["relationships"]:
+            if rel["target"] == "cap-kyc":
+                rel["source"] = "actor-clerk"
+        model["business"]["open_questions"] = []
+        self.write(model)
+        _, result = self.check()
+        self.assertIn("capability-owned", self.rules_hit(result))
+
+    def test_stage_without_capability_fails(self):
+        model = valid_model()
+        model["strategy"]["relationships"] = [r for r in model["strategy"]["relationships"] if r["target"] != "vs-acquire-verify" or r["type"] != "serving"]
+        self.write(model)
+        _, result = self.check()
+        self.assertIn("stage-served", self.rules_hit(result))
+
+    def test_untraced_capability_fails(self):
+        model = valid_model()
+        model["strategy"]["elements"].append({"id": "cap-orphan", "type": "Business Capability", "name": "Orphan", "source": "x"})
+        model["business"]["relationships"].append({"source": "ou-ops", "type": "association", "target": "cap-orphan", "label": "owns"})
+        model["motivation"]["relationships"] = []
+        model["strategy"]["relationships"] = [r for r in model["strategy"]["relationships"] if r["type"] != "realization"]
+        self.write(model)
+        _, result = self.check()
+        self.assertIn("motivation-trace", self.rules_hit(result))
+
+    def test_process_sequencing_forbidden_in_phase_b_only(self):
+        model = valid_model()
+        model["business"]["relationships"].append({"source": "proc-open-account", "type": "triggering", "target": "proc-check-id"})
+        self.write(model)
+        _, result = self.check("b")
+        self.assertIn("phase-b-forbidden", self.rules_hit(result))
+        code, result = self.run_cli("check", "--repository", str(self.repo))
+        self.assertNotIn("phase-b-forbidden", self.rules_hit(result))
+
+    def test_relationship_not_in_rule_pack(self):
+        model = valid_model()
+        model["motivation"]["relationships"].append({"source": "goal-growth", "type": "serving", "target": "drv-churn"})
+        self.write(model)
+        _, result = self.check()
+        self.assertIn("not-in-rule-pack", self.rules_hit(result))
+
+    def test_unmapped_and_unknown_types(self):
+        model = valid_model()
+        model["motivation"]["elements"].append({"id": "m-nps", "type": "Measure", "name": "NPS", "source": "x"})
+        model["motivation"]["elements"].append({"id": "x-policy", "type": "Policy", "name": "KYC policy", "source": "x"})
+        self.write(model)
+        _, result = self.check()
+        self.assertTrue({"unmapped-entity", "unknown-type"} <= self.rules_hit(result))
+
+    def test_wrong_layer_and_dangling(self):
+        model = valid_model()
+        model["business"]["elements"].append({"id": "cap-misplaced", "type": "Business Capability", "name": "Misplaced", "source": "x"})
+        model["business"]["relationships"].append({"source": "ou-retail", "type": "association", "target": "cap-missing"})
+        self.write(model)
+        _, result = self.check()
+        self.assertTrue({"wrong-layer", "dangling"} <= self.rules_hit(result))
+
+    def test_duplicate_id_and_layer_mismatch(self):
+        model = valid_model()
+        model["business"]["elements"].append({"id": "ou-retail", "type": "Organization Unit", "name": "Dup", "source": "x"})
+        model["business"]["layer"] = "busines"
+        self.write(model)
+        _, result = self.check()
+        messages = " ".join(f["message"] for f in result["findings"])
+        self.assertIn("duplicate element id", messages)
+        self.assertIn("to match the file name", messages)
+
+    def test_report_written(self):
+        report = self.repo / "views" / "check-report.md"
+        code, result = self.run_cli("check", "--repository", str(self.repo), "--phase", "b", "--report", str(report))
+        self.assertEqual(code, 0)
+        text = report.read_text(encoding="utf-8")
+        self.assertIn("Result: pass", text)
+        self.assertIn("Is KYC owned centrally?", text)
+
+    def test_render_views(self):
+        code, result = self.run_cli("render", "--repository", str(self.repo))
+        self.assertEqual(code, 0)
+        views = self.repo / "views"
+        cap_map = (views / "capability-map.md").read_text(encoding="utf-8")
+        self.assertIn("**Customer Onboarding**", cap_map)
+        self.assertIn("  - **Identity Verification**", cap_map)
+        self.assertIn("owner: Retail Banking", cap_map)
+        streams = (views / "value-streams.md").read_text(encoding="utf-8")
+        self.assertLess(streams.index("Apply"), streams.index("Verify"))
+        self.assertIn("Group Operations", (views / "ownership.md").read_text(encoding="utf-8"))
+        self.assertIn("Onboard in one day", (views / "motivation-trace.md").read_text(encoding="utf-8"))
+
+    def test_rules_unverified_lists_entries(self):
+        code, result = self.run_cli("rules", "--unverified")
+        self.assertEqual((code, result["count"]), (0, 0))
+        _, everything = self.run_cli("rules")
+        self.assertEqual(everything["count"], 83)
+        ids = [e["id"] for e in everything["entries"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertNotIn("R32", ids)
+        self.assertTrue(all(e["status"] in ("verified", "house-rule") and e["verified_on"] == "2026-11-30" for e in everything["entries"]))
+        _, house = self.run_cli("rules", "--status", "house-rule")
+        self.assertEqual(sorted(e["id"] for e in house["entries"]), ["E30", "E31"] + [f"G0{i}" for i in range(1, 10)] + [f"G{i}" for i in range(10, 16)])
+
+    def test_two_owners_fail(self):
+        model = valid_model()
+        model["business"]["relationships"].append({"source": "ou-ops", "type": "association", "target": "cap-onboarding", "label": "owns"})
+        self.write(model)
+        _, result = self.check()
+        messages = [f["message"] for f in result["findings"] if f["rule"] == "capability-owned"]
+        self.assertTrue(any("2 owners" in m for m in messages), messages)
+
+    def test_trace_does_not_pass_through_shared_owner(self):
+        model = valid_model()
+        model["strategy"]["elements"].append({"id": "cap-side", "type": "Business Capability", "name": "Side", "source": "x"})
+        model["business"]["relationships"].append({"source": "ou-retail", "type": "association", "target": "cap-side", "label": "owns"})
+        self.write(model)
+        _, result = self.check()
+        untraced = {f.get("element") for f in result["findings"] if f["rule"] == "motivation-trace"}
+        self.assertEqual(untraced, {"cap-side"})
+
+    def test_completeness_follows_rule_pack(self):
+        pack = yaml.safe_load(aea_model.DEFAULT_RULE_PACK.read_text(encoding="utf-8"))
+        pack["phases"]["b"]["completeness"] = [c for c in pack["phases"]["b"]["completeness"] if c["check"] != "capability-owned"]
+        pack_file = self.repo / "pack.yaml"
+        pack_file.write_text(yaml.safe_dump(pack), encoding="utf-8")
+        model = valid_model()
+        model["business"]["relationships"] = [r for r in model["business"]["relationships"] if r.get("label") != "owns"]
+        self.write(model)
+        code, result = self.run_cli("check", "--repository", str(self.repo), "--phase", "b", "--rule-pack", str(pack_file))
+        self.assertNotIn("capability-owned", self.rules_hit(result))
+
+    def test_assumptions_listed(self):
+        model = valid_model()
+        model["business"]["elements"][1]["source"] = "assumption"
+        self.write(model)
+        _, result = self.check()
+        self.assertEqual([a["id"] for a in result["assumptions"]], ["ou-ops"])
+        self.assertEqual(result["open_questions"][0]["about"], "cap-kyc")
+
+    def test_render_refuses_schema_errors(self):
+        model = valid_model()
+        model["business"]["elements"].append({"id": "Bad Id", "type": "Organization Unit", "name": "Bad"})
+        self.write(model)
+        code, result = self.run_cli("render", "--repository", str(self.repo))
+        self.assertEqual(code, 1)
+        self.assertFalse(result["ok"])
+        self.assertTrue(result["findings"])
+        self.assertFalse((self.repo / "views").exists())
+
+    def test_scalar_element_is_schema_finding(self):
+        model = valid_model()
+        model["business"]["elements"].append("just a string")
+        self.write(model)
+        code, result = self.check()
+        self.assertEqual(code, 1)
+        self.assertTrue(any("must be a mapping" in f["message"] for f in result["findings"]))
+
+    def test_broken_rule_pack_is_usage_error(self):
+        pack_file = self.repo / "pack.yaml"
+        pack_file.write_text(yaml.safe_dump({"layers": ["business"], "elements": [{"togaf": "Actor", "layer": "business"}]}), encoding="utf-8")
+        code, _ = self.run_cli("check", "--repository", str(self.repo), "--rule-pack", str(pack_file))
+        self.assertEqual(code, 2)
+
+    def test_rules_entities(self):
+        code, result = self.run_cli("rules", "--entities")
+        self.assertEqual(code, 0)
+        togaf = {e["togaf"] for e in result["entities"]}
+        self.assertIn("Organization Unit", togaf)
+        self.assertIn("Measure", {u["togaf"] for u in result["unmapped"]})
+
+    def test_snapshot_and_diff(self):
+        snap = self.repo / "snap.json"
+        code, _ = self.run_cli("snapshot", "--repository", str(self.repo), "--out", str(snap))
+        self.assertEqual(code, 0)
+        model = valid_model()
+        model["business"]["elements"][0]["name"] = "Retail & Business Banking"
+        model["business"]["elements"].pop(3)  # proc-check-id
+        model["business"]["elements"].append({"id": "ou-digital", "type": "Organization Unit", "name": "Digital", "source": "x"})
+        model["business"]["open_questions"] = []
+        self.write(model)
+        code, result = self.run_cli("diff", "--repository", str(self.repo), "--since", str(snap))
+        self.assertEqual(code, 0)
+        self.assertEqual([e["id"] for e in result["added"]], ["ou-digital"])
+        self.assertEqual([e["id"] for e in result["removed"]], ["proc-check-id"])
+        self.assertEqual(result["renamed"], [{"id": "ou-retail", "from": "Retail Banking", "to": "Retail & Business Banking"}])
+        self.assertEqual(len(result["open_questions_resolved"]), 1)
+
+    def test_wrong_scalar_types_are_schema_findings(self):
+        model = valid_model()
+        model["business"]["relationships"].append({"source": ["ou-retail"], "type": "association", "target": "cap-kyc"})
+        model["strategy"]["elements"][4]["order"] = "two"
+        self.write(model)
+        code, result = self.check()
+        self.assertEqual(code, 1)
+        messages = " ".join(f["message"] for f in result["findings"] if f["rule"] == "schema")
+        self.assertIn("`source` must be text", messages)
+        self.assertIn("`order` must be a whole number", messages)
+        code, result = self.run_cli("render", "--repository", str(self.repo))
+        self.assertEqual(code, 1)
+
+    def test_missing_source_is_error_in_phase_b_only(self):
+        model = valid_model()
+        del model["business"]["elements"][0]["source"]
+        self.write(model)
+        _, result = self.check()
+        self.assertIn("source-traced", self.rules_hit(result))
+        code, result = self.run_cli("check", "--repository", str(self.repo))
+        self.assertNotIn("source-traced", self.rules_hit(result))
+
+    def test_stage_order_missing_or_shared(self):
+        model = valid_model()
+        model["strategy"]["elements"][4]["order"] = 1
+        self.write(model)
+        _, result = self.check()
+        self.assertIn("stage-ordered", self.rules_hit(result))
+        del model["strategy"]["elements"][4]["order"]
+        self.write(model)
+        _, result = self.check()
+        self.assertIn("no `order`", " ".join(f["message"] for f in result["findings"]))
+
+    def test_snapshot_of_new_repository_and_outside_phase(self):
+        empty = self.repo / "fresh"
+        empty.mkdir()
+        snap = self.repo / "fresh.json"
+        code, result = self.run_cli("snapshot", "--repository", str(empty), "--out", str(snap))
+        self.assertEqual((code, result["elements"]), (0, 0))
+        model = valid_model()
+        model["application"] = {"layer": "application", "elements": [{"id": "app-crm", "type": "Logical Application Component", "name": "CRM", "source": "x"}]}
+        (empty / "model").mkdir()
+        for layer, data in model.items():
+            (empty / "model" / f"{layer}.yaml").write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+        code, result = self.run_cli("diff", "--repository", str(empty), "--since", str(snap), "--phase", "b")
+        self.assertEqual(code, 0)
+        self.assertEqual([e["id"] for e in result["added_outside_phase"]], ["app-crm"])
+
+    def test_owner_pending_with_open_question_is_warning(self):
+        model = valid_model()
+        model["business"]["relationships"] = [r for r in model["business"]["relationships"] if r["target"] != "cap-kyc"]
+        self.write(model)  # valid_model already has an open question about cap-kyc
+        code, result = self.check()
+        self.assertEqual(code, 0, result["findings"])
+        pending = [f for f in result["findings"] if f["rule"] == "owner-pending"]
+        self.assertEqual([(f["severity"], f["element"]) for f in pending], [("warning", "cap-kyc")])
+
+    def test_unowned_without_question_is_error_even_with_other_questions(self):
+        model = valid_model()
+        model["business"]["relationships"] = [r for r in model["business"]["relationships"] if r["target"] != "cap-onboarding" or r.get("label") != "owns"]
+        model["business"]["open_questions"].append({"about": "model", "question": "General scope question"})
+        self.write(model)
+        _, result = self.check()
+        owned = [f for f in result["findings"] if f["rule"] == "capability-owned"]
+        self.assertEqual([(f["severity"], f["element"]) for f in owned], [("error", "cap-onboarding")])
+
+    def test_two_owners_still_error_with_open_question(self):
+        model = valid_model()
+        model["business"]["relationships"].append({"source": "ou-retail", "type": "association", "target": "cap-kyc", "label": "owns"})
+        self.write(model)
+        _, result = self.check()
+        self.assertIn("capability-owned", self.rules_hit(result))
+
+    def test_relationship_basis(self):
+        model = valid_model()
+        model["business"]["relationships"][0]["basis"] = "inferred"
+        model["business"]["relationships"][1]["basis"] = "assumed"
+        model["business"]["relationships"][2]["basis"] = "stated"
+        self.write(model)
+        code, result = self.check()
+        self.assertEqual(code, 0, result["findings"])
+        self.assertEqual([r["basis"] for r in result["relationship_assumptions"]], ["inferred", "assumed"])
+        self.assertIn("ou-retail -[association:owns]-> cap-onboarding", result["relationship_assumptions"][0]["relationship"])
+        model["business"]["relationships"][0]["basis"] = "guessed"
+        self.write(model)
+        code, result = self.check()
+        self.assertEqual(code, 1)
+        self.assertTrue(any("`basis` is 'guessed'" in f["message"] for f in result["findings"]))
+
+    def test_report_lists_relationship_assumptions(self):
+        model = valid_model()
+        model["business"]["relationships"][0]["basis"] = "assumed"
+        self.write(model)
+        report = self.repo / "views" / "check-report.md"
+        self.run_cli("check", "--repository", str(self.repo), "--phase", "b", "--report", str(report))
+        self.assertIn("## Relationships not stated in the input", report.read_text(encoding="utf-8"))
+
+    def test_objective_decision_recorded_in_pack(self):
+        pack = yaml.safe_load(aea_model.DEFAULT_RULE_PACK.read_text(encoding="utf-8"))
+        objective = next(e for e in pack["elements"] if e["togaf"] == "Objective")
+        self.assertEqual((objective["id"], objective["archimate"], objective["status"]), ("E07", "Outcome", "verified"))
+        self.assertIn("preserves measurability", objective["note"])
+        self.assertEqual((objective["verified_by"], objective["verified_on"]), ("Chief Architect / project owner", "2026-11-30"))
+        self.assertNotIn("decision", objective)
+
+    # ------------------------------------------------------------ gap analysis
+
+    def with_gaps(self):
+        model = valid_model()
+        gaps = {"cap-onboarding": "enhanced", "cap-kyc": "new", "proc-open-account": "unchanged", "proc-check-id": "eliminated", "ou-retail": "unchanged"}
+        for layer in model.values():
+            for el in layer["elements"]:
+                if el["id"] in gaps:
+                    el["gap"] = gaps[el["id"]]
+        model["business"]["relationships"].append({"source": "proc-check-id", "type": "realization", "target": "cap-kyc"})
+        return model
+
+    def test_gap_status_is_validated_and_counted(self):
+        model = self.with_gaps()
+        self.write(model)
+        code, result = self.check()
+        self.assertEqual(code, 0, result["findings"])
+        self.assertEqual(result["gaps"], {"unchanged": 2, "enhanced": 1, "new": 1, "eliminated": 1, "not_assessed": 4})
+        model["strategy"]["elements"][0]["gap"] = "retired"
+        self.write(model)
+        code, result = self.check()
+        self.assertEqual(code, 1)
+        self.assertTrue(any("`gap` is 'retired'" in f["message"] for f in result["findings"]))
+
+    def test_eliminated_elements_skip_completeness(self):
+        model = self.with_gaps()
+        model["strategy"]["elements"].append({"id": "cap-legacy", "type": "Business Capability", "name": "Paper Filing", "source": "x", "gap": "eliminated"})
+        self.write(model)  # no owner, no trace: fine because it is being retired
+        code, result = self.check()
+        self.assertEqual(code, 0, result["findings"])
+
+    def test_gap_consistency_warnings(self):
+        model = self.with_gaps()
+        model["business"]["relationships"] = [r for r in model["business"]["relationships"] if r["source"] != "proc-open-account" or r["target"] != "cap-onboarding"]
+        model["business"]["relationships"].append({"source": "proc-check-id", "type": "realization", "target": "cap-onboarding"})
+        model["strategy"]["elements"][0]["gap"] = "eliminated"  # cap-onboarding, parent of cap-kyc
+        self.write(model)
+        _, result = self.check()
+        messages = {(f["element"], f["message"]) for f in result["findings"] if f["rule"] == "gap-consistency"}
+        self.assertIn(("cap-kyc", "its parent capability cap-onboarding is eliminated"), messages)
+        self.assertIn(("vs-acquire-apply", "every capability serving this stage is eliminated"), messages)
+        model["strategy"]["elements"][0]["gap"] = "enhanced"
+        self.write(model)
+        _, result = self.check()
+        self.assertIn(("cap-onboarding", "every element realizing this capability is eliminated"), {(f["element"], f["message"]) for f in result["findings"] if f["rule"] == "gap-consistency"})
+
+    def test_gap_analysis_view(self):
+        self.write(self.with_gaps())
+        code, _ = self.run_cli("render", "--repository", str(self.repo))
+        self.assertEqual(code, 0)
+        text = (self.repo / "views" / "gap-analysis.md").read_text(encoding="utf-8")
+        self.assertIn("## Business Capability", text)
+        self.assertIn("| Baseline \\ Target | Customer Onboarding | Identity Verification | Eliminated |", text)
+        self.assertIn("| Customer Onboarding | Enhanced |  |  |", text)
+        self.assertIn("| New |  | New |  |", text)
+        self.assertIn("| Check Identity |  | Eliminated |", text)
+        self.assertIn("Not assessed: Group Operations.", text)
+        self.assertIn("Not assessed yet: Acquire Customer, Apply, Verify.", text)
+        roadmap = text[text.index("## Candidate roadmap components"):]
+        self.assertIn("### Customer Onboarding `cap-onboarding`", roadmap)
+        self.assertLess(roadmap.index("**new** Business Capability Identity Verification"), roadmap.index("**enhanced** Business Capability Customer Onboarding"))
+        self.assertIn("**eliminated** Process Check Identity", roadmap)
+        self.assertNotIn("Open Account", roadmap)
+
+    # ------------------------------------------------------------ export
+
+    def export(self, *extra):
+        out = self.repo / "exports" / "archimate-model.xml"
+        code, result = self.run_cli("export", "--repository", str(self.repo), "--format", "archimate-xml", *extra)
+        return code, result, out
+
+    def test_export_structure(self):
+        import xml.etree.ElementTree as ET
+        model = self.with_gaps()
+        model["business"]["relationships"][0]["basis"] = "inferred"
+        self.write(model)
+        code, result, out = self.export()
+        self.assertEqual(code, 0, result)
+        ns = {"a": aea_model.ARCHIMATE_NS}
+        xsi_type = f"{{{aea_model.XSI_NS}}}type"
+        root = ET.parse(out).getroot()
+        self.assertEqual(root.tag, f"{{{aea_model.ARCHIMATE_NS}}}model")
+        self.assertEqual([c.tag.split("}")[1] for c in root], ["name", "documentation", "elements", "relationships", "propertyDefinitions"])
+        elements = root.findall("a:elements/a:element", ns)
+        ids = [e.get("identifier") for e in elements]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(len(elements), result["elements"])
+        pack = yaml.safe_load(aea_model.DEFAULT_RULE_PACK.read_text(encoding="utf-8"))
+        known = {e["archimate"].replace(" ", "") for e in pack["elements"] if "archimate" in e}
+        self.assertTrue({e.get(xsi_type) for e in elements} <= known)
+        by_id = {e.get("identifier"): e for e in elements}
+        self.assertEqual(by_id["id-ou-retail"].get(xsi_type), "BusinessActor")
+        self.assertEqual(by_id["id-obj-faster"].get(xsi_type), "Outcome")
+        relationships = root.findall("a:relationships/a:relationship", ns)
+        rel_ids = [r.get("identifier") for r in relationships]
+        self.assertEqual(len(rel_ids), len(set(rel_ids)))
+        self.assertTrue(set(rel_ids).isdisjoint(ids))
+        for r in relationships:
+            self.assertIn(r.get("source"), by_id)
+            self.assertIn(r.get("target"), by_id)
+            self.assertIn(r.get(xsi_type), {t.capitalize() for t in aea_model.RELATIONSHIP_TYPES})
+        owns = [r for r in relationships if r.findtext("a:name", namespaces=ns) == "owns"]
+        self.assertEqual(len(owns), 2)
+        definitions = {d.get("identifier") for d in root.findall("a:propertyDefinitions/a:propertyDefinition", ns)}
+        refs = {p.get("propertyDefinitionRef") for p in root.iter(f"{{{aea_model.ARCHIMATE_NS}}}property")}
+        self.assertTrue(refs <= definitions)
+        props = {p.get("propertyDefinitionRef"): p.findtext("a:value", namespaces=ns) for p in by_id["id-cap-onboarding"].iter(f"{{{aea_model.ARCHIMATE_NS}}}property")}
+        self.assertEqual(props["pd-togaf-entity"], "Business Capability")
+        self.assertEqual(props["pd-gap"], "enhanced")
+
+    def test_export_is_deterministic(self):
+        self.write(self.with_gaps())
+        _, _, out = self.export()
+        first = out.read_bytes()
+        model = self.with_gaps()
+        for layer in model.values():  # same model, different file order
+            layer["elements"].reverse()
+            layer.get("relationships", []).reverse()
+        self.write(model)
+        self.export()
+        self.assertEqual(first, out.read_bytes())
+        self.assertTrue(first.startswith(b"<?xml version='1.0' encoding='utf-8'?>"))
+
+    def test_export_refuses_a_failing_model(self):
+        model = valid_model()
+        model["motivation"]["relationships"].append({"source": "goal-growth", "type": "serving", "target": "drv-churn"})
+        self.write(model)
+        code, result, out = self.export()
+        self.assertEqual(code, 1)
+        self.assertFalse(result["ok"])
+        self.assertFalse(out.exists())
+
+    def test_export_custom_path_and_name(self):
+        import xml.etree.ElementTree as ET
+        self.write(valid_model())
+        target = self.repo / "elsewhere" / "m.xml"
+        code, result, _ = self.export("--out", str(target), "--name", "Northbridge")
+        self.assertEqual(code, 0)
+        name = ET.parse(target).getroot().find(f"{{{aea_model.ARCHIMATE_NS}}}name")
+        self.assertEqual(name.text, "Northbridge")
+        self.assertEqual(name.get("{http://www.w3.org/XML/1998/namespace}lang"), "en")
+
+    def test_diff_reports_gap_changes(self):
+        snap = self.repo / "snap.json"
+        self.run_cli("snapshot", "--repository", str(self.repo), "--out", str(snap))
+        self.write(self.with_gaps())
+        code, result = self.run_cli("diff", "--repository", str(self.repo), "--since", str(snap))
+        self.assertEqual(code, 0)
+        self.assertIn({"id": "cap-kyc", "from": None, "to": "new"}, result["gap_changes"])
+        self.assertEqual(len(result["gap_changes"]), 5)
+        self.assertEqual((result["added"], result["renamed"]), ([], []))
+
+    # ------------------------------------------------------------ rule pack audit (2026-11-30)
+
+    def allowed(self, source, rel, target):
+        pack = aea_model.RulePack(yaml.safe_load(aea_model.DEFAULT_RULE_PACK.read_text(encoding="utf-8")), aea_model.DEFAULT_RULE_PACK)
+        src = next(e for e in pack.elements.values() if e["archimate"] == source)
+        return pack.allowing_rule(source, rel, target, src["layer"])
+
+    def test_r05_influence_targets_motivation_elements(self):
+        self.assertEqual(self.allowed("Capability", "influence", "Goal")["id"], "R05")
+        self.assertEqual(self.allowed("Driver", "influence", "Goal")["id"], "R05")
+        self.assertIsNone(self.allowed("Goal", "influence", "Business Process"))
+        self.assertIsNone(self.allowed("Stakeholder", "influence", "Goal"))
+        self.assertIsNone(self.allowed("Goal", "influence", "Stakeholder"))
+
+    def test_r32_deleted_contract_specialization_rejected(self):
+        self.assertIsNone(self.allowed("Contract", "specialization", "Business Object"))
+        model = valid_model()
+        model["business"]["elements"].append({"id": "ctr-terms", "type": "Contract", "name": "Account terms", "source": "x"})
+        model["business"]["elements"].append({"id": "bi-agreement", "type": "Business Information", "name": "Agreement", "source": "x"})
+        model["business"]["relationships"].append({"source": "ctr-terms", "type": "specialization", "target": "bi-agreement"})
+        self.write(model)
+        _, result = self.check()
+        self.assertIn("not-in-rule-pack", self.rules_hit(result))
+
+    def test_r38_node_composes_system_software(self):
+        self.assertEqual(self.allowed("Node", "composition", "System Software")["id"], "R38")
+        self.assertEqual(self.allowed("Node", "aggregation", "System Software")["id"], "R38")
+        self.assertIsNone(self.allowed("Node", "assignment", "System Software"))
+
+    def test_r14_principle_realizes_outcome(self):
+        self.assertEqual(self.allowed("Principle", "realization", "Outcome")["id"], "R14")
+
+    def test_e22_location_lives_in_other_layer(self):
+        model = valid_model()
+        model["other"] = {"layer": "other", "elements": [{"id": "loc-hq", "type": "Location", "name": "Head office", "source": "x"}],
+                          "relationships": [{"source": "loc-hq", "type": "aggregation", "target": "ou-retail"}]}
+        self.write(model)
+        code, result = self.check()
+        self.assertEqual(code, 0, result["findings"])
+        model["business"]["elements"].append(model.pop("other")["elements"][0])
+        self.write(model)
+        _, result = self.check()
+        self.assertIn("wrong-layer", self.rules_hit(result))
+
+    def test_findings_name_the_rule(self):
+        pack = yaml.safe_load(aea_model.DEFAULT_RULE_PACK.read_text(encoding="utf-8"))
+        r06 = next(r for r in pack["relationships"] if r["id"] == "R06")
+        r06.update(status="unverified")
+        for key in ("verified_by", "verified_on"):
+            r06.pop(key)
+        pack_file = self.repo / "pack.yaml"
+        pack_file.write_text(yaml.safe_dump(pack), encoding="utf-8")
+        _, result = self.run_cli("check", "--repository", str(self.repo), "--phase", "b", "--rule-pack", str(pack_file))
+        notes = [f for f in result["findings"] if f["rule"] == "unverified-rule"]
+        self.assertTrue(notes and all(f["rule_id"] == "R06" for f in notes))
+        self.assertEqual(result["counts"]["unverified_rules_in_pack"], 1)
+
+    def broken_pack(self, mutate):
+        pack = yaml.safe_load(aea_model.DEFAULT_RULE_PACK.read_text(encoding="utf-8"))
+        mutate(pack)
+        pack_file = self.repo / "pack.yaml"
+        pack_file.write_text(yaml.safe_dump(pack), encoding="utf-8")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(out):
+            code = aea_model.main(["rules", "--rule-pack", str(pack_file)])
+        return code, out.getvalue()
+
+    def test_pack_validation(self):
+        cases = {
+            "used twice": lambda p: p["relationships"][1].update(id="R01"),
+            "needs at least one `citation`": lambda p: p["relationships"][0].update(citation=[]),
+            "needs `verified_by`": lambda p: p["elements"][0].pop("verified_by"),
+            "YYYY-MM-DD": lambda p: p["phases"]["b"]["completeness"][0].update(verified_on="30/11/2026"),
+            "`status` is 'rejected'": lambda p: p["elements"][1].update(status="rejected"),
+            "pre-0.2.0 schema": lambda p: p["elements"][2].update(verified=True),
+            "spec, edition, section": lambda p: p["elements"][3].update(citation=[{"spec": "ArchiMate", "edition": "3.2"}]),
+            "`id` must be": lambda p: p["elements"][4].update(id="cap-1"),
+        }
+        for expected, mutate in cases.items():
+            code, err = self.broken_pack(mutate)
+            self.assertEqual(code, 2, expected)
+            self.assertIn(expected, err)
+
+    def test_house_rule_needs_no_citation_and_unverified_needs_no_signoff(self):
+        def mutate(p):
+            p["phases"]["b"]["forbidden"][0]["citation"] = []
+            p["relationships"][2].update(status="unverified")
+            p["relationships"][2].pop("verified_by")
+            p["relationships"][2].pop("verified_on")
+        code, err = self.broken_pack(mutate)
+        self.assertEqual(code, 0, err)
+
+    # ------------------------------------------------------------ Phase A
+
+    def phase_a_model(self):
+        return {
+            "motivation": {
+                "layer": "motivation",
+                "elements": [
+                    {"id": "stk-ceo", "type": "Stakeholder", "name": "Chief Executive", "source": "Architecture Vision, Stakeholders, S1"},
+                    {"id": "drv-churn", "type": "Driver", "name": "Customer churn", "source": "Architecture Vision, Drivers, D1"},
+                    {"id": "drv-reg", "type": "Driver", "name": "Regulatory review", "source": "Architecture Vision, Drivers, D2"},
+                    {"id": "asm-kyc-gaps", "type": "Assessment", "name": "KYC evidence inconsistent", "source": "Architecture Vision, Drivers, D2"},
+                    {"id": "goal-growth", "type": "Goal", "name": "Grow customers", "source": "Architecture Vision, Goals, G1"},
+                    {"id": "goal-compliant", "type": "Goal", "name": "Compliant by design", "source": "Architecture Vision, Goals, G2"},
+                    {"id": "obj-complete", "type": "Objective", "name": "85% completion by FY27", "source": "Architecture Vision, Objectives, O1.1", "attributes": {"measures": ["completion rate 85% by end FY27"]}},
+                    {"id": "obj-inspection", "type": "Objective", "name": "Pass KYC re-inspection", "source": "Architecture Vision, Objectives, O2.1"},
+                    {"id": "con-core", "type": "Constraint", "name": "No core banking change", "source": "Architecture Vision, Constraints, C1"},
+                ],
+                "relationships": [
+                    {"source": "stk-ceo", "type": "association", "target": "drv-churn"},
+                    {"source": "drv-churn", "type": "influence", "target": "goal-growth"},
+                    {"source": "asm-kyc-gaps", "type": "association", "target": "drv-reg"},
+                    {"source": "asm-kyc-gaps", "type": "influence", "target": "goal-compliant"},
+                    {"source": "obj-complete", "type": "realization", "target": "goal-growth"},
+                    {"source": "obj-inspection", "type": "realization", "target": "goal-compliant"},
+                    {"source": "con-core", "type": "realization", "target": "goal-growth"},
+                ],
+                "open_questions": [{"about": "obj-inspection", "question": "What measure defines passing?", "owner": "Chief Risk Officer"}],
+            },
+            "strategy": {
+                "layer": "strategy",
+                "elements": [{"id": "cap-onboarding", "type": "Business Capability", "name": "Customer Onboarding", "source": "Architecture Vision, Capabilities in scope, CAP1"}],
+                "relationships": [{"source": "cap-onboarding", "type": "realization", "target": "obj-complete"}],
+            },
+        }
+
+    def check_a(self):
+        return self.run_cli("check", "--repository", str(self.repo), "--phase", "a")
+
+    def test_phase_a_model_passes_with_measure_pending(self):
+        self.write(self.phase_a_model())
+        code, result = self.check_a()
+        self.assertEqual(code, 0, result["findings"])
+        pending = [(f["severity"], f["element"]) for f in result["findings"] if f["rule"] == "measure-pending"]
+        self.assertEqual(pending, [("warning", "obj-inspection")])
+        self.assertEqual(result["open_questions"][0]["owner"], "Chief Risk Officer")
+
+    def test_g11_unmeasured_without_owned_question_is_error(self):
+        model = self.phase_a_model()
+        model["motivation"]["open_questions"][0].pop("owner")
+        self.write(model)
+        _, result = self.check_a()
+        self.assertIn("objective-measured", self.rules_hit(result))
+        model["motivation"]["open_questions"] = []
+        self.write(model)
+        _, result = self.check_a()
+        self.assertIn("objective-measured", self.rules_hit(result))
+
+    def test_g12_goal_needs_a_driver(self):
+        model = self.phase_a_model()
+        model["motivation"]["relationships"] = [r for r in model["motivation"]["relationships"] if r["source"] != "asm-kyc-gaps" or r["type"] != "association"]
+        self.write(model)  # the assessment no longer ties goal-compliant to a driver
+        _, result = self.check_a()
+        self.assertEqual({f["element"] for f in result["findings"] if f["rule"] == "goal-driven"}, {"goal-compliant"})
+        model = self.phase_a_model()
+        model["motivation"]["relationships"] = [r for r in model["motivation"]["relationships"] if r["target"] != "goal-growth" or r["type"] != "influence"]
+        self.write(model)
+        _, result = self.check_a()
+        self.assertEqual({f["element"] for f in result["findings"] if f["rule"] == "goal-driven"}, {"goal-growth"})
+
+    def test_g13_objective_realizes_goal_and_capability_traces(self):
+        model = self.phase_a_model()
+        model["motivation"]["relationships"] = [r for r in model["motivation"]["relationships"] if r["source"] != "obj-inspection"]
+        model["strategy"]["relationships"] = []
+        self.write(model)
+        _, result = self.check_a()
+        self.assertEqual({f["element"] for f in result["findings"] if f["rule"] == "vision-traced"}, {"obj-inspection", "cap-onboarding"})
+
+    def test_g14_every_open_question_has_an_owner(self):
+        model = self.phase_a_model()
+        model["motivation"]["open_questions"].append({"about": "model", "question": "Is wealth in scope?"})
+        self.write(model)
+        code, result = self.check_a()
+        self.assertEqual(code, 1)
+        self.assertEqual([f["element"] for f in result["findings"] if f["rule"] == "question-owned"], ["model"])
+        self.write(self.phase_a_model())
+        code, result = self.run_cli("check", "--repository", str(self.repo), "--phase", "b")
+        self.assertNotIn("question-owned", self.rules_hit(result))
+
+    def test_g15_no_decomposition_or_value_streams_before_phase_b(self):
+        model = self.phase_a_model()
+        model["strategy"]["elements"] += [
+            {"id": "cap-kyc", "type": "Business Capability", "name": "Identity Verification", "source": "Architecture Vision, Capabilities in scope, CAP1"},
+            {"id": "vs-onboard", "type": "Value Stream", "name": "Onboard Customer", "source": "Architecture Vision, Capabilities in scope, CAP1"},
+        ]
+        model["strategy"]["relationships"].append({"source": "cap-onboarding", "type": "composition", "target": "cap-kyc"})
+        self.write(model)
+        _, result = self.check_a()
+        scope = [f for f in result["findings"] if f["rule"] == "phase-a-scope"]
+        self.assertEqual(({f.get("element") for f in scope} - {None}, len(scope)), ({"vs-onboard"}, 2))
+        model["business"] = {"layer": "business", "elements": [{"id": "ou-retail", "type": "Organization Unit", "name": "Retail", "source": "Architecture Vision, Stakeholders, S1"}]}
+        self.write(model)  # Phase B has run: its checks judge decomposition and value streams
+        _, result = self.check_a()
+        self.assertNotIn("phase-a-scope", self.rules_hit(result))
+
+    def test_g10_source_traced_in_phase_a(self):
+        model = self.phase_a_model()
+        del model["motivation"]["elements"][1]["source"]
+        self.write(model)
+        _, result = self.check_a()
+        self.assertIn("source-traced", self.rules_hit(result))
+
+    def test_phase_a_does_not_run_phase_b_checks_and_diff_flags_layers(self):
+        self.write(self.phase_a_model())
+        _, result = self.check_a()
+        self.assertTrue(self.rules_hit(result).isdisjoint({"capability-owned", "stage-served", "motivation-trace"}))
+        empty = self.repo / "fresh"
+        empty.mkdir()
+        snap = self.repo / "fresh.json"
+        self.run_cli("snapshot", "--repository", str(empty), "--out", str(snap))
+        (empty / "model").mkdir()
+        model = self.phase_a_model()
+        model["business"] = {"layer": "business", "elements": [{"id": "ou-retail", "type": "Organization Unit", "name": "Retail", "source": "x"}]}
+        for layer, data in model.items():
+            (empty / "model" / f"{layer}.yaml").write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+        _, result = self.run_cli("diff", "--repository", str(empty), "--since", str(snap), "--phase", "a")
+        self.assertEqual([e["id"] for e in result["added_outside_phase"]], ["ou-retail"])
+
+    def test_open_question_owner_must_be_text(self):
+        model = self.phase_a_model()
+        model["motivation"]["open_questions"][0]["owner"] = ["CRO"]
+        self.write(model)
+        code, result = self.check_a()
+        self.assertEqual(code, 1)
+        self.assertTrue(any("`owner` must be text" in f["message"] for f in result["findings"]))
+
+    VISION = """# Architecture Vision: Onboarding
+
+## Stakeholders
+- **S1 Chief Executive**: sponsor.
+
+## Drivers
+- **D1 Customer churn**: a third of applicants abandon.
+- **D2 Regulatory review**: KYC evidence inconsistent.
+
+## Goals
+- **G1 Grow customers** (D1)
+- **G2 Compliant by design** (D2)
+
+## Objectives
+- **O1.1 85% completion by FY27** under G1.
+- **O2.1 Pass KYC re-inspection** under G2, unmeasured.
+
+## Constraints
+- **C1 No core banking change**
+
+## Capabilities in scope
+| Capability | Goals |
+|---|---|
+| **CAP1 Customer Onboarding** | G1 |
+
+## Open decisions
+- O2.1: what measure defines passing? Decides: Chief Risk Officer.
+
+## Target vision
+| Goal | Objectives | Capabilities |
+|---|---|---|
+| **G1** | O1.1 | CAP1 |
+"""
+
+    def write_vision(self, text=None):
+        path = self.repo / "vision.md"
+        path.write_text(text or self.VISION, encoding="utf-8")
+        return path
+
+    def test_trace_vision_lines_up(self):
+        self.write(self.phase_a_model())
+        code, result = self.run_cli("trace", "--repository", str(self.repo), "--vision", str(self.write_vision()))
+        self.assertEqual(code, 0, result)
+        self.assertEqual(result["vision_labels"], 9)
+        self.assertEqual((result["missing_in_model"], result["unknown_citations"], result["unmatched_open_decisions"]), ([], [], []))
+
+    def test_trace_reports_gaps(self):
+        model = self.phase_a_model()
+        model["motivation"]["elements"] = [e for e in model["motivation"]["elements"] if e["id"] != "stk-ceo"]
+        model["motivation"]["elements"].append({"id": "prn-x", "type": "Principle", "name": "Ghost", "source": "Architecture Vision, Principles, P9"})
+        model["motivation"]["open_questions"] = []
+        self.write(model)
+        code, result = self.run_cli("trace", "--repository", str(self.repo), "--vision", str(self.write_vision()))
+        self.assertEqual(code, 1)
+        self.assertEqual(result["missing_in_model"], [{"label": "S1", "section": "stakeholders"}])
+        self.assertEqual([u["element"] for u in result["unknown_citations"]], ["prn-x"])
+        self.assertEqual(len(result["unmatched_open_decisions"]), 1)
+
+    def test_g10_source_must_cite_the_vision_in_phase_a(self):
+        model = self.phase_a_model()
+        model["motivation"]["elements"][1]["source"] = "the memo"
+        model["motivation"]["elements"][2]["source"] = "assumption"
+        self.write(model)
+        _, result = self.check_a()
+        flagged = {f["element"] for f in result["findings"] if f["rule"] == "source-traced"}
+        self.assertEqual(flagged, {"drv-churn"})
+        _, result = self.check()  # Phase B keeps free-text sources
+        self.assertNotIn("drv-churn", {f.get("element") for f in result["findings"] if f["rule"] == "source-traced"})
+
+    def test_snapshot_keeps_question_owner(self):
+        self.write(self.phase_a_model())
+        snap = self.repo / "snap.json"
+        self.run_cli("snapshot", "--repository", str(self.repo), "--out", str(snap))
+        self.assertEqual(json.loads(snap.read_text(encoding="utf-8"))["open_questions"][0]["owner"], "Chief Risk Officer")
+
+    def test_trace_nested_decisions_tables_and_duplicates(self):
+        vision = self.VISION.replace(
+            "- O2.1: what measure defines passing? Decides: Chief Risk Officer.",
+            "- O2.1: what measure defines passing?\n  - Decides: Chief Risk Officer\n  - Why: the letter gives no threshold",
+        ).replace("- **O1.1 85% completion by FY27** under G1.", "| **G1** | **O1.1** 85% completion by FY27 |")
+        vision = vision.replace("- **D2 Regulatory review**", "- **D2 Regulatory review**\n- **D2 Duplicate**")
+        self.write(self.phase_a_model())
+        code, result = self.run_cli("trace", "--repository", str(self.repo), "--vision", str(self.write_vision(vision)))
+        self.assertEqual(result["open_decisions"], 1)
+        self.assertEqual(result["unmatched_open_decisions"], [])
+        self.assertNotIn({"label": "O1.1", "section": "objectives"}, result["missing_in_model"])
+        self.assertNotIn("obj-complete", [u["element"] for u in result["unknown_citations"]])
+        self.assertEqual(result["duplicate_labels"], ["D2"])
+        self.assertEqual(code, 1)
+
+    def test_trace_misfiled_citations_and_label_case(self):
+        model = self.phase_a_model()
+        model["motivation"]["elements"][4]["source"] = "Architecture Vision, Drivers, G1"  # goal-growth filed under Drivers
+        model["motivation"]["elements"][1]["source"] = "Architecture Vision, Drivers, d1"  # lower-case label
+        self.write(model)
+        code, result = self.run_cli("trace", "--repository", str(self.repo), "--vision", str(self.write_vision()))
+        self.assertEqual([m["element"] for m in result["misfiled_citations"]], ["goal-growth"])
+        self.assertEqual(result["unknown_citations"], [])
+        self.assertNotIn({"label": "D1", "section": "drivers"}, result["missing_in_model"])
+
+    def test_trace_reports_missing_sections_and_schema_errors(self):
+        model = self.phase_a_model()
+        model["motivation"]["elements"].append({"id": "Bad Id", "type": "Goal", "name": "x"})
+        self.write(model)
+        vision = self.VISION.replace("## Stakeholders", "## People")
+        code, result = self.run_cli("trace", "--repository", str(self.repo), "--vision", str(self.write_vision(vision)))
+        self.assertEqual(code, 1)
+        self.assertIn("stakeholders", result["sections_not_found"])
+        self.assertTrue(result["schema_errors"])
+
+    def test_diff_reports_owner_changes(self):
+        self.write(self.phase_a_model())
+        snap = self.repo / "snap.json"
+        self.run_cli("snapshot", "--repository", str(self.repo), "--out", str(snap))
+        model = self.phase_a_model()
+        model["motivation"]["open_questions"][0]["owner"] = "Chief Executive"
+        self.write(model)
+        _, result = self.run_cli("diff", "--repository", str(self.repo), "--since", str(snap))
+        self.assertEqual(result["open_question_owner_changes"], [{"about": "obj-inspection", "question": "What measure defines passing?", "from": "Chief Risk Officer", "to": "Chief Executive"}])
+
+    def test_schema_command_prints_the_shape(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = aea_model.main(["schema"])
+        self.assertEqual(code, 0)
+        self.assertIn("open_questions:", out.getvalue())
+        self.assertIn("owner:", out.getvalue())
+
+    def test_trace_reads_open_decisions_tables_and_flags_unreadable(self):
+        table = "| Concerns | Question | Decides |"+"\n"+"|---|---|---|"+"\n"+"| O2.1 | What measure defines passing? | Chief Risk Officer |"
+        vision = self.VISION.replace("- O2.1: what measure defines passing? Decides: Chief Risk Officer.", table)
+        self.write(self.phase_a_model())
+        code, result = self.run_cli("trace", "--repository", str(self.repo), "--vision", str(self.write_vision(vision)))
+        self.assertEqual((code, result["open_decisions"], result["open_decisions_unreadable"]), (0, 1, False), result)
+        prose = self.VISION.replace("- O2.1: what measure defines passing? Decides: Chief Risk Officer.", "The CRO must say what passing means.")
+        code, result = self.run_cli("trace", "--repository", str(self.repo), "--vision", str(self.write_vision(prose)))
+        self.assertEqual((code, result["open_decisions_unreadable"]), (1, True))
+
+    def test_trace_allows_later_phases_to_derive_other_types(self):
+        model = self.phase_a_model()
+        model["business"] = {"layer": "business", "elements": [{"id": "ou-ceo-office", "type": "Organization Unit", "name": "CEO office", "source": "Architecture Vision, Stakeholders, S1"}]}
+        self.write(model)
+        _, result = self.run_cli("trace", "--repository", str(self.repo), "--vision", str(self.write_vision()))
+        self.assertEqual(result["misfiled_citations"], [])
+        model["business"]["elements"][0]["source"] = "Architecture Vision, Goals, S1"
+        self.write(model)
+        _, result = self.run_cli("trace", "--repository", str(self.repo), "--vision", str(self.write_vision()))
+        self.assertEqual([m["element"] for m in result["misfiled_citations"]], ["ou-ceo-office"])
+
+    def test_missing_model_folder_is_usage_error(self):
+        code, _ = self.run_cli("check", "--repository", str(self.repo / "nowhere"))
+        self.assertEqual(code, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

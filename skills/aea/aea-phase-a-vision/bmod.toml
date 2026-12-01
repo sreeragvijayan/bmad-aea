@@ -1,0 +1,13 @@
+[skill]
+bmod = "bmod-aea"
+source = "github:sreeragvijayan/bmad-aea/skills/aea"
+
+# bmad-facilitate coaches both documents; Phase B is the next step it names.
+required_skills = [{ skill = "bmad-facilitate", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+recommended_skills = ["aea-phase-b-biz-arch", { skill = "bmad-ingest", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+
+[skill.help]
+phase = "plan"
+when = "A memo, strategy brief or problem statement needs turning into a TOGAF Architecture Vision and Statement of Architecture Work, with drivers, goals, measured objectives and scope, before business architecture modelling."
+not_when = "A business case or product brief (Mary, bmad-agent-analyst); capability maps and value streams (aea-phase-b-biz-arch); solution or system architecture (Winston, bmad-agent-architect)."
+writes = "{output_folder}/{active_initiative}/aea-architecture-vision-<slug>/ and aea-statement-of-architecture-work-<slug>/; {architecture_repository}/model/motivation.yaml, strategy.yaml (top-level capabilities)"

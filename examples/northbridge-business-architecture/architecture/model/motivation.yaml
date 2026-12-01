@@ -1,0 +1,183 @@
+layer: motivation
+
+elements:
+  # Drivers
+  - id: drv-onboarding-attrition
+    type: Driver
+    name: Customer attrition at onboarding
+    description: 38% of applicants abandon account opening before completion; digital-native competitors open accounts in minutes.
+    source: "Architecture Vision §1 D1"
+  - id: drv-regulatory-pressure
+    type: Driver
+    name: Regulatory pressure on KYC
+    description: The regulator's 2026 review found inconsistent KYC evidence across business lines and requires remediation by Q4 FY27.
+    source: "Architecture Vision §1 D2"
+  - id: drv-cost-to-serve
+    type: Driver
+    name: Cost to serve
+    description: Branch-assisted onboarding costs about 4x the digital channel, and 70% of applications still need manual review.
+    source: "Architecture Vision §1 D3"
+
+  # Goals
+  - id: goal-grow-customer-base
+    type: Goal
+    name: Grow the customer base profitably
+    source: "Architecture Vision §2 G1"
+  - id: goal-compliant-by-design
+    type: Goal
+    name: Be compliant by design
+    source: "Architecture Vision §2 G2"
+  - id: goal-reduce-cost-to-serve
+    type: Goal
+    name: Reduce cost to serve
+    source: "Architecture Vision §2 G3"
+
+  # Objectives (ArchiMate Outcome); measures as attributes
+  - id: obj-onboarding-completion
+    type: Objective
+    name: Raise onboarding completion rate
+    description: Raise the onboarding completion rate from 62% to 85% by end FY27.
+    source: "Architecture Vision §2 O1.1"
+    attributes:
+      measures: ["Onboarding completion rate 62% -> 85% by end FY27"]
+  - id: obj-fast-account-opening
+    type: Objective
+    name: Open a standard retail account in under 10 minutes
+    description: Open a standard retail account in under 10 minutes end to end, 90% of the time, by Q2 FY27.
+    source: "Architecture Vision §2 O1.2"
+    attributes:
+      measures: ["Standard retail account opened end to end in < 10 minutes for 90% of applications by Q2 FY27"]
+  - id: obj-kyc-reinspection
+    type: Objective
+    name: Pass the KYC re-inspection
+    description: Pass the regulator's KYC re-inspection in Q4 FY27 with no material findings.
+    source: "Architecture Vision §2 O2.1"
+    attributes:
+      measures: ["Zero material findings at regulator KYC re-inspection, Q4 FY27"]
+  - id: obj-reduce-manual-review
+    type: Objective
+    name: Cut manual review of applications
+    description: Cut manual review of applications from 70% to 25% by end FY27.
+    source: "Architecture Vision §2 O3.1"
+    attributes:
+      measures: ["Share of applications needing manual review 70% -> 25% by end FY27"]
+
+  # Principles
+  - id: prn-one-customer-one-identity
+    type: Principle
+    name: One customer, one identity
+    description: A customer is verified once and that verification is reused across retail, SME and wealth.
+    source: "Architecture Vision §3"
+  - id: prn-digital-first
+    type: Principle
+    name: Digital first, assisted where needed
+    description: Every journey can be completed digitally; branches and contact centre assist rather than own the journey.
+    source: "Architecture Vision §3"
+
+  # Constraints
+  - id: con-aml-ctf-act
+    type: Constraint
+    name: KYC and AML checks meet the national AML/CTF Act
+    source: "Architecture Vision §3"
+    attributes:
+      togaf_entity: Control
+  - id: con-identity-data-in-country
+    type: Constraint
+    name: Customer identity data stays in-country
+    source: "Architecture Vision §3"
+  - id: con-no-core-banking-change
+    type: Constraint
+    name: No change to the core banking platform
+    description: No change to the core banking platform in this initiative.
+    source: "Architecture Vision §3"
+
+  # Requirements carried to Phases C and D
+  - id: req-identity-verification-service
+    type: Requirement
+    name: Identity verification with document and biometric checks
+    description: An identity verification service with document and biometric checks. For Phase C/D.
+    source: "Architecture Vision §9"
+  - id: req-e-signature
+    type: Requirement
+    name: E-signature of account agreements
+    description: An e-signature capability for account agreements. For Phase C/D.
+    source: "Architecture Vision §9"
+  - id: req-customer-master-record
+    type: Requirement
+    name: Single verified customer record held in a customer master
+    description: A customer master data store holding the single verified record. For Phase C/D.
+    source: "Architecture Vision §9"
+
+  # Stakeholders
+  - id: stk-chief-executive
+    type: Stakeholder
+    name: Chief Executive (sponsor)
+    source: "Architecture Vision §4"
+  - id: stk-chief-risk-officer
+    type: Stakeholder
+    name: Chief Risk Officer
+    source: "Architecture Vision §4"
+  - id: stk-head-retail-banking
+    type: Stakeholder
+    name: Head of Retail Banking
+    source: "Architecture Vision §4"
+  - id: stk-head-sme-banking
+    type: Stakeholder
+    name: Head of SME Banking
+    source: "Architecture Vision §4"
+  - id: stk-head-wealth
+    type: Stakeholder
+    name: Head of Wealth
+    source: "Architecture Vision §4"
+  - id: stk-head-group-operations
+    type: Stakeholder
+    name: Head of Group Operations
+    source: "Architecture Vision §4"
+  - id: stk-chief-information-officer
+    type: Stakeholder
+    name: Chief Information Officer
+    source: "Architecture Vision §4"
+  - id: stk-regulator
+    type: Stakeholder
+    name: The regulator
+    source: "Architecture Vision §4"
+
+relationships:
+  # Drivers influence goals
+  - {source: drv-onboarding-attrition, type: influence, target: goal-grow-customer-base}
+  - {source: drv-regulatory-pressure, type: influence, target: goal-compliant-by-design}
+  - {source: drv-cost-to-serve, type: influence, target: goal-reduce-cost-to-serve}
+  # Objectives realize goals
+  - {source: obj-onboarding-completion, type: realization, target: goal-grow-customer-base}
+  - {source: obj-fast-account-opening, type: realization, target: goal-grow-customer-base}
+  - {source: obj-kyc-reinspection, type: realization, target: goal-compliant-by-design}
+  - {source: obj-reduce-manual-review, type: realization, target: goal-reduce-cost-to-serve}
+  # Principles
+  - {source: prn-one-customer-one-identity, type: realization, target: goal-compliant-by-design}
+  - {source: prn-digital-first, type: realization, target: goal-reduce-cost-to-serve}
+  # Constraints
+  - {source: con-aml-ctf-act, type: realization, target: goal-compliant-by-design}
+  - {source: con-identity-data-in-country, type: realization, target: goal-compliant-by-design}
+  # Requirements
+  - {source: req-identity-verification-service, type: realization, target: obj-fast-account-opening}
+  - {source: req-e-signature, type: realization, target: obj-fast-account-opening}
+  - {source: req-customer-master-record, type: realization, target: prn-one-customer-one-identity}
+  # Stakeholder concerns
+  - {source: stk-chief-executive, type: association, target: goal-grow-customer-base}
+  - {source: stk-chief-risk-officer, type: association, target: drv-regulatory-pressure}
+  - {source: stk-regulator, type: association, target: drv-regulatory-pressure}
+  - {source: stk-head-retail-banking, type: association, target: goal-grow-customer-base}
+  - {source: stk-head-sme-banking, type: association, target: goal-grow-customer-base}
+  - {source: stk-head-wealth, type: association, target: goal-grow-customer-base}
+  - {source: stk-head-group-operations, type: association, target: drv-cost-to-serve}
+  - {source: stk-chief-information-officer, type: association, target: goal-reduce-cost-to-serve}
+
+open_questions:
+  - about: con-no-core-banking-change
+    question: The constraint bounds the solution rather than a goal; which goal or principle should it be traced to, if any, or is it a Phase C/D constraint only?
+  - about: model
+    question: Which stakeholder concerns does each stakeholder hold? The Vision lists stakeholders without concerns; the associations to drivers and goals here follow their titles and need confirming.
+  - about: prn-one-customer-one-identity
+    question: Which goal does "One customer, one identity" chiefly serve (compliance, cost, or customer experience)? It is linked to G2 here.
+  - about: prn-digital-first
+    question: Which goal does "Digital first, assisted where needed" chiefly serve? It is linked to G3 here.

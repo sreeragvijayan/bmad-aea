@@ -1,0 +1,12 @@
+[skill]
+bmod = "bmod-aea"
+source = "github:sreeragvijayan/bmad-aea/skills/aea"
+
+# AV, BA and GA on the menu invoke these skills; RC, RR and EX run the module's scripts.
+required_skills = ["aea-phase-a-vision", "aea-phase-b-biz-arch"]
+
+[skill.help]
+phase = "anytime"
+when = "The user wants Vijay, a chief enterprise architect, to lead TOGAF ADM work: decide the next phase, challenge a strategy before modelling, check or export the enterprise model, or judge review-board readiness."
+not_when = "Solution, system or API design, ADRs, technology selection or cutover planning (Winston, bmad-agent-architect); writing a business case or requirements (Mary, bmad-agent-analyst)."
+writes = "Through aea-phase-a-vision and aea-phase-b-biz-arch: the Phase A documents, and {architecture_repository}/model, views and exports"
