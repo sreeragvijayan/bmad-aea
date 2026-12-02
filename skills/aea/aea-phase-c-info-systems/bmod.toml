@@ -10,6 +10,6 @@ recommended_skills = [{ skill = "bmad-ingest", source = "github:bmad-code-org/BM
 [skill.help]
 phase = "plan"
 when = "A business architecture exists and the user wants the data and application architecture modelled: the application portfolio, information system services, data entities and which applications use them, application ownership, a baseline-to-target gap analysis of applications and data, or the model checked against ArchiMate® rules and exported to ArchiMate® tools."
-not_when = "Technology architecture, infrastructure and hosting (TOGAF® Phase D, planned); API, schema or database design, microservices and architecture decision records (Winston, bmad-agent-architect); business process design; capability maps (aea-phase-b-biz-arch)."
+not_when = "Technology architecture, infrastructure and hosting (aea-phase-d-tech-arch); API, schema or database design, microservices and architecture decision records (Winston, bmad-agent-architect); business process design; capability maps (aea-phase-b-biz-arch)."
 after = ["aea-phase-b-biz-arch"]
 writes = "{output_folder}/{active_initiative}/aea-information-systems-architecture-<slug>/; {architecture_repository}/model/application.yaml, motivation.yaml (Requirements and Constraints appended), business.yaml (`owns` associations appended); views/application-portfolio.md, information-system-services.md, application-business.md, application-data.md, data-trace.md, gap-analysis.md, check-report.md; exports/archimate-model.xml"

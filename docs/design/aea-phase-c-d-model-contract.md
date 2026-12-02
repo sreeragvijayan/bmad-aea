@@ -16,7 +16,7 @@ One YAML file per ArchiMate® layer in `{architecture_repository}/model/`; the f
 
 Data has no file of its own: data entities sit with the applications in the Application layer, so a `data.yaml` would need a layer outside the exchange format's set. `diff --phase <p>` enforces the table through the phase's `layers`, `types`, `append_only` and `append_relationships` in the rule pack (`added_outside_phase`, `changed_outside_phase`, `relationships_outside_phase`; `changed` uses a per-element digest, so a reworded description counts). Snapshots record relationships from v0.2.0; a diff against an older snapshot reports elements only.
 
-Each phase's `source_pattern` and `source_hint` set the form an in-phase element's `source` takes: Phase A cites `Architecture Vision, <section>, <label>`; Phase C cites `Information Systems Architecture, <section>, <label>` or a vision item; both accept `assumption`. A Requirement or Constraint a later phase appends to motivation cites that phase's document, which Phase A's pattern accepts. This widening of Phase A's pattern (G10) was accepted on 2026-12-02 so `check --phase a` stays clean once Phase C appends. Phase D (v0.3.0) extends it the same way, adding its own document's citation form to Phase A's `source_pattern` and `source_hint` and to G10's rule text, so the Requirements and Constraints it appends pass Phase A's check too.
+Each phase's `source_pattern` and `source_hint` set the form an in-phase element's `source` takes: Phase A cites `Architecture Vision, <section>, <label>`; Phase C cites `Information Systems Architecture, <section>, <label>` or a vision item; both accept `assumption`. A Requirement or Constraint a later phase appends to motivation cites that phase's document, which Phase A's pattern accepts. This widening of Phase A's pattern (G10) was accepted on 2026-12-02 so `check --phase a` stays clean once Phase C appends. Phase D (v0.3.0) extends it the same way: Phase A's and Phase C's `source_pattern` and `source_hint`, and the rule text of G10 and G18, accept `Technology Architecture, <section>, <label>`, so the Requirements and Constraints Phase D appends pass `check --phase a` and `check --phase c` too (Phase C's checks cover appended motivation types as well). Phase D cites `Technology Architecture, <section>, <label>`, a Phase C or vision item, or `assumption`.
 
 ## Elements and id prefixes
 
@@ -34,13 +34,18 @@ Ids stay kebab-case and unique across the repository; prefixes are convention, n
 | D | Technology Service | Technology Service | `tsvc-` | E27 |
 | D | Logical Technology Component | System Software | `sys-` | E28 (mapping kept) |
 | D | Physical Technology Component | Node | `node-` | E29 (mapping kept) |
-| D, reserved | Device, Communication Network, Path, Artifact, Technology Interface, Technology Function | same | `dev-` `net-` `path-` `art-` `tif-` `tfn-` | next free E ids in v0.3.0 |
+| D | Device | Device | `dev-` | E37 (house rule) |
+| D | Communication Network | Communication Network | `net-` | E38 (house rule) |
+| D | Path | Path | `path-` | E39 (house rule) |
+| D | Artifact | Artifact | `art-` | E40 (house rule) |
+| D | Technology Interface | Technology Interface | `tif-` | E41 (house rule; mapping only, no relationship rule yet) |
+| D | Technology Function | Technology Function | `tfn-` | E42 (house rule) |
 
 Rule ids are not reserved in advance: they are never reused, so each phase takes the next free number when it adds an entry.
 
 ## Relationships
 
-In the pack (v0.4.0):
+In the pack (v0.5.0):
 - R34 Application Service serving Business Process, Function, Role or Actor; R35 Application Component realization Capability or Application Service; R36 Data Object realization Business Object; R37 Technology Service serving Application Component; R38 Node composition or aggregation System Software.
 - R39–R41 Application Component, Function or Process access Data Object (practitioner review, 2026-12-01).
 - R42–R52 (2026-12-02), each `verified_via: [practitioner-review, archi-import]`:
@@ -67,23 +72,30 @@ The generic R01–R05 (association; same-type specialization, composition, aggre
 - Data Object realization Data Object (T8c): the Archi validator flagged it. A physical data component specializes its logical Data Entity instead (R02, which T8d confirmed).
 - Application Function or Process realization Business Process or Business Function (T7a–T7d): excluded by house policy. Phase C shows an application supporting business behaviour through the Application Service that serves it (R43/R44, then R34), which keeps one route from applications to the business layer and leaves automation design to solution architecture.
 
-**Pending for Phase D (v0.3.0)**, signed off the same way:
+**Phase D (v0.3.0)**: R53-R62 (2026-12-02), each `verified_via: [practitioner-review, archi-import]` from a throwaway smoke-test model imported into Archi with 0 validator errors:
 
-| # | Source | Relationship | Target | Intent |
+| Rule | Source | Relationship | Target | Archi smoke test |
 |---|---|---|---|---|
-| D1 | Node, Device, System Software | assignment | Technology Function, Artifact | what a platform runs or holds |
-| D2 | Technology Function; Node, System Software | realization | Technology Service | what delivers a technology service |
-| D3 | Artifact | realization | Data Object, Application Component | the deployable form of data and applications |
-| D4 | Communication Network, Path | association | Node, Device | how platforms connect |
-| D5 | Node | composition, aggregation | Device | the devices a node is built from (extends R38) |
+| R53 | Node | assignment | Technology Function, Artifact | D1a, D1b |
+| R54 | Device | assignment | Technology Function, Artifact | D1c, D1d |
+| R55 | System Software | assignment | Technology Function, Artifact | D1e, D1f |
+| R56 | Technology Function | realization | Technology Service | D2a |
+| R57 | Node | realization | Technology Service | D2b |
+| R58 | System Software | realization | Technology Service | D2c |
+| R59 | Artifact | realization | Data Object, Application Component | D3a, D3b |
+| R60 | Node | composition, aggregation | Device | D5a, D5b (extends R38) |
+| R61 | Node | realization | Requirement, Constraint | TA1 |
+| R62 | Technology Service | realization | Requirement, Constraint | TA2 |
+
+Communication Network or Path association with Node or Device (D4a-D4d) needs no rule of its own: R01 allows association between any two elements. Technology realization of a Requirement or Constraint is limited to the sources the import checked (Node, Technology Service); System Software or a Device reaches a requirement through the service it realizes. Technology Interface has no relationship rule yet.
 
 **Principles.** A core element that realizes a Requirement or Constraint (R50–R52) reaches a Principle through R15 and R16; influence on a Principle needs nothing new (R05). The Preliminary Phase therefore only adds Principles.
 
 ## Checks, views and gap types
 
-A phase's completeness checks are rule-pack data. A check with no `kind` is built into the checker (`source-traced`, `question-owned`, the Phase A and B checks). `kind: related` (each `subject` has `min`..`max` relationships of a type to or from `other`, optionally with a `label`) and `kind: reaches` (each `subject` reaches an `anchors` element along `along` steps) are configured entirely in the pack; `pending: true` turns a failure with an open question about the element into a `<check>-pending` warning. Phase C uses G18–G25 (G25: every Application Interface composed by exactly one Application Component) and forbids G16, G17 and G26–G29 (an Application Function or Process realizing a Business Process or Function; the message names the route through a service); Phase D's (every Node hosts something, every Technology Service realized, every Application Component served) are expressible in the same two kinds.
+A phase's completeness checks are rule-pack data. A check with no `kind` is built into the checker (`source-traced`, `question-owned`, the Phase A and B checks). `kind: related` (each `subject` has `min`..`max` relationships of a type to or from `other`, optionally with a `label`) and `kind: reaches` (each `subject` reaches an `anchors` element along `along` steps) are configured entirely in the pack; `pending: true` turns a failure with an open question about the element into a `<check>-pending` warning. Phase C uses G18–G25 (G25: every Application Interface composed by exactly one Application Component) and forbids G16, G17 and G26–G29 (an Application Function or Process realizing a Business Process or Function; the message names the route through a service); Phase D uses G30-G34: G30 and G31 are the built-in `source-traced` and `question-owned`; G32 (every Node hosts system software, a technology function or an artifact, directly or through its devices) is `kind: reaches`; G33 (every Technology Service realized) and G34 (every Application Component served by a Technology Service, pending with an open question) are `kind: related`. `phases.d.append_relationships` is empty: every Phase D relationship has a technology source.
 
-Views are the pack's top-level `views` section, apart from the rules: `catalog` or `matrix`, each written only when the model holds an element of its `rows` types. Gap types are `phases.<p>.gap_types`. Phase D adds its views and gap types as data.
+Views are the pack's top-level `views` section, apart from the rules: `catalog` or `matrix`, each written only when the model holds an element of its `rows` types. Gap types are `phases.<p>.gap_types`. Phase D adds `technology-portfolio`, `technology-application` and `deployment`, and gap types Technology Service, Logical and Physical Technology Component, Device and Communication Network.
 
 ## Exchange file
 

@@ -193,6 +193,18 @@ elements:
     description: Retail, business banking and wealth read the same KYC evidence rather than keeping their own copies.
     source: "Information Systems Architecture, Requirements and constraints, RQ1"
 
+  # Phase D: requirements and constraints appended by the technology architecture
+  - id: req-tr-survive-server-loss
+    type: Requirement
+    name: The onboarding platform survives the loss of one server
+    description: The onboarding journey stays up when one of the platform's servers fails.
+    source: "Technology Architecture, Requirements and constraints, TR1"
+  - id: con-tc-kyc-evidence-bank-hosted
+    type: Constraint
+    name: KYC evidence stays on bank-controlled hosting
+    description: No vendor cloud holds the KYC evidence; Risk's position in the infrastructure notes.
+    source: "Technology Architecture, Requirements and constraints, TC1"
+
 relationships:
   # Drivers influence the goals they answer
   - {source: drv-applicant-abandonment, type: influence, target: goal-digital-onboarding}

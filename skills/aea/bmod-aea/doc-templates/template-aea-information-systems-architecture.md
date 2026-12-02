@@ -5,7 +5,7 @@ version: 1.0.0
 label: "Information Systems Architecture (TOGAF® Phase C)"
 category: architecture
 description: "TOGAF Phase C data and application architecture: data entities, the application portfolio, information system services, business support, data access, ownership and gaps."
-not_for: "Technology and hosting architecture (Phase D, planned); API, schema or database design, microservices and decision records (Winston, `bmad-agent-architect`); business process design; capability maps (`aea-phase-b-biz-arch`)."
+not_for: "Technology and hosting architecture (Phase D, `aea-phase-d-tech-arch`); API, schema or database design, microservices and decision records (Winston, `bmad-agent-architect`); business process design; capability maps (`aea-phase-b-biz-arch`)."
 agents: [aea-phase-c-info-systems]
 mode: freeform
 facilitation_order: [context-and-scope, data-entities, data-components, logical-applications, physical-applications, application-services, functions-and-processes, interfaces, business-support, data-access, ownership, requirements-and-constraints, baseline-and-target, open-decisions]

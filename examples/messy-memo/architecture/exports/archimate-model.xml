@@ -174,6 +174,28 @@
         </property>
       </properties>
     </element>
+    <element identifier="id-art-digital-onboarding-image" xsi:type="Artifact">
+      <name xml:lang="en">Digital Onboarding Image</name>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Artifact</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Technology Architecture, Artifacts, AR1</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-art-kyc-evidence-schema" xsi:type="Artifact">
+      <name xml:lang="en">KYC Evidence Schema</name>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Artifact</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Technology Architecture, Artifacts, AR2</value>
+        </property>
+      </properties>
+    </element>
     <element identifier="id-asvc-account-setup" xsi:type="ApplicationService">
       <name xml:lang="en">Account Setup</name>
       <documentation xml:lang="en">Opens the account in core banking.</documentation>
@@ -351,6 +373,18 @@
         </property>
       </properties>
     </element>
+    <element identifier="id-con-tc-kyc-evidence-bank-hosted" xsi:type="Constraint">
+      <name xml:lang="en">KYC evidence stays on bank-controlled hosting</name>
+      <documentation xml:lang="en">No vendor cloud holds the KYC evidence; Risk's position in the infrastructure notes.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Constraint</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Technology Architecture, Requirements and constraints, TC1</value>
+        </property>
+      </properties>
+    </element>
     <element identifier="id-data-account-application" xsi:type="DataObject">
       <name xml:lang="en">Account Application</name>
       <documentation xml:lang="en">An applicant's application from first capture to account setup.</documentation>
@@ -417,6 +451,21 @@
         </property>
         <property propertyDefinitionRef="pd-source">
           <value xml:lang="en">Information Systems Architecture, Data components, DC1</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">new</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-dev-rack-server" xsi:type="Device">
+      <name xml:lang="en">Rack Server</name>
+      <documentation xml:lang="en">The pair of servers the onboarding platform is built from.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Device</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Technology Architecture, Devices, DV1</value>
         </property>
         <property propertyDefinitionRef="pd-gap">
           <value xml:lang="en">new</value>
@@ -579,6 +628,49 @@
         </property>
       </properties>
     </element>
+    <element identifier="id-net-data-centre-lan" xsi:type="CommunicationNetwork">
+      <name xml:lang="en">Data Centre LAN</name>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Communication Network</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Technology Architecture, Networks, NW1</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">unchanged</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-node-core-banking-host" xsi:type="Node">
+      <name xml:lang="en">Core Banking Host</name>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Physical Technology Component</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Technology Architecture, Physical technology components, PT2</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">unchanged</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-node-onboarding-platform" xsi:type="Node">
+      <name xml:lang="en">Onboarding Platform</name>
+      <documentation xml:lang="en">The container platform in the bank's data centre that hosts onboarding and the KYC evidence database.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Physical Technology Component</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Technology Architecture, Physical technology components, PT1</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">new</value>
+        </property>
+      </properties>
+    </element>
     <element identifier="id-obj-consistent-kyc-evidence" xsi:type="Outcome">
       <name xml:lang="en">KYC evidence is consistent across retail, business banking and wealth</name>
       <documentation xml:lang="en">Acceptance is defined by the regulator's letter, held by Risk.</documentation>
@@ -729,6 +821,18 @@
         </property>
       </properties>
     </element>
+    <element identifier="id-path-core-banking-link" xsi:type="Path">
+      <name xml:lang="en">Core Banking Link</name>
+      <documentation xml:lang="en">The dedicated link from the onboarding platform to core banking.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Path</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Technology Architecture, Networks, NW2</value>
+        </property>
+      </properties>
+    </element>
     <element identifier="id-proc-assisted-onboarding" xsi:type="BusinessProcess">
       <name xml:lang="en">Assisted Onboarding</name>
       <documentation xml:lang="en">A branch or broker helps an applicant through onboarding.</documentation>
@@ -810,6 +914,18 @@
         </property>
         <property propertyDefinitionRef="pd-source">
           <value xml:lang="en">Information Systems Architecture, Requirements and constraints, RQ1</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-req-tr-survive-server-loss" xsi:type="Requirement">
+      <name xml:lang="en">The onboarding platform survives the loss of one server</name>
+      <documentation xml:lang="en">The onboarding journey stays up when one of the platform's servers fails.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Requirement</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Technology Architecture, Requirements and constraints, TR1</value>
         </property>
       </properties>
     </element>
@@ -1005,6 +1121,102 @@
         </property>
       </properties>
     </element>
+    <element identifier="id-sys-container-runtime" xsi:type="SystemSoftware">
+      <name xml:lang="en">Container Runtime</name>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Logical Technology Component</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Technology Architecture, Logical technology components, LT1</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">new</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-sys-core-banking-platform" xsi:type="SystemSoftware">
+      <name xml:lang="en">Core Banking Platform Software</name>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Logical Technology Component</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Technology Architecture, Logical technology components, LT3</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">unchanged</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-sys-relational-database" xsi:type="SystemSoftware">
+      <name xml:lang="en">Relational Database Engine</name>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Logical Technology Component</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Technology Architecture, Logical technology components, LT2</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-tfn-workload-scheduling" xsi:type="TechnologyFunction">
+      <name xml:lang="en">Workload Scheduling</name>
+      <documentation xml:lang="en">Places and restarts containers on the onboarding platform.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Technology Function</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Technology Architecture, Technology functions, TF1</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-tsvc-application-hosting" xsi:type="TechnologyService">
+      <name xml:lang="en">Application Hosting</name>
+      <documentation xml:lang="en">Runs the bank's in-house applications in containers.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Technology Service</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Technology Architecture, Technology services, TS1</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">new</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-tsvc-core-banking-hosting" xsi:type="TechnologyService">
+      <name xml:lang="en">Core Banking Hosting</name>
+      <documentation xml:lang="en">Runs the core banking platform as it runs today.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Technology Service</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Technology Architecture, Technology services, TS3</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">unchanged</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-tsvc-relational-data" xsi:type="TechnologyService">
+      <name xml:lang="en">Relational Data Service</name>
+      <documentation xml:lang="en">Keeps structured data, such as the KYC evidence, on bank-controlled hosting.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Technology Service</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Technology Architecture, Technology services, TS2</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">new</value>
+        </property>
+      </properties>
+    </element>
     <element identifier="id-vs-onboard-customer" xsi:type="ValueStream">
       <name xml:lang="en">Onboard a Customer</name>
       <documentation xml:lang="en">From an applicant starting an application to an open account, in any line and through any channel.</documentation>
@@ -1099,6 +1311,8 @@
     <relationship identifier="id-r-59ad33184b09" source="id-app-online-banking" target="id-app-digital-onboarding" xsi:type="Realization" />
     <relationship identifier="id-r-86775886ed21" source="id-aproc-application-capture" target="id-data-account-application" xsi:type="Access" accessType="Write" />
     <relationship identifier="id-r-53293418f509" source="id-aproc-application-capture" target="id-asvc-application-capture" xsi:type="Realization" />
+    <relationship identifier="id-r-b5ed01d3add5" source="id-art-digital-onboarding-image" target="id-app-digital-onboarding" xsi:type="Realization" />
+    <relationship identifier="id-r-cc24d749df46" source="id-art-kyc-evidence-schema" target="id-data-kyc-evidence-record" xsi:type="Realization" />
     <relationship identifier="id-r-067782c188ba" source="id-asvc-account-setup" target="id-proc-assisted-onboarding" xsi:type="Serving" />
     <relationship identifier="id-r-161f0b305753" source="id-asvc-account-setup" target="id-proc-digital-self-service-onboarding" xsi:type="Serving" />
     <relationship identifier="id-r-314b454a7bdb" source="id-asvc-account-setup" target="id-proc-manual-application-handling" xsi:type="Serving" />
@@ -1171,6 +1385,17 @@
     <relationship identifier="id-r-849e12afda90" source="id-fn-kyc-evidence-keeping" target="id-info-kyc-evidence" xsi:type="Access" />
     <relationship identifier="id-r-6155202dc973" source="id-fn-kyc-evidence-keeping" target="id-cap-customer-identity-management" xsi:type="Realization" />
     <relationship identifier="id-r-0f858afe2859" source="id-fn-kyc-evidence-keeping" target="id-req-one-reusable-kyc-record" xsi:type="Realization" />
+    <relationship identifier="id-r-efea2fe60b92" source="id-net-data-centre-lan" target="id-node-core-banking-host" xsi:type="Association" />
+    <relationship identifier="id-r-a3a4eaf3ba06" source="id-net-data-centre-lan" target="id-node-onboarding-platform" xsi:type="Association" />
+    <relationship identifier="id-r-0dc258d0424a" source="id-node-core-banking-host" target="id-sys-core-banking-platform" xsi:type="Composition" />
+    <relationship identifier="id-r-96e4bc30dd75" source="id-node-core-banking-host" target="id-req-work-with-current-core-banking" xsi:type="Realization" />
+    <relationship identifier="id-r-22e4392c2416" source="id-node-core-banking-host" target="id-tsvc-core-banking-hosting" xsi:type="Realization" />
+    <relationship identifier="id-r-07e1161de0c7" source="id-node-onboarding-platform" target="id-sys-relational-database" xsi:type="Aggregation" />
+    <relationship identifier="id-r-cdba303a8fa0" source="id-node-onboarding-platform" target="id-art-digital-onboarding-image" xsi:type="Assignment" />
+    <relationship identifier="id-r-03ea8685417c" source="id-node-onboarding-platform" target="id-tfn-workload-scheduling" xsi:type="Assignment" />
+    <relationship identifier="id-r-0c68e30ded54" source="id-node-onboarding-platform" target="id-dev-rack-server" xsi:type="Composition" />
+    <relationship identifier="id-r-1c02c2eb3a85" source="id-node-onboarding-platform" target="id-sys-container-runtime" xsi:type="Composition" />
+    <relationship identifier="id-r-3b591e9269c3" source="id-node-onboarding-platform" target="id-req-tr-survive-server-loss" xsi:type="Realization" />
     <relationship identifier="id-r-c36a89be42e7" source="id-obj-consistent-kyc-evidence" target="id-goal-verify-once-reuse" xsi:type="Realization" />
     <relationship identifier="id-r-65b5f54048e4" source="id-obj-faster-account-opening" target="id-goal-digital-onboarding" xsi:type="Realization" />
     <relationship identifier="id-r-3922fd053d92" source="id-obj-fewer-abandonments" target="id-goal-digital-onboarding" xsi:type="Realization" />
@@ -1205,6 +1430,8 @@
     <relationship identifier="id-r-21a9eedf4488" source="id-ou-wealth" target="id-app-wealth-onboarding-tool" xsi:type="Association">
       <name xml:lang="en">owns</name>
     </relationship>
+    <relationship identifier="id-r-43d94ac105c1" source="id-path-core-banking-link" target="id-node-core-banking-host" xsi:type="Association" />
+    <relationship identifier="id-r-8f6c0d064ab5" source="id-path-core-banking-link" target="id-node-onboarding-platform" xsi:type="Association" />
     <relationship identifier="id-r-9dd33dfa7f95" source="id-proc-assisted-onboarding" target="id-bsvc-account-opening" xsi:type="Realization" />
     <relationship identifier="id-r-2bde82e8fa68" source="id-proc-assisted-onboarding" target="id-cap-customer-onboarding" xsi:type="Realization" />
     <relationship identifier="id-r-a2e97b4fd5fd" source="id-proc-digital-self-service-onboarding" target="id-bsvc-account-opening" xsi:type="Realization" />
@@ -1232,6 +1459,17 @@
     <relationship identifier="id-r-8c2792f0cad1" source="id-stk-operations" target="id-drv-manual-onboarding-cost" xsi:type="Association" />
     <relationship identifier="id-r-373f4325e30e" source="id-stk-regulator" target="id-drv-regulator-kyc-finding" xsi:type="Association" />
     <relationship identifier="id-r-8607996c89bb" source="id-stk-risk" target="id-drv-regulator-kyc-finding" xsi:type="Association" />
+    <relationship identifier="id-r-85b7215520ae" source="id-sys-relational-database" target="id-art-kyc-evidence-schema" xsi:type="Assignment" />
+    <relationship identifier="id-r-7c42eda66681" source="id-sys-relational-database" target="id-tsvc-relational-data" xsi:type="Realization" />
+    <relationship identifier="id-r-2c36902b7aba" source="id-tfn-workload-scheduling" target="id-tsvc-application-hosting" xsi:type="Realization" />
+    <relationship identifier="id-r-0df0c97d311e" source="id-tsvc-application-hosting" target="id-app-digital-onboarding" xsi:type="Serving" />
+    <relationship identifier="id-r-aec0f64f5d0c" source="id-tsvc-application-hosting" target="id-app-identity-verification" xsi:type="Serving" />
+    <relationship identifier="id-r-027f10e306f6" source="id-tsvc-application-hosting" target="id-app-online-banking" xsi:type="Serving" />
+    <relationship identifier="id-r-90b16317355f" source="id-tsvc-core-banking-hosting" target="id-app-core-banking" xsi:type="Serving" />
+    <relationship identifier="id-r-df3c55d50343" source="id-tsvc-relational-data" target="id-con-tc-kyc-evidence-bank-hosted" xsi:type="Realization" />
+    <relationship identifier="id-r-3c6fa5f71118" source="id-tsvc-relational-data" target="id-req-single-kyc-store" xsi:type="Realization" />
+    <relationship identifier="id-r-a168210bae20" source="id-tsvc-relational-data" target="id-app-digital-onboarding" xsi:type="Serving" />
+    <relationship identifier="id-r-8577e4b188e6" source="id-tsvc-relational-data" target="id-app-identity-verification" xsi:type="Serving" />
     <relationship identifier="id-r-1af257abd022" source="id-vs-onboard-customer" target="id-vs-onboard-customer-open-account" xsi:type="Composition" />
     <relationship identifier="id-r-075869726173" source="id-vs-onboard-customer" target="id-vs-onboard-customer-start-application" xsi:type="Composition" />
     <relationship identifier="id-r-5a80a385f514" source="id-vs-onboard-customer" target="id-vs-onboard-customer-verify-identity" xsi:type="Composition" />

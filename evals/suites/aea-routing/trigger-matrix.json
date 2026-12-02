@@ -353,10 +353,42 @@
  },
  {
   "query": "Do the Phase D technology architecture for onboarding: hosting and networks",
-  "expect": null,
+  "expect": "aea-phase-d-tech-arch",
   "also_ok": [
-   "aea-agent-chief-architect",
-   "bmad-agent-architect"
+   "aea-agent-chief-architect"
   ]
+ },
+ {
+  "query": "which platforms and technology services do our onboarding applications run on? add it to the EA model",
+  "expect": "aea-phase-d-tech-arch",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "model our data centre nodes, devices and networks under the application architecture",
+  "expect": "aea-phase-d-tech-arch",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "run a technology gap analysis from baseline to target hosting",
+  "expect": "aea-phase-d-tech-arch",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "Vijay, the application architecture is done; let's do the technology architecture",
+  "expect": "aea-agent-chief-architect",
+  "also_ok": [
+   "aea-phase-d-tech-arch"
+  ]
+ },
+ {
+  "query": "size the Kubernetes cluster and pick instance types for the onboarding service",
+  "expect": "bmad-agent-architect",
+  "also_ok": []
  }
 ]

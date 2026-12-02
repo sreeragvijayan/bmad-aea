@@ -378,7 +378,7 @@ class RulePackV04Test(unittest.TestCase):
     def test_shipped_pack_has_no_unverified_rule(self):
         pack = self.pack(self.data)
         self.assertEqual([e["id"] for _, e in pack.entries() if e["status"] == "unverified"], [])
-        self.assertEqual(self.data["version"], "0.4.0")
+        self.assertEqual(self.data["version"], "0.5.0")
         self.assertEqual(PACK.name, "aea-rules.yaml")
 
     def test_shipped_pack_is_clean_room(self):
@@ -393,12 +393,12 @@ class RulePackV04Test(unittest.TestCase):
         for banned in ("citation", "Appendix", "§", "section:"):
             self.assertNotIn(banned, text)
         import re
-        self.assertIsNone(re.search(r"\d{1,2}\.\d{1,2}\.\d{1,2}(?!\")", text.split('version: "0.4.0"', 1)[1]))
+        self.assertIsNone(re.search(r"\d{1,2}\.\d{1,2}\.\d{1,2}(?!\")", text.split('version: "0.5.0"', 1)[1]))
 
     def test_views_are_their_own_section(self):
         self.assertIn("views", self.data)
         self.assertNotIn("views", self.data["phases"]["c"])
-        self.assertEqual(len(self.pack(self.data).views), 5)
+        self.assertEqual(len(self.pack(self.data).views), 8)
 
     def test_bad_view_is_rejected(self):
         for bad in ({"file": "../x.md"}, {"file": "gap-analysis.md"}, {"file": "a.md", "kind": "pie", "title": "t", "rows": ["Capability"]}):

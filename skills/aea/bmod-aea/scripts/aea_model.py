@@ -1445,7 +1445,7 @@ def main(argv=None) -> int:
     check = sub.add_parser("check", help="check the model against the schema and rule pack")
     check.add_argument("--repository", required=True, help="architecture repository folder holding model/")
     check.add_argument("--rule-pack", help="rule pack YAML (default: the one beside this script)")
-    check.add_argument("--phase", help="also apply this ADM phase's forbidden relationships and completeness (any phase in the rule pack, such as a, b or c)")
+    check.add_argument("--phase", help="also apply this ADM phase's forbidden relationships and completeness (any phase in the rule pack, such as a, b, c or d)")
     check.add_argument("--report", help="write the findings as Markdown to this file")
     render = sub.add_parser("render", help="write Markdown views to <repository>/views/")
     render.add_argument("--repository", required=True)
