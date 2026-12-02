@@ -1,5 +1,4 @@
 # aea: Automated Enterprise Architecture for BMad
-# aea: Automated Enterprise Architecture for BMad
 
 **aea** is an independent BMad module for structured enterprise architecture. It organizes architecture work into an Architecture Development Method (ADM)–style phased workflow backed by a single governed YAML model that exports to the ArchiMate® 3.2 Model Exchange File Format. Every phase writes into the same model, and a deterministic Python checker validates it against a transparent rule pack so architecture review boards and downstream phases can act on the model without having been in the room.
 
