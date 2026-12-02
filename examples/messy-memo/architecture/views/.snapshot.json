@@ -1,0 +1,1143 @@
+{
+  "elements": {
+    "ou-retail-banking": {
+      "name": "Retail Banking",
+      "type": "Organization Unit",
+      "file": "model/business.yaml",
+      "layer": "business",
+      "gap": null,
+      "digest": "914c3504feb5d8b0"
+    },
+    "ou-business-banking": {
+      "name": "Business Banking",
+      "type": "Organization Unit",
+      "file": "model/business.yaml",
+      "layer": "business",
+      "gap": null,
+      "digest": "d30dd5725f28f841"
+    },
+    "ou-wealth": {
+      "name": "Wealth",
+      "type": "Organization Unit",
+      "file": "model/business.yaml",
+      "layer": "business",
+      "gap": null,
+      "digest": "058b472e52d00a0c"
+    },
+    "ou-operations": {
+      "name": "Operations",
+      "type": "Organization Unit",
+      "file": "model/business.yaml",
+      "layer": "business",
+      "gap": "enhanced",
+      "digest": "c31a3ea18395cad4"
+    },
+    "ou-risk": {
+      "name": "Risk",
+      "type": "Organization Unit",
+      "file": "model/business.yaml",
+      "layer": "business",
+      "gap": null,
+      "digest": "60b658e7a8daae0a"
+    },
+    "ou-branches": {
+      "name": "Branches",
+      "type": "Organization Unit",
+      "file": "model/business.yaml",
+      "layer": "business",
+      "gap": null,
+      "digest": "1918e49ed4e451fc"
+    },
+    "act-broker": {
+      "name": "Broker",
+      "type": "Actor",
+      "file": "model/business.yaml",
+      "layer": "business",
+      "gap": null,
+      "digest": "df055494e9147558"
+    },
+    "role-applicant": {
+      "name": "Applicant",
+      "type": "Role",
+      "file": "model/business.yaml",
+      "layer": "business",
+      "gap": null,
+      "digest": "39ff3633dd9b95c5"
+    },
+    "bsvc-account-opening": {
+      "name": "Account Opening",
+      "type": "Business Service",
+      "file": "model/business.yaml",
+      "layer": "business",
+      "gap": "enhanced",
+      "digest": "77022a66e1c88bb8"
+    },
+    "bsvc-identity-verification": {
+      "name": "Identity Verification",
+      "type": "Business Service",
+      "file": "model/business.yaml",
+      "layer": "business",
+      "gap": "new",
+      "digest": "ccf245303d4bcc64"
+    },
+    "fn-identity-checking": {
+      "name": "Identity Checking",
+      "type": "Function",
+      "file": "model/business.yaml",
+      "layer": "business",
+      "gap": "enhanced",
+      "digest": "dbe008bf735ff92c"
+    },
+    "fn-kyc-evidence-keeping": {
+      "name": "KYC Evidence Keeping",
+      "type": "Function",
+      "file": "model/business.yaml",
+      "layer": "business",
+      "gap": "enhanced",
+      "digest": "cd821ce611afc259"
+    },
+    "proc-digital-self-service-onboarding": {
+      "name": "Digital Self-Service Onboarding",
+      "type": "Process",
+      "file": "model/business.yaml",
+      "layer": "business",
+      "gap": "new",
+      "digest": "4b2a62c8132e40d1"
+    },
+    "proc-assisted-onboarding": {
+      "name": "Assisted Onboarding",
+      "type": "Process",
+      "file": "model/business.yaml",
+      "layer": "business",
+      "gap": null,
+      "digest": "6dd8d01cbd3820c3"
+    },
+    "proc-manual-application-handling": {
+      "name": "Manual Application Handling",
+      "type": "Process",
+      "file": "model/business.yaml",
+      "layer": "business",
+      "gap": "enhanced",
+      "digest": "ce1a3d834f3c0867"
+    },
+    "info-kyc-evidence": {
+      "name": "KYC Evidence",
+      "type": "Business Information",
+      "file": "model/business.yaml",
+      "layer": "business",
+      "gap": null,
+      "digest": "09387303d5bc9fd5"
+    },
+    "stk-ceo": {
+      "name": "CEO",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "b3d8ccdcab4600ca"
+    },
+    "stk-board": {
+      "name": "Board",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "d2a4861f99c31e76"
+    },
+    "stk-exco": {
+      "name": "ExCo",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "1bac78a32d5ad83b"
+    },
+    "stk-head-of-architecture": {
+      "name": "Head of Architecture",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "03f6d6f8f188337c"
+    },
+    "stk-retail-banking": {
+      "name": "Retail Banking",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "48d6387f7801f3f9"
+    },
+    "stk-business-banking": {
+      "name": "Business Banking",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "fb976ae33872edd0"
+    },
+    "stk-wealth": {
+      "name": "Wealth",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "63a389413ffb0e45"
+    },
+    "stk-operations": {
+      "name": "Operations",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "cbe6e9b8f55665c9"
+    },
+    "stk-risk": {
+      "name": "Risk",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "daee5426498000f0"
+    },
+    "stk-cio": {
+      "name": "CIO",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "6569e965a4da6eb0"
+    },
+    "stk-finance": {
+      "name": "Finance",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "991228a8fcf6d3dd"
+    },
+    "stk-regulator": {
+      "name": "Regulator",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "759396210d2ab5e5"
+    },
+    "stk-applicants-customers": {
+      "name": "Applicants and customers",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "571548ac28486a2f"
+    },
+    "stk-brokers": {
+      "name": "Brokers",
+      "type": "Stakeholder",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "569f1e64817613c8"
+    },
+    "drv-applicant-abandonment": {
+      "name": "Applicants abandon onboarding",
+      "type": "Driver",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "78844e573686dc7a"
+    },
+    "drv-slow-completion": {
+      "name": "Completed applications are slow",
+      "type": "Driver",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "3d4705ca282c4f86"
+    },
+    "drv-neobank-speed": {
+      "name": "Neobanks onboard faster and win younger customers",
+      "type": "Driver",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "a3ea9b0bca20e368"
+    },
+    "drv-regulator-kyc-finding": {
+      "name": "Regulator's KYC finding",
+      "type": "Driver",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "879765ad12f62db8"
+    },
+    "drv-manual-onboarding-cost": {
+      "name": "Onboarding is manual and costly",
+      "type": "Driver",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "6ee9c6da4211482c"
+    },
+    "goal-digital-onboarding": {
+      "name": "Digital onboarding across channels",
+      "type": "Goal",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "72b2af587075e85c"
+    },
+    "goal-verify-once-reuse": {
+      "name": "Verify a customer once, reuse it everywhere",
+      "type": "Goal",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "d5c55aaed9638541"
+    },
+    "goal-lower-onboarding-cost": {
+      "name": "Lower onboarding cost",
+      "type": "Goal",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "9e885d1e2447b851"
+    },
+    "goal-best-bank-to-join": {
+      "name": "Be the best bank to join in our market",
+      "type": "Goal",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "bd576fc7da5cdeb5"
+    },
+    "obj-fewer-abandonments": {
+      "name": "Fewer applicants abandon onboarding",
+      "type": "Objective",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "1c9a0c8d2b71ae10"
+    },
+    "obj-faster-account-opening": {
+      "name": "Applicants get an account faster than today's wait of days",
+      "type": "Objective",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "faaf5c4a70e1f15b"
+    },
+    "obj-consistent-kyc-evidence": {
+      "name": "KYC evidence is consistent across retail, business banking and wealth",
+      "type": "Objective",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "378a952c844cc15f"
+    },
+    "obj-verification-reused": {
+      "name": "Customers verified once are not verified again by another line",
+      "type": "Objective",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "50f9daa735d86a00"
+    },
+    "obj-lower-onboarding-cost": {
+      "name": "Onboarding costs less, with fewer applications handled by a person",
+      "type": "Objective",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "bb5186b3cbc75295"
+    },
+    "obj-higher-onboarding-satisfaction": {
+      "name": "Customer satisfaction with onboarding goes up",
+      "type": "Objective",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "0f1c7dc8402ed96c"
+    },
+    "con-no-core-banking-replacement": {
+      "name": "No core banking replacement",
+      "type": "Constraint",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "f5101b969676baa9"
+    },
+    "con-credit-decisions-excluded": {
+      "name": "Credit decisions are excluded",
+      "type": "Constraint",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "06e88c147bf48ce6"
+    },
+    "req-onboard-end-to-end-on-phone": {
+      "name": "Applicants can complete onboarding end to end on their phone",
+      "type": "Requirement",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "192d2456eddafb24"
+    },
+    "req-one-reusable-kyc-record": {
+      "name": "One verified identity and KYC evidence record every line can reuse",
+      "type": "Requirement",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "b7709c7c8d7bbbc3"
+    },
+    "req-work-with-current-core-banking": {
+      "name": "Accounts are opened on the current core banking platform",
+      "type": "Requirement",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "366f02672b255500"
+    },
+    "cap-customer-onboarding": {
+      "name": "Customer Onboarding",
+      "type": "Business Capability",
+      "file": "model/strategy.yaml",
+      "layer": "strategy",
+      "gap": "enhanced",
+      "digest": "a9712520e9d974e2"
+    },
+    "cap-identity-verification": {
+      "name": "Identity Verification",
+      "type": "Business Capability",
+      "file": "model/strategy.yaml",
+      "layer": "strategy",
+      "gap": "enhanced",
+      "digest": "e95f69a7ff916f9b"
+    },
+    "cap-customer-identity-management": {
+      "name": "Customer Identity Management",
+      "type": "Business Capability",
+      "file": "model/strategy.yaml",
+      "layer": "strategy",
+      "gap": "enhanced",
+      "digest": "8b3054464e33ba46"
+    },
+    "vs-onboard-customer": {
+      "name": "Onboard a Customer",
+      "type": "Value Stream",
+      "file": "model/strategy.yaml",
+      "layer": "strategy",
+      "gap": null,
+      "digest": "32308ac5415a08ef"
+    },
+    "vs-onboard-customer-start-application": {
+      "name": "Start Application",
+      "type": "Value Stream",
+      "file": "model/strategy.yaml",
+      "layer": "strategy",
+      "gap": "enhanced",
+      "digest": "ec543abbfde2e72f"
+    },
+    "vs-onboard-customer-verify-identity": {
+      "name": "Verify Identity",
+      "type": "Value Stream",
+      "file": "model/strategy.yaml",
+      "layer": "strategy",
+      "gap": "enhanced",
+      "digest": "d307de99ccde5509"
+    },
+    "vs-onboard-customer-open-account": {
+      "name": "Open Account",
+      "type": "Value Stream",
+      "file": "model/strategy.yaml",
+      "layer": "strategy",
+      "gap": "enhanced",
+      "digest": "a63a7f95672b63ab"
+    }
+  },
+  "open_questions": [
+    {
+      "about": "ou-retail-banking",
+      "question": "How does Retail Banking onboard and keep KYC evidence today, and does its role in onboarding change?",
+      "owner": "Head of Retail Banking"
+    },
+    {
+      "about": "ou-business-banking",
+      "question": "How does Business Banking onboard and keep KYC evidence today, and does its role in onboarding change?",
+      "owner": "Head of Business Banking"
+    },
+    {
+      "about": "ou-wealth",
+      "question": "How does Wealth onboard and keep KYC evidence today, and does its role in onboarding change?",
+      "owner": "Head of Wealth"
+    },
+    {
+      "about": "ou-risk",
+      "question": "Does Risk run identity checks in the target, or set the standard that Operations applies?",
+      "owner": "CEO"
+    },
+    {
+      "about": "ou-branches",
+      "question": "Which unit runs the branches, and how do branches take part in onboarding today?",
+      "owner": "Head of Retail Banking"
+    },
+    {
+      "about": "proc-assisted-onboarding",
+      "question": "How do branches and brokers take part in onboarding today, and what gets in the applicant's way?",
+      "owner": "Head of Architecture"
+    },
+    {
+      "about": "fn-kyc-evidence-keeping",
+      "question": "Who keeps KYC evidence today in each line, and who performs this function in the target?",
+      "owner": "Risk"
+    },
+    {
+      "about": "info-kyc-evidence",
+      "question": "Does the KYC fix cover the existing customer book or only new onboarding?",
+      "owner": "CEO"
+    },
+    {
+      "about": "stk-ceo",
+      "question": "Is the CEO the sponsor who signs the Statement of Architecture Work, or is it delegated?",
+      "owner": "CEO"
+    },
+    {
+      "about": "stk-retail-banking",
+      "question": "What does Retail Banking need from this change?",
+      "owner": "Head of Retail Banking"
+    },
+    {
+      "about": "stk-business-banking",
+      "question": "What does Business Banking need from this change?",
+      "owner": "Head of Business Banking"
+    },
+    {
+      "about": "stk-wealth",
+      "question": "What does Wealth need from this change?",
+      "owner": "Head of Wealth"
+    },
+    {
+      "about": "stk-cio",
+      "question": "What does the CIO need from this change?",
+      "owner": "CIO"
+    },
+    {
+      "about": "obj-fewer-abandonments",
+      "question": "What is the abandonment baseline (a third or 40%), and what target and date should it reach?",
+      "owner": "CEO"
+    },
+    {
+      "about": "obj-faster-account-opening",
+      "question": "What time to open an account should onboarding reach, and by when?",
+      "owner": "CEO"
+    },
+    {
+      "about": "obj-consistent-kyc-evidence",
+      "question": "What exactly does the regulator's letter require, and on what date does the deadline fall?",
+      "owner": "Risk"
+    },
+    {
+      "about": "obj-verification-reused",
+      "question": "How is reuse of a verification measured, and to what target and date?",
+      "owner": "CEO"
+    },
+    {
+      "about": "obj-lower-onboarding-cost",
+      "question": "What are the cost targets and dates for onboarding?",
+      "owner": "Finance"
+    },
+    {
+      "about": "obj-higher-onboarding-satisfaction",
+      "question": "How is customer satisfaction with onboarding measured, and to what target and date?",
+      "owner": "CEO"
+    },
+    {
+      "about": "model",
+      "question": "Are existing customers opening a further product in scope, and does the KYC fix cover the existing customer book?",
+      "owner": "CEO"
+    },
+    {
+      "about": "model",
+      "question": "Is identity verification for lending applicants in scope, given credit decisions are out?",
+      "owner": "CEO"
+    },
+    {
+      "about": "model",
+      "question": "Which of the candidate principles does the architecture adopt?",
+      "owner": "Head of Architecture"
+    },
+    {
+      "about": "model",
+      "question": "What are the likelihood, impact and owner of each risk?",
+      "owner": "Head of Architecture"
+    },
+    {
+      "about": "req-onboard-end-to-end-on-phone",
+      "question": "How much of today's manual handling can be removed from onboarding, and which applications still need a person?",
+      "owner": "CIO"
+    },
+    {
+      "about": "cap-identity-verification",
+      "question": "Who owns identity verification: Risk, centrally, or Operations?",
+      "owner": "CEO"
+    },
+    {
+      "about": "cap-customer-onboarding",
+      "question": "Which one unit owns Customer Onboarding across retail, business banking and wealth: Operations, one of the lines, or another unit?",
+      "owner": "CEO"
+    },
+    {
+      "about": "cap-customer-identity-management",
+      "question": "Which unit owns the shared verified identity and KYC evidence that every line reuses: Risk, Operations, or another unit?",
+      "owner": "CEO"
+    }
+  ],
+  "relationships": [
+    {
+      "source": "act-broker",
+      "type": "assignment",
+      "target": "proc-assisted-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "bsvc-account-opening",
+      "type": "serving",
+      "target": "role-applicant",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "bsvc-identity-verification",
+      "type": "serving",
+      "target": "ou-business-banking",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "bsvc-identity-verification",
+      "type": "serving",
+      "target": "ou-retail-banking",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "bsvc-identity-verification",
+      "type": "serving",
+      "target": "ou-wealth",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "bsvc-identity-verification",
+      "type": "serving",
+      "target": "proc-assisted-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "bsvc-identity-verification",
+      "type": "serving",
+      "target": "proc-digital-self-service-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "cap-customer-identity-management",
+      "type": "realization",
+      "target": "obj-consistent-kyc-evidence",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-identity-management",
+      "type": "realization",
+      "target": "obj-verification-reused",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-identity-management",
+      "type": "serving",
+      "target": "vs-onboard-customer-verify-identity",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-onboarding",
+      "type": "realization",
+      "target": "obj-faster-account-opening",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-onboarding",
+      "type": "realization",
+      "target": "obj-fewer-abandonments",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-onboarding",
+      "type": "realization",
+      "target": "obj-higher-onboarding-satisfaction",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-onboarding",
+      "type": "realization",
+      "target": "obj-lower-onboarding-cost",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-onboarding",
+      "type": "serving",
+      "target": "vs-onboard-customer-open-account",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-onboarding",
+      "type": "serving",
+      "target": "vs-onboard-customer-start-application",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-identity-verification",
+      "type": "realization",
+      "target": "obj-consistent-kyc-evidence",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-identity-verification",
+      "type": "realization",
+      "target": "obj-verification-reused",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-identity-verification",
+      "type": "serving",
+      "target": "vs-onboard-customer-verify-identity",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "con-credit-decisions-excluded",
+      "type": "realization",
+      "target": "goal-digital-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "con-no-core-banking-replacement",
+      "type": "realization",
+      "target": "goal-digital-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "con-no-core-banking-replacement",
+      "type": "realization",
+      "target": "goal-lower-onboarding-cost",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "con-no-core-banking-replacement",
+      "type": "realization",
+      "target": "goal-verify-once-reuse",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "drv-applicant-abandonment",
+      "type": "influence",
+      "target": "goal-best-bank-to-join",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "drv-applicant-abandonment",
+      "type": "influence",
+      "target": "goal-digital-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "drv-manual-onboarding-cost",
+      "type": "influence",
+      "target": "goal-lower-onboarding-cost",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "drv-neobank-speed",
+      "type": "influence",
+      "target": "goal-best-bank-to-join",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "drv-neobank-speed",
+      "type": "influence",
+      "target": "goal-digital-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "drv-regulator-kyc-finding",
+      "type": "influence",
+      "target": "goal-verify-once-reuse",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "drv-slow-completion",
+      "type": "influence",
+      "target": "goal-digital-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "fn-identity-checking",
+      "type": "access",
+      "target": "info-kyc-evidence",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "fn-identity-checking",
+      "type": "realization",
+      "target": "bsvc-identity-verification",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "fn-identity-checking",
+      "type": "realization",
+      "target": "cap-identity-verification",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "fn-kyc-evidence-keeping",
+      "type": "access",
+      "target": "info-kyc-evidence",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "fn-kyc-evidence-keeping",
+      "type": "realization",
+      "target": "cap-customer-identity-management",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "fn-kyc-evidence-keeping",
+      "type": "realization",
+      "target": "req-one-reusable-kyc-record",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "obj-consistent-kyc-evidence",
+      "type": "realization",
+      "target": "goal-verify-once-reuse",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "obj-faster-account-opening",
+      "type": "realization",
+      "target": "goal-digital-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "obj-fewer-abandonments",
+      "type": "realization",
+      "target": "goal-digital-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "obj-higher-onboarding-satisfaction",
+      "type": "realization",
+      "target": "goal-best-bank-to-join",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "obj-lower-onboarding-cost",
+      "type": "realization",
+      "target": "goal-lower-onboarding-cost",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "obj-verification-reused",
+      "type": "realization",
+      "target": "goal-verify-once-reuse",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "ou-branches",
+      "type": "assignment",
+      "target": "proc-assisted-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "ou-operations",
+      "type": "assignment",
+      "target": "fn-identity-checking",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "ou-operations",
+      "type": "assignment",
+      "target": "proc-manual-application-handling",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "ou-risk",
+      "type": "association",
+      "target": "fn-identity-checking",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "proc-assisted-onboarding",
+      "type": "realization",
+      "target": "bsvc-account-opening",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "proc-assisted-onboarding",
+      "type": "realization",
+      "target": "cap-customer-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "proc-digital-self-service-onboarding",
+      "type": "realization",
+      "target": "bsvc-account-opening",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "proc-digital-self-service-onboarding",
+      "type": "realization",
+      "target": "cap-customer-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "proc-digital-self-service-onboarding",
+      "type": "realization",
+      "target": "req-onboard-end-to-end-on-phone",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "proc-manual-application-handling",
+      "type": "realization",
+      "target": "cap-customer-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "req-onboard-end-to-end-on-phone",
+      "type": "realization",
+      "target": "goal-digital-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "req-one-reusable-kyc-record",
+      "type": "realization",
+      "target": "obj-consistent-kyc-evidence",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "req-one-reusable-kyc-record",
+      "type": "realization",
+      "target": "obj-verification-reused",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "req-work-with-current-core-banking",
+      "type": "realization",
+      "target": "goal-digital-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "role-applicant",
+      "type": "assignment",
+      "target": "proc-digital-self-service-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "stk-finance",
+      "type": "association",
+      "target": "goal-lower-onboarding-cost",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "stk-operations",
+      "type": "association",
+      "target": "drv-manual-onboarding-cost",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "stk-regulator",
+      "type": "association",
+      "target": "drv-regulator-kyc-finding",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "stk-risk",
+      "type": "association",
+      "target": "drv-regulator-kyc-finding",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "vs-onboard-customer",
+      "type": "composition",
+      "target": "vs-onboard-customer-open-account",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "vs-onboard-customer",
+      "type": "composition",
+      "target": "vs-onboard-customer-start-application",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "vs-onboard-customer",
+      "type": "composition",
+      "target": "vs-onboard-customer-verify-identity",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "vs-onboard-customer",
+      "type": "realization",
+      "target": "obj-faster-account-opening",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "vs-onboard-customer",
+      "type": "realization",
+      "target": "obj-fewer-abandonments",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "vs-onboard-customer-start-application",
+      "type": "flow",
+      "target": "vs-onboard-customer-verify-identity",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "vs-onboard-customer-verify-identity",
+      "type": "flow",
+      "target": "vs-onboard-customer-open-account",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    }
+  ]
+}

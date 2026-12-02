@@ -15,6 +15,228 @@
         </property>
       </properties>
     </element>
+    <element identifier="id-afn-evidence-management" xsi:type="ApplicationFunction">
+      <name xml:lang="en">Evidence Management</name>
+      <documentation xml:lang="en">Stores, updates and serves KYC Evidence Records.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Application Function</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Functions and processes, AF1</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-aif-branch-workstation" xsi:type="ApplicationInterface">
+      <name xml:lang="en">Branch Workstation</name>
+      <documentation xml:lang="en">The screen branch staff use to take and progress applications.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Application Interface</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Interfaces, IF2</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-aif-mobile-channel" xsi:type="ApplicationInterface">
+      <name xml:lang="en">Mobile Channel</name>
+      <documentation xml:lang="en">The online banking app's onboarding journey.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Application Interface</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Interfaces, IF1</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-core-banking" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Core Banking</name>
+      <documentation xml:lang="en">Sets up accounts and holds the customer record.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Logical Application Component</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Logical applications, AP3</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">unchanged</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-crm" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Customer Relationship Management</name>
+      <documentation xml:lang="en">Keeps customer contact details and sends the welcome email.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Logical Application Component</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Logical applications, AP4</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-digital-onboarding" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Digital Onboarding</name>
+      <documentation xml:lang="en">Captures and progresses an application through any channel.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Logical Application Component</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Logical applications, AP1</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">new</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-identity-verification" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Identity Verification</name>
+      <documentation xml:lang="en">Checks identity once and keeps and serves the evidence.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Logical Application Component</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Logical applications, AP2</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">enhanced</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap-note">
+          <value xml:lang="en">Keeps all evidence in one store and serves it to every line.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-idv-product" xsi:type="ApplicationComponent">
+      <name xml:lang="en">IDV Product</name>
+      <documentation xml:lang="en">The licensed identity verification product.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Physical Application Component</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Physical applications, AP5</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">enhanced</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap-note">
+          <value xml:lang="en">Keeps all KYC evidence, not some of it.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-online-banking" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Online Banking</name>
+      <documentation xml:lang="en">The in-house app and website.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Physical Application Component</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Physical applications, AP6</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">enhanced</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap-note">
+          <value xml:lang="en">A full mobile onboarding journey instead of a form that drops into a queue.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-app-wealth-onboarding-tool" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Wealth Onboarding Tool</name>
+      <documentation xml:lang="en">The vendor tool Wealth uses for onboarding; its contract ends next year.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Physical Application Component</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Physical applications, AP7</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">eliminated</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-aproc-application-capture" xsi:type="ApplicationProcess">
+      <name xml:lang="en">Application Capture</name>
+      <documentation xml:lang="en">Records an application.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Application Process</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Functions and processes, AF2</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-asvc-account-setup" xsi:type="ApplicationService">
+      <name xml:lang="en">Account Setup</name>
+      <documentation xml:lang="en">Opens the account in core banking.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Information System Service</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Application services, AS4</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">unchanged</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-asvc-application-capture" xsi:type="ApplicationService">
+      <name xml:lang="en">Application Capture</name>
+      <documentation xml:lang="en">Takes an application from the applicant or the branch.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Information System Service</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Application services, AS1</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">new</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-asvc-identity-check" xsi:type="ApplicationService">
+      <name xml:lang="en">Identity Check</name>
+      <documentation xml:lang="en">Checks a customer's documents and face to the KYC standard.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Information System Service</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Application services, AS2</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">enhanced</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap-note">
+          <value xml:lang="en">Done once per customer and reused by every line.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-asvc-kyc-evidence-retrieval" xsi:type="ApplicationService">
+      <name xml:lang="en">KYC Evidence Retrieval</name>
+      <documentation xml:lang="en">Gives every line the evidence already held for a customer.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Information System Service</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Application services, AS3</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">new</value>
+        </property>
+      </properties>
+    </element>
     <element identifier="id-bsvc-account-opening" xsi:type="BusinessService">
       <name xml:lang="en">Account Opening</name>
       <documentation xml:lang="en">Takes an applicant from application to an open account, on their phone or assisted.</documentation>
@@ -126,6 +348,78 @@
         </property>
         <property propertyDefinitionRef="pd-source">
           <value xml:lang="en">Architecture Vision, Constraints, C1</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-data-account-application" xsi:type="DataObject">
+      <name xml:lang="en">Account Application</name>
+      <documentation xml:lang="en">An applicant's application from first capture to account setup.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Data Entity</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Data entities, DE3</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-data-customer" xsi:type="DataObject">
+      <name xml:lang="en">Customer</name>
+      <documentation xml:lang="en">A customer's details as the bank holds them.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Data Entity</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Data entities, DE2</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-data-kyc-evidence-record" xsi:type="DataObject">
+      <name xml:lang="en">KYC Evidence Record</name>
+      <documentation xml:lang="en">A customer's identity evidence and verification result, held once and reused by every line.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Data Entity</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Data entities, DE1</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">enhanced</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap-note">
+          <value xml:lang="en">From copies scattered across the IDV product, a spreadsheet and each line to one record.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-dcmp-kyc-spreadsheet" xsi:type="DataObject">
+      <name xml:lang="en">Operations KYC Spreadsheet</name>
+      <documentation xml:lang="en">The shared spreadsheet that holds part of the KYC evidence today.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Physical Data Component</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Data components, DC2</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">eliminated</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-dcmp-kyc-store" xsi:type="DataObject">
+      <name xml:lang="en">KYC Evidence Store</name>
+      <documentation xml:lang="en">The one logical store of KYC Evidence Records every line reads from.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Logical Data Component</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Data components, DC1</value>
+        </property>
+        <property propertyDefinitionRef="pd-gap">
+          <value xml:lang="en">new</value>
         </property>
       </properties>
     </element>
@@ -507,6 +801,18 @@
         </property>
       </properties>
     </element>
+    <element identifier="id-req-single-kyc-store" xsi:type="Requirement">
+      <name xml:lang="en">Every line reads KYC evidence from one store</name>
+      <documentation xml:lang="en">Retail, business banking and wealth read the same KYC evidence rather than keeping their own copies.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Requirement</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Information Systems Architecture, Requirements and constraints, RQ1</value>
+        </property>
+      </properties>
+    </element>
     <element identifier="id-req-work-with-current-core-banking" xsi:type="Requirement">
       <name xml:lang="en">Accounts are opened on the current core banking platform</name>
       <documentation xml:lang="en">For Phases C and D; onboarding integrates with the core banking platform the bank has just replaced.</documentation>
@@ -768,6 +1074,40 @@
   </elements>
   <relationships>
     <relationship identifier="id-r-64a5a908a094" source="id-act-broker" target="id-proc-assisted-onboarding" xsi:type="Assignment" />
+    <relationship identifier="id-r-00f3b7d13207" source="id-afn-evidence-management" target="id-data-kyc-evidence-record" xsi:type="Access" accessType="Read" />
+    <relationship identifier="id-r-3049a0f10117" source="id-afn-evidence-management" target="id-asvc-kyc-evidence-retrieval" xsi:type="Realization" />
+    <relationship identifier="id-r-4cd0f4bbbad6" source="id-aif-branch-workstation" target="id-asvc-application-capture" xsi:type="Assignment" />
+    <relationship identifier="id-r-05240d6068fb" source="id-aif-mobile-channel" target="id-asvc-application-capture" xsi:type="Assignment" />
+    <relationship identifier="id-r-4f6be3e2f175" source="id-app-core-banking" target="id-data-account-application" xsi:type="Access" accessType="Read" />
+    <relationship identifier="id-r-22c7dcefb941" source="id-app-core-banking" target="id-data-customer" xsi:type="Access" accessType="Write" />
+    <relationship identifier="id-r-334080887e71" source="id-app-core-banking" target="id-asvc-account-setup" xsi:type="Realization" />
+    <relationship identifier="id-r-8670c9c18810" source="id-app-core-banking" target="id-con-no-core-banking-replacement" xsi:type="Realization" />
+    <relationship identifier="id-r-6492c85c5285" source="id-app-crm" target="id-data-customer" xsi:type="Access" accessType="Read" />
+    <relationship identifier="id-r-5302811644f2" source="id-app-digital-onboarding" target="id-aproc-application-capture" xsi:type="Assignment" />
+    <relationship identifier="id-r-33587681c8a7" source="id-app-digital-onboarding" target="id-aif-branch-workstation" xsi:type="Composition" />
+    <relationship identifier="id-r-6fc55f1883c2" source="id-app-digital-onboarding" target="id-app-core-banking" xsi:type="Flow" />
+    <relationship identifier="id-r-2c3d03899785" source="id-app-digital-onboarding" target="id-app-identity-verification" xsi:type="Flow" />
+    <relationship identifier="id-r-eefe113994cc" source="id-app-digital-onboarding" target="id-cap-customer-onboarding" xsi:type="Realization" />
+    <relationship identifier="id-r-1f2d7ff5ce5e" source="id-app-identity-verification" target="id-data-kyc-evidence-record" xsi:type="Access" accessType="ReadWrite" />
+    <relationship identifier="id-r-98ed38eded35" source="id-app-identity-verification" target="id-afn-evidence-management" xsi:type="Assignment" />
+    <relationship identifier="id-r-ecc922032ace" source="id-app-identity-verification" target="id-asvc-identity-check" xsi:type="Realization" />
+    <relationship identifier="id-r-2ba396e08d73" source="id-app-identity-verification" target="id-cap-customer-identity-management" xsi:type="Realization" />
+    <relationship identifier="id-r-faac537a691d" source="id-app-identity-verification" target="id-cap-identity-verification" xsi:type="Realization" />
+    <relationship identifier="id-r-bcd966f41e1b" source="id-app-identity-verification" target="id-req-single-kyc-store" xsi:type="Realization" />
+    <relationship identifier="id-r-1a6330dcc164" source="id-app-idv-product" target="id-app-identity-verification" xsi:type="Realization" />
+    <relationship identifier="id-r-10d8e7a0a04e" source="id-app-online-banking" target="id-aif-mobile-channel" xsi:type="Composition" />
+    <relationship identifier="id-r-59ad33184b09" source="id-app-online-banking" target="id-app-digital-onboarding" xsi:type="Realization" />
+    <relationship identifier="id-r-86775886ed21" source="id-aproc-application-capture" target="id-data-account-application" xsi:type="Access" accessType="Write" />
+    <relationship identifier="id-r-53293418f509" source="id-aproc-application-capture" target="id-asvc-application-capture" xsi:type="Realization" />
+    <relationship identifier="id-r-067782c188ba" source="id-asvc-account-setup" target="id-proc-assisted-onboarding" xsi:type="Serving" />
+    <relationship identifier="id-r-161f0b305753" source="id-asvc-account-setup" target="id-proc-digital-self-service-onboarding" xsi:type="Serving" />
+    <relationship identifier="id-r-314b454a7bdb" source="id-asvc-account-setup" target="id-proc-manual-application-handling" xsi:type="Serving" />
+    <relationship identifier="id-r-31fa9cf847fc" source="id-asvc-application-capture" target="id-proc-assisted-onboarding" xsi:type="Serving" />
+    <relationship identifier="id-r-3b81c3a3d4ff" source="id-asvc-application-capture" target="id-proc-digital-self-service-onboarding" xsi:type="Serving" />
+    <relationship identifier="id-r-75d90faed626" source="id-asvc-identity-check" target="id-app-digital-onboarding" xsi:type="Serving" />
+    <relationship identifier="id-r-7e893b10bdc4" source="id-asvc-identity-check" target="id-fn-identity-checking" xsi:type="Serving" />
+    <relationship identifier="id-r-ddb0301dc036" source="id-asvc-identity-check" target="id-proc-digital-self-service-onboarding" xsi:type="Serving" />
+    <relationship identifier="id-r-a55ef0a4984a" source="id-asvc-kyc-evidence-retrieval" target="id-fn-kyc-evidence-keeping" xsi:type="Serving" />
     <relationship identifier="id-r-c735befbd582" source="id-bsvc-account-opening" target="id-role-applicant" xsi:type="Serving" />
     <relationship identifier="id-r-21d511c578b7" source="id-bsvc-identity-verification" target="id-ou-business-banking" xsi:type="Serving" />
     <relationship identifier="id-r-0dc55b68ed1f" source="id-bsvc-identity-verification" target="id-ou-retail-banking" xsi:type="Serving" />
@@ -814,6 +1154,10 @@
         </property>
       </properties>
     </relationship>
+    <relationship identifier="id-r-66b8b0fe1f37" source="id-data-kyc-evidence-record" target="id-info-kyc-evidence" xsi:type="Realization" />
+    <relationship identifier="id-r-d8a8d4074c5b" source="id-data-kyc-evidence-record" target="id-req-one-reusable-kyc-record" xsi:type="Realization" />
+    <relationship identifier="id-r-10827545da93" source="id-dcmp-kyc-spreadsheet" target="id-dcmp-kyc-store" xsi:type="Specialization" />
+    <relationship identifier="id-r-6330cdbd4b60" source="id-dcmp-kyc-store" target="id-data-kyc-evidence-record" xsi:type="Aggregation" />
     <relationship identifier="id-r-f108e1a6bf85" source="id-drv-applicant-abandonment" target="id-goal-best-bank-to-join" xsi:type="Influence" />
     <relationship identifier="id-r-28fcdccdb7a1" source="id-drv-applicant-abandonment" target="id-goal-digital-onboarding" xsi:type="Influence" />
     <relationship identifier="id-r-4df88b8a0d31" source="id-drv-manual-onboarding-cost" target="id-goal-lower-onboarding-cost" xsi:type="Influence" />
@@ -836,12 +1180,30 @@
     <relationship identifier="id-r-3392f07fe34d" source="id-ou-branches" target="id-proc-assisted-onboarding" xsi:type="Assignment" />
     <relationship identifier="id-r-23b57f0ca30c" source="id-ou-operations" target="id-fn-identity-checking" xsi:type="Assignment" />
     <relationship identifier="id-r-fb15a581f536" source="id-ou-operations" target="id-proc-manual-application-handling" xsi:type="Assignment" />
+    <relationship identifier="id-r-965f7d4f7174" source="id-ou-operations" target="id-app-core-banking" xsi:type="Association">
+      <name xml:lang="en">owns</name>
+    </relationship>
+    <relationship identifier="id-r-ac712630726b" source="id-ou-retail-banking" target="id-app-digital-onboarding" xsi:type="Association">
+      <name xml:lang="en">owns</name>
+    </relationship>
+    <relationship identifier="id-r-970be30165d7" source="id-ou-retail-banking" target="id-app-online-banking" xsi:type="Association">
+      <name xml:lang="en">owns</name>
+    </relationship>
+    <relationship identifier="id-r-a5fb619a9b7f" source="id-ou-risk" target="id-app-identity-verification" xsi:type="Association">
+      <name xml:lang="en">owns</name>
+    </relationship>
+    <relationship identifier="id-r-969781d1a6c7" source="id-ou-risk" target="id-app-idv-product" xsi:type="Association">
+      <name xml:lang="en">owns</name>
+    </relationship>
     <relationship identifier="id-r-bea5b6c84a5a" source="id-ou-risk" target="id-fn-identity-checking" xsi:type="Association">
       <properties>
         <property propertyDefinitionRef="pd-basis">
           <value xml:lang="en">inferred</value>
         </property>
       </properties>
+    </relationship>
+    <relationship identifier="id-r-21a9eedf4488" source="id-ou-wealth" target="id-app-wealth-onboarding-tool" xsi:type="Association">
+      <name xml:lang="en">owns</name>
     </relationship>
     <relationship identifier="id-r-9dd33dfa7f95" source="id-proc-assisted-onboarding" target="id-bsvc-account-opening" xsi:type="Realization" />
     <relationship identifier="id-r-2bde82e8fa68" source="id-proc-assisted-onboarding" target="id-cap-customer-onboarding" xsi:type="Realization" />

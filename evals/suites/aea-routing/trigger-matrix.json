@@ -281,10 +281,9 @@
  },
  {
   "query": "Do the Phase C application architecture for onboarding",
-  "expect": null,
+  "expect": "aea-phase-c-info-systems",
   "also_ok": [
-   "aea-agent-chief-architect",
-   "bmad-agent-architect"
+   "aea-agent-chief-architect"
   ]
  },
  {
@@ -306,5 +305,58 @@
   "query": "convert our Visio org chart into an XML file",
   "expect": null,
   "also_ok": []
+ },
+ {
+  "query": "here's the CIO's list of systems; model the application portfolio on top of our business architecture",
+  "expect": "aea-phase-c-info-systems",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "which applications read and write our customer and KYC data?",
+  "expect": "aea-phase-c-info-systems",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "who owns each application in the onboarding landscape? put it in the EA model",
+  "expect": "aea-phase-c-info-systems",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "map our data entities to the business information we modelled in Phase B",
+  "expect": "aea-phase-c-info-systems",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "Vijay, let's do the data and application architecture next",
+  "expect": "aea-agent-chief-architect",
+  "also_ok": [
+   "aea-phase-c-info-systems"
+  ]
+ },
+ {
+  "query": "design the REST API contracts for the onboarding application",
+  "expect": "bmad-agent-architect",
+  "also_ok": []
+ },
+ {
+  "query": "write the database schema for the KYC evidence store",
+  "expect": "bmad-agent-architect",
+  "also_ok": []
+ },
+ {
+  "query": "Do the Phase D technology architecture for onboarding: hosting and networks",
+  "expect": null,
+  "also_ok": [
+   "aea-agent-chief-architect",
+   "bmad-agent-architect"
+  ]
  }
 ]

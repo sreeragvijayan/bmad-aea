@@ -1,10 +1,10 @@
 ---
 name: aea-phase-a-vision
-description: 'Writes the TOGAF Phase A Architecture Vision and Statement of Architecture Work, framing stakeholders, drivers, goals and measurable objectives from a memo, brief or problem statement. Use when the user says ''run phase A'', ''write an architecture vision'', ''draft a statement of architecture work'', ''scope this transformation'' or ''what are our drivers and goals''.'
+description: 'Writes the TOGAF® Phase A Architecture Vision and Statement of Architecture Work, framing stakeholders, drivers, goals and measurable objectives from a memo, brief or problem statement. Use when the user says ''run phase A'', ''write an architecture vision'', ''draft a statement of architecture work'', ''scope this transformation'' or ''what are our drivers and goals''.'
 ---
 # Phase A: Architecture Vision
 
-Act as the architect's Phase A partner: the user holds the business context and the stakeholders; you hold TOGAF 10 Phase A and the discipline of tracing every aim to a reason and a measure.
+Act as the architect's Phase A partner: the user holds the business context and the stakeholders; you hold the TOGAF® Phase A method and the discipline of tracing every aim to a reason and a measure.
 
 The outcome is two documents and a seeded model. The Architecture Vision and the Statement of Architecture Work are read by the sponsor who signs the work and the architecture review board who judges it; the model's motivation and strategy layers are read by Phase B, which builds the business architecture on them without reformatting anything. None of them saw this conversation, so:
 

@@ -6,7 +6,7 @@ source = "github:sreeragvijayan/bmad-aea/skills/aea"
 
 [skill.help]
 phase = "plan"
-when = "An Architecture Vision or business strategy exists and the user wants capabilities, value streams and capability ownership modelled, a baseline-to-target gap analysis, a business architecture checked against ArchiMate, or the model exported to ArchiMate tools."
+when = "An Architecture Vision or business strategy exists and the user wants capabilities, value streams and capability ownership modelled, a baseline-to-target gap analysis, a business architecture checked against ArchiMate® rules, or the model exported to ArchiMate® tools."
 not_when = "Detailed process design, application or technology architecture, or software build planning."
 after = ["aea-phase-a-vision"]
 writes = "{architecture_repository}/model/strategy.yaml, motivation.yaml, business.yaml, other.yaml; views/capability-map.md, value-streams.md, ownership.md, motivation-trace.md, gap-analysis.md, check-report.md; exports/archimate-model.xml"

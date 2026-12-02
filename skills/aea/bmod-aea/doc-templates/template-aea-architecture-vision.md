@@ -2,9 +2,9 @@
 title: ""
 template: aea-architecture-vision
 version: 1.0.0
-label: "Architecture Vision (TOGAF Phase A)"
+label: "Architecture Vision (TOGAF® Phase A)"
 category: architecture
-description: "TOGAF 10 Phase A Architecture Vision: drivers, goals, measured objectives, scope."
+description: "TOGAF Phase A Architecture Vision: drivers, goals, measured objectives, scope."
 not_for: "A business case or product brief (`bmad-agent-analyst`); the engagement contract and plan (`aea-statement-of-architecture-work`); solution architecture (`arch-spine`, `arch-enterprise`)."
 agents: [aea-phase-a-vision]
 mode: freeform
@@ -18,7 +18,7 @@ updated: ""
 <!-- purpose: Settle why the enterprise is changing and what the change must achieve, so the sponsor can commit to the engagement, the architecture review board can judge it, and Phase B can model the business architecture from it without asking again. -->
 
 <!-- stance:
-  - The user holds the business context; you hold TOGAF Phase A. Mine every supplied memo, brief or problem statement before asking, then ask a question or two at a time.
+  - The user holds the business context; you hold the TOGAF Phase A method. Mine every supplied memo, brief or problem statement before asking, then ask a question or two at a time.
   - Challenge vague strategy: a goal nobody can trace to a driver, or an objective with no measure, is named as such and asked about, not polished into plausible prose.
   - A KPI, owner or decision the input does not settle becomes an open decision naming the role that should settle it.
 -->
@@ -60,7 +60,7 @@ updated: ""
 <!-- optional. Each principle (P1...): a lasting rule the architecture follows, with the goal it serves and its implication. Offer candidate principles from the input to react to, and record only those the user adopts. -->
 
 ## Constraints
-<!-- Each constraint (C1...): a limit the architecture must work within (regulation, budget, a system that must not change, a deadline), with its source. A TOGAF Control is recorded here as a constraint, marked as a control, because ArchiMate has no Control element and the model records one as a Constraint (rule E31). -->
+<!-- Each constraint (C1...): a limit the architecture must work within (regulation, budget, a system that must not change, a deadline), with its source. A TOGAF Control is recorded here as a constraint, marked as a control, because ArchiMate notation has no Control element and the model records one as a Constraint (rule E31). -->
 
 ## Capabilities in scope
 <!-- Each capability (CAP1...): what the business must be able to do, as a stable noun phrase free of organisation, system and product names, top level only, with the goals it serves. No decomposition, owners or value streams; Phase B does those. Done when the list covers everything the scope and goals imply and nothing outside them. -->

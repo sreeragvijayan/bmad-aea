@@ -2,9 +2,9 @@
 title: ""
 template: aea-statement-of-architecture-work
 version: 1.0.0
-label: "Statement of Architecture Work (TOGAF Phase A)"
+label: "Statement of Architecture Work (TOGAF® Phase A)"
 category: architecture
-description: "TOGAF 10 Statement of Architecture Work: the signed scope, plan and acceptance."
+description: "TOGAF Statement of Architecture Work: the signed scope, plan and acceptance."
 not_for: "Why the enterprise is changing and what it must achieve (`aea-architecture-vision`, written first); a project or delivery plan for building software (`bmad-agent-pm`)."
 agents: [aea-phase-a-vision]
 mode: fast

@@ -108,7 +108,7 @@ class AeaModelTest(unittest.TestCase):
         self.assertTrue(result["ok"])
         self.assertEqual(result["counts"]["open_questions"], 1)
         self.assertEqual(result["counts"]["unverified_rules_in_pack"], 0)
-        self.assertEqual(result["rules_by_status"], {"unverified": 0, "verified": 66, "house-rule": 17})
+        self.assertEqual(result["rules_by_status"], {"unverified": 0, "verified": 80, "house-rule": 36})
 
     def test_capability_without_owner_fails(self):
         model = valid_model()
@@ -214,13 +214,13 @@ class AeaModelTest(unittest.TestCase):
         code, result = self.run_cli("rules", "--unverified")
         self.assertEqual((code, result["count"]), (0, 0))
         _, everything = self.run_cli("rules")
-        self.assertEqual(everything["count"], 83)
+        self.assertEqual(everything["count"], 116)
         ids = [e["id"] for e in everything["entries"]]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertNotIn("R32", ids)
-        self.assertTrue(all(e["status"] in ("verified", "house-rule") and e["verified_on"] == "2026-11-30" for e in everything["entries"]))
+        self.assertTrue(all(e["status"] in ("verified", "house-rule") and e["verified_on"] in ("2026-11-30", "2026-12-01", "2026-12-02") for e in everything["entries"]))
         _, house = self.run_cli("rules", "--status", "house-rule")
-        self.assertEqual(sorted(e["id"] for e in house["entries"]), ["E30", "E31"] + [f"G0{i}" for i in range(1, 10)] + [f"G{i}" for i in range(10, 16)])
+        self.assertEqual(sorted(e["id"] for e in house["entries"]), ["E30", "E31"] + [f"E{i}" for i in range(32, 37)] + [f"G0{i}" for i in range(1, 10)] + [f"G{i}" for i in range(10, 30)])
 
     def test_two_owners_fail(self):
         model = valid_model()
@@ -633,12 +633,14 @@ class AeaModelTest(unittest.TestCase):
     def test_pack_validation(self):
         cases = {
             "used twice": lambda p: p["relationships"][1].update(id="R01"),
-            "needs at least one `citation`": lambda p: p["relationships"][0].update(citation=[]),
+            "needs `verified_via`: practitioner-review or archi-import": lambda p: p["relationships"][0].update(verified_via="house-rule"),
+            "needs `verified_via`: house-rule": lambda p: p["phases"]["b"]["forbidden"][0].pop("verified_via"),
+            "`rationale` must be": lambda p: p["relationships"][3].update(rationale=" "),
             "needs `verified_by`": lambda p: p["elements"][0].pop("verified_by"),
             "YYYY-MM-DD": lambda p: p["phases"]["b"]["completeness"][0].update(verified_on="30/11/2026"),
             "`status` is 'rejected'": lambda p: p["elements"][1].update(status="rejected"),
-            "pre-0.2.0 schema": lambda p: p["elements"][2].update(verified=True),
-            "spec, edition, section": lambda p: p["elements"][3].update(citation=[{"spec": "ArchiMate", "edition": "3.2"}]),
+            "earlier rule pack schema": lambda p: p["elements"][2].update(verified=True),
+            "`citation` is an earlier rule pack schema": lambda p: p["elements"][3].update(citation=[{"spec": "x", "edition": "1", "section": "1"}]),
             "`id` must be": lambda p: p["elements"][4].update(id="cap-1"),
         }
         for expected, mutate in cases.items():
@@ -646,12 +648,11 @@ class AeaModelTest(unittest.TestCase):
             self.assertEqual(code, 2, expected)
             self.assertIn(expected, err)
 
-    def test_house_rule_needs_no_citation_and_unverified_needs_no_signoff(self):
+    def test_unverified_rule_needs_rationale_but_no_signoff(self):
         def mutate(p):
-            p["phases"]["b"]["forbidden"][0]["citation"] = []
             p["relationships"][2].update(status="unverified")
-            p["relationships"][2].pop("verified_by")
-            p["relationships"][2].pop("verified_on")
+            for key in ("verified_by", "verified_on", "verified_via"):
+                p["relationships"][2].pop(key)
         code, err = self.broken_pack(mutate)
         self.assertEqual(code, 0, err)
 

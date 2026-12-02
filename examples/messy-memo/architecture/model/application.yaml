@@ -1,0 +1,196 @@
+layer: application
+
+elements:
+  # Data entities
+  - id: data-kyc-evidence-record
+    type: Data Entity
+    name: KYC Evidence Record
+    description: A customer's identity evidence and verification result, held once and reused by every line.
+    source: "Information Systems Architecture, Data entities, DE1"
+    gap: enhanced
+    gap_note: From copies scattered across the IDV product, a spreadsheet and each line to one record.
+  - id: data-customer
+    type: Data Entity
+    name: Customer
+    description: A customer's details as the bank holds them.
+    source: "Information Systems Architecture, Data entities, DE2"
+  - id: data-account-application
+    type: Data Entity
+    name: Account Application
+    description: An applicant's application from first capture to account setup.
+    source: "Information Systems Architecture, Data entities, DE3"
+
+  # Data components
+  - id: dcmp-kyc-store
+    type: Logical Data Component
+    name: KYC Evidence Store
+    description: The one logical store of KYC Evidence Records every line reads from.
+    source: "Information Systems Architecture, Data components, DC1"
+    gap: new
+  - id: dcmp-kyc-spreadsheet
+    type: Physical Data Component
+    name: Operations KYC Spreadsheet
+    description: The shared spreadsheet that holds part of the KYC evidence today.
+    source: "Information Systems Architecture, Data components, DC2"
+    gap: eliminated
+
+  # Logical applications
+  - id: app-digital-onboarding
+    type: Logical Application Component
+    name: Digital Onboarding
+    description: Captures and progresses an application through any channel.
+    source: "Information Systems Architecture, Logical applications, AP1"
+    gap: new
+  - id: app-identity-verification
+    type: Logical Application Component
+    name: Identity Verification
+    description: Checks identity once and keeps and serves the evidence.
+    source: "Information Systems Architecture, Logical applications, AP2"
+    gap: enhanced
+    gap_note: Keeps all evidence in one store and serves it to every line.
+  - id: app-core-banking
+    type: Logical Application Component
+    name: Core Banking
+    description: Sets up accounts and holds the customer record.
+    source: "Information Systems Architecture, Logical applications, AP3"
+    gap: unchanged
+  - id: app-crm
+    type: Logical Application Component
+    name: Customer Relationship Management
+    description: Keeps customer contact details and sends the welcome email.
+    source: "Information Systems Architecture, Logical applications, AP4"
+
+  # Physical applications
+  - id: app-idv-product
+    type: Physical Application Component
+    name: IDV Product
+    description: The licensed identity verification product.
+    source: "Information Systems Architecture, Physical applications, AP5"
+    gap: enhanced
+    gap_note: Keeps all KYC evidence, not some of it.
+  - id: app-online-banking
+    type: Physical Application Component
+    name: Online Banking
+    description: The in-house app and website.
+    source: "Information Systems Architecture, Physical applications, AP6"
+    gap: enhanced
+    gap_note: A full mobile onboarding journey instead of a form that drops into a queue.
+  - id: app-wealth-onboarding-tool
+    type: Physical Application Component
+    name: Wealth Onboarding Tool
+    description: The vendor tool Wealth uses for onboarding; its contract ends next year.
+    source: "Information Systems Architecture, Physical applications, AP7"
+    gap: eliminated
+
+  # Application services
+  - id: asvc-application-capture
+    type: Information System Service
+    name: Application Capture
+    description: Takes an application from the applicant or the branch.
+    source: "Information Systems Architecture, Application services, AS1"
+    gap: new
+  - id: asvc-identity-check
+    type: Information System Service
+    name: Identity Check
+    description: Checks a customer's documents and face to the KYC standard.
+    source: "Information Systems Architecture, Application services, AS2"
+    gap: enhanced
+    gap_note: Done once per customer and reused by every line.
+  - id: asvc-kyc-evidence-retrieval
+    type: Information System Service
+    name: KYC Evidence Retrieval
+    description: Gives every line the evidence already held for a customer.
+    source: "Information Systems Architecture, Application services, AS3"
+    gap: new
+  - id: asvc-account-setup
+    type: Information System Service
+    name: Account Setup
+    description: Opens the account in core banking.
+    source: "Information Systems Architecture, Application services, AS4"
+    gap: unchanged
+
+  # Application functions and processes
+  - id: afn-evidence-management
+    type: Application Function
+    name: Evidence Management
+    description: Stores, updates and serves KYC Evidence Records.
+    source: "Information Systems Architecture, Functions and processes, AF1"
+  - id: aproc-application-capture
+    type: Application Process
+    name: Application Capture
+    description: Records an application.
+    source: "Information Systems Architecture, Functions and processes, AF2"
+
+  # Interfaces
+  - id: aif-mobile-channel
+    type: Application Interface
+    name: Mobile Channel
+    description: The online banking app's onboarding journey.
+    source: "Information Systems Architecture, Interfaces, IF1"
+  - id: aif-branch-workstation
+    type: Application Interface
+    name: Branch Workstation
+    description: The screen branch staff use to take and progress applications.
+    source: "Information Systems Architecture, Interfaces, IF2"
+
+relationships:
+  # Data
+  - {source: data-kyc-evidence-record, type: realization, target: info-kyc-evidence}
+  - {source: data-kyc-evidence-record, type: realization, target: req-one-reusable-kyc-record}
+  - {source: dcmp-kyc-store, type: aggregation, target: data-kyc-evidence-record}
+  - {source: dcmp-kyc-spreadsheet, type: specialization, target: dcmp-kyc-store}
+  # Physical implements logical
+  - {source: app-idv-product, type: realization, target: app-identity-verification}
+  - {source: app-online-banking, type: realization, target: app-digital-onboarding}
+  # Applications deliver capabilities, services and requirements
+  - {source: app-digital-onboarding, type: realization, target: cap-customer-onboarding}
+  - {source: app-identity-verification, type: realization, target: cap-identity-verification}
+  - {source: app-identity-verification, type: realization, target: cap-customer-identity-management}
+  - {source: app-identity-verification, type: realization, target: asvc-identity-check}
+  - {source: app-identity-verification, type: realization, target: req-single-kyc-store}
+  - {source: app-core-banking, type: realization, target: asvc-account-setup}
+  - {source: app-core-banking, type: realization, target: con-no-core-banking-replacement}
+  # Functions and processes
+  - {source: app-identity-verification, type: assignment, target: afn-evidence-management}
+  - {source: app-digital-onboarding, type: assignment, target: aproc-application-capture}
+  - {source: afn-evidence-management, type: realization, target: asvc-kyc-evidence-retrieval}
+  - {source: aproc-application-capture, type: realization, target: asvc-application-capture}
+  # Interfaces
+  - {source: app-online-banking, type: composition, target: aif-mobile-channel}
+  - {source: app-digital-onboarding, type: composition, target: aif-branch-workstation}
+  - {source: aif-mobile-channel, type: assignment, target: asvc-application-capture}
+  - {source: aif-branch-workstation, type: assignment, target: asvc-application-capture}
+  # Services serve the business and other applications
+  - {source: asvc-application-capture, type: serving, target: proc-digital-self-service-onboarding}
+  - {source: asvc-application-capture, type: serving, target: proc-assisted-onboarding}
+  - {source: asvc-identity-check, type: serving, target: fn-identity-checking}
+  - {source: asvc-identity-check, type: serving, target: proc-digital-self-service-onboarding}
+  - {source: asvc-identity-check, type: serving, target: app-digital-onboarding}
+  - {source: asvc-kyc-evidence-retrieval, type: serving, target: fn-kyc-evidence-keeping}
+  - {source: asvc-account-setup, type: serving, target: proc-digital-self-service-onboarding}
+  - {source: asvc-account-setup, type: serving, target: proc-assisted-onboarding}
+  - {source: asvc-account-setup, type: serving, target: proc-manual-application-handling}
+  # Application to application
+  - {source: app-digital-onboarding, type: flow, target: app-identity-verification}
+  - {source: app-digital-onboarding, type: flow, target: app-core-banking}
+  # Data access
+  - {source: app-identity-verification, type: access, target: data-kyc-evidence-record, access: readwrite}
+  - {source: afn-evidence-management, type: access, target: data-kyc-evidence-record, access: read}
+  - {source: app-core-banking, type: access, target: data-customer, access: write}
+  - {source: app-crm, type: access, target: data-customer, access: read}
+  - {source: aproc-application-capture, type: access, target: data-account-application, access: write}
+  - {source: app-core-banking, type: access, target: data-account-application, access: read}
+
+open_questions:
+  - about: data-customer
+    question: Is core banking or CRM the master for customer data, and which Phase B business information does the Customer entity hold?
+    owner: CIO
+  - about: data-account-application
+    question: Phase B has no business information for the account application; should it add one?
+    owner: Head of Architecture
+  - about: app-crm
+    question: Who owns CRM, and which onboarding capability, if any, does it support?
+    owner: CIO
+  - about: model
+    question: Do brokers get their own channel into Digital Onboarding, or keep emailing documents?
+    owner: Head of Retail Banking
