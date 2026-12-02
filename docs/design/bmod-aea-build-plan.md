@@ -20,9 +20,9 @@ Phase E+ (Implementation & Migration layer) out of scope for now.
 
 ## Shared
 
-- Rule pack `togaf-archimate-rules.yaml` (all five layers) and checker `aea_model.py`, shipped by Phase B into `_bmad/aea/scripts/` and reused by C and D.
+- Rule pack `aea-rules.yaml` (all five layers) and checker `aea_model.py`, shipped by Phase B into `_bmad/aea/scripts/` and reused by C and D.
 - Config question `architecture_repository`, default `{project-root}/architecture`, team.
-- Config default `rule_pack`, `{project-root}/_bmad/aea/scripts/togaf-archimate-rules.yaml`, team.
+- Config default `rule_pack`, `{project-root}/_bmad/aea/scripts/aea-rules.yaml`, team.
 - Roster: Vijay, Chief Enterprise Architect 🏛️ (`aea-agent-chief-architect`, built 2026-11-30), in `roster.toml`. Menu today: AV (invokes `aea-phase-a-vision`), BA and GA (invoke `aea-phase-b-biz-arch`), RC, RR and EX (module scripts). Codes reserved for phases still to build: PR Preliminary, DA Phase C, TA Phase D.
 - Requires `bmad` 7.1.0 and `bmad-facilitate` (Phase A templates); recommends `bmad-ingest`.
 

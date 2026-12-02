@@ -17,7 +17,7 @@ Reproduce from the repository root:
 
 ```bash
 M=skills/aea/bmod-aea/scripts/aea_model.py
-P=skills/aea/bmod-aea/scripts/togaf-archimate-rules.yaml
+P=skills/aea/bmod-aea/scripts/aea-rules.yaml
 R=examples/messy-memo-phase-a-to-b/architecture
 uv run $M check --repository $R --rule-pack $P --phase b
 uv run $M trace --repository $R --rule-pack $P --vision examples/messy-memo-phase-a-to-b/docs/aea-architecture-vision-northbridge-onboarding/aea-architecture-vision-northbridge-onboarding.md

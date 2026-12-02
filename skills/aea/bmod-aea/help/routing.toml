@@ -1,18 +1,18 @@
 [module]
-role = "TOGAF 10 ADM architecture work modelled in the TOGAF Content Metamodel and checked against ArchiMate 3.2, led by Vijay the Chief Enterprise Architect, one skill per ADM phase, sharing one model repository and one rule pack."
+role = "ADM-style enterprise architecture work based on the TOGAF® Standard, with TOGAF® Content Metamodel entities mapped to ArchiMate® 3.2 element types, led by Vijay the Chief Enterprise Architect, one skill per ADM phase, sharing one model repository and one rule pack."
 not_for = "Software build planning (Method's PRD, epics and stories), solution or system design (Method's Winston), detailed BPMN process design, and BIZBOK-based business architecture."
 rules = [
   "Every aea member reads and writes the same model at modules.aea.architecture_repository/model/, one YAML file per ArchiMate layer; a later phase extends the model, never forks it.",
-  "Relationship validity comes from the rule pack at modules.aea.rule_pack, checked by _bmad/aea/scripts/aea_model.py; each rule has a permanent id (E, R, G) and a status: verified against a cited TOGAF 10 or ArchiMate 3.2 section, an adopted house rule, or unverified.",
+  "Relationship validity comes from the rule pack at modules.aea.rule_pack, checked by _bmad/aea/scripts/aea_model.py; each rule has a permanent id (E, R, G) and a status: verified by practitioner review or a local Archi import, an adopted house rule, or unverified.",
   "Phase B models Strategy, Motivation and Business layer elements, plus Locations (layer `other`), only; Application elements belong to Phase C and Technology elements to Phase D.",
-  "Enterprise scope goes to Vijay (aea-agent-chief-architect): the TOGAF ADM, capabilities, value streams, the enterprise ArchiMate model and review-board readiness. Solution scope goes to Winston (bmad-agent-architect): system or software architecture, APIs, ADRs, technology choices, cutover plans and codebase readiness. 'Enterprise architecture' alone is ambiguous: ask whether the user means the TOGAF enterprise model or a system's architecture.",
+  "Enterprise scope goes to Vijay (aea-agent-chief-architect): the TOGAF ADM-style phases, capabilities, value streams, the enterprise ArchiMate model and review-board readiness. Solution scope goes to Winston (bmad-agent-architect): system or software architecture, APIs, ADRs, technology choices, cutover plans and codebase readiness. 'Enterprise architecture' alone is ambiguous: ask whether the user means the TOGAF enterprise model or a system's architecture.",
   "Phases A and B are built. Preliminary, Phase C and Phase D are planned and not installable yet; do not route to them.",
   "Phase A (aea-phase-a-vision) frames and scopes the engagement: Architecture Vision, Statement of Architecture Work, and the model's motivation and top-level capabilities. Phase B (aea-phase-b-biz-arch) models the business architecture on that. A business case or product brief goes to Mary (bmad-agent-analyst); an enterprise architecture spine for a software platform (arch-enterprise) or solution design goes to Winston (bmad-agent-architect).",
 ]
 
 [[routes]]
 kind = "intent"
-when = "The user wants a chief enterprise architect to lead TOGAF ADM work, decide which phase comes next, challenge a strategy before modelling, or judge whether the architecture is ready for the review board."
+when = "The user wants a chief enterprise architect to lead TOGAF ADM-style work, decide which phase comes next, challenge a strategy before modelling, or judge whether the architecture is ready for the review board."
 recommend = "aea-agent-chief-architect"
 why = "Vijay steers the ADM across phases, runs the Phase A and Phase B workflows, the rule check, review-board readiness and the ArchiMate export, and keeps open decisions explicit."
 
@@ -25,7 +25,7 @@ why = "It coaches both Phase A documents through bmad-facilitate and seeds the m
 
 [[routes]]
 kind = "intent"
-when = "The user has an Architecture Vision or business strategy and wants capabilities, value streams, capability ownership or a baseline-to-target gap analysis modelled, or the business architecture checked against or exported to ArchiMate."
+when = "The user has an Architecture Vision or business strategy and wants capabilities, value streams, capability ownership or a baseline-to-target gap analysis modelled, or the business architecture checked against or exported to ArchiMate tools."
 recommend = "aea-phase-b-biz-arch"
 alt = ["aea-agent-chief-architect"]
 why = "It turns the vision into the Strategy, Motivation and Business layers of the shared model, with the gap analysis, the rule check and the exchange-format export; Vijay runs the same workflow with a persona."

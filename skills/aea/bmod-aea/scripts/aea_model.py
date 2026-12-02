@@ -6,20 +6,25 @@
 """aea_model: check, render, export and compare the aea enterprise architecture model.
 
 The model is one YAML file per ArchiMate layer in <repository>/model/ (shape in model-schema.yaml
-beside this script, printed by `schema`). The rule pack (togaf-archimate-rules.yaml beside this script, or
---rule-pack) maps TOGAF 10 entities to ArchiMate 3.2 elements and lists allowed relationships.
+beside this script, printed by `schema`). The rule pack (aea-rules.yaml beside this script, or
+--rule-pack) maps TOGAF entity names to ArchiMate 3.2 element types and lists the allowed
+relationships, each with a rationale and a sign-off. TOGAF and ArchiMate are registered trademarks
+of The Open Group; this project is not affiliated with it.
 
 Commands, each printing one JSON object on stdout:
-  check     schema, relationship and (with --phase) completeness checks; --report writes Markdown
-  render    writes Markdown views, gap analysis included, to <repository>/views/; refuses a model
-            with schema errors
-  export    --format archimate-xml: the Open Group ArchiMate Model Exchange File (elements and
+  check     schema, relationship and (with --phase, any phase the rule pack defines) completeness
+            checks; --report writes Markdown
+  render    writes Markdown views, gap analysis included, to <repository>/views/, plus each view in
+            the rule pack's `views` whose row types the model holds; refuses a model with schema errors
+  export    --format archimate-xml: an ArchiMate 3.2 Model Exchange File Format file (elements and
             relationships, no diagrams) to <repository>/exports/archimate-model.xml or --out;
-            refuses a model that fails `check`
+            refuses a model that fails `check`. An `access` relationship's `access` mode becomes
+            its `accessType`; with none, the attribute is left out (the schema default, Access)
   rules    lists rule pack entries with their ids; --status filters by status (--unverified is
             --status unverified), --entities lists the TOGAF types a model may use
   snapshot  saves the model's elements and open questions to --out, for a later diff
-  diff      elements added, removed and renamed, and open questions resolved, since --since
+  diff      elements added, removed, renamed and changed, and open questions resolved, since --since;
+            with --phase, what was added or changed outside that phase's layers and types
   schema    prints the shape of a layer file (not JSON: the annotated YAML itself)
   trace     --vision: which labelled items of a Phase A Architecture Vision the model holds, and
             which model sources or open decisions do not line up with it. v0.1 limit: open decisions
@@ -42,7 +47,7 @@ import xml.etree.ElementTree as ET
 
 import yaml
 
-DEFAULT_RULE_PACK = Path(__file__).resolve().parent / "togaf-archimate-rules.yaml"
+DEFAULT_RULE_PACK = Path(__file__).resolve().parent / "aea-rules.yaml"
 MODEL_SCHEMA = Path(__file__).resolve().parent / "model-schema.yaml"
 RELATIONSHIP_TYPES = {
     "composition", "aggregation", "assignment", "realization", "serving", "access",
@@ -50,6 +55,12 @@ RELATIONSHIP_TYPES = {
 }
 ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 RELATIONSHIP_BASES = ("stated", "inferred", "assumed")
+ACCESS_TYPES = {"access": "Access", "read": "Read", "write": "Write", "readwrite": "ReadWrite"}  # YAML -> exchange accessType
+CHECK_KINDS = ("related", "reaches")  # generic completeness checks, configured entirely in the rule pack
+VIEW_KINDS = ("catalog", "matrix")
+VIEW_FIELDS = ("name", "id", "type", "description", "source", "gap", "gap_note")
+BUILT_IN_VIEWS = ("capability-map.md", "value-streams.md", "ownership.md", "motivation-trace.md", "gap-analysis.md", "check-report.md")
+VIEW_FILE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 GAP_STATUSES = ("unchanged", "enhanced", "new", "eliminated")
 ARCHIMATE_NS = "http://www.opengroup.org/xsd/archimate/3.0/"
 XSI_NS = "http://www.w3.org/2001/XMLSchema-instance"
@@ -65,7 +76,8 @@ RULE_STATUSES = ("unverified", "verified", "house-rule")
 SETTLED = ("verified", "house-rule")
 RULE_ID = re.compile(r"^[ERG]\d{2,}$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-LEGACY_RULE_KEYS = ("verified", "ref", "between_layer", "decision")
+LEGACY_RULE_KEYS = ("verified", "ref", "between_layer", "decision", "citation")
+VERIFIED_VIA = {"verified": ("practitioner-review", "archi-import"), "house-rule": ("house-rule",)}
 
 
 class InputError(Exception):
@@ -105,17 +117,16 @@ def as_list(value) -> list:
 
 def rule_problems(entry: dict) -> list[str]:
     """What stops one rule from counting: its id, status and the evidence its status needs."""
-    problems = [f"`{k}` is the pre-0.2.0 schema; use `status`, `citation`, `verified_by` and `verified_on`" for k in LEGACY_RULE_KEYS if k in entry]
+    problems = [f"`{k}` is an earlier rule pack schema; use `status`, `rationale`, `verified_via`, `verified_by` and `verified_on`" for k in LEGACY_RULE_KEYS if k in entry]
     if not isinstance(entry.get("id"), str) or not RULE_ID.match(entry["id"]):
         problems.append("`id` must be E, R or G followed by a number, such as R07")
     status = entry.get("status")
     if status not in RULE_STATUSES:
         problems.append(f"`status` is {status!r}; use one of {', '.join(RULE_STATUSES)}")
-    citations = entry.get("citation") or []
-    if not isinstance(citations, list) or any(not isinstance(c, dict) or any(not isinstance(c.get(k), str) or not c[k] for k in ("spec", "edition", "section")) for c in citations):
-        problems.append("`citation` must be a list of {spec, edition, section}, each non-empty text")
-    elif status == "verified" and not citations:
-        problems.append("a verified rule needs at least one `citation`")
+    if not isinstance(entry.get("rationale"), str) or not entry["rationale"].strip():
+        problems.append("`rationale` must be one sentence of what the rule is for")
+    if status in VERIFIED_VIA and entry.get("verified_via") not in VERIFIED_VIA[status]:
+        problems.append(f"a {status} rule needs `verified_via`: {' or '.join(VERIFIED_VIA[status])}")
     if status in SETTLED:
         if not isinstance(entry.get("verified_by"), str) or not entry["verified_by"].strip():
             problems.append(f"a {status} rule needs `verified_by`")
@@ -146,11 +157,22 @@ class RulePack:
         self.phases = {}
         for phase, spec in (data.get("phases") or {}).items():
             spec = spec if isinstance(spec, dict) else {}
+            types = spec.get("types") or {}
+            if not isinstance(types, dict) or any(not isinstance(v, list) for v in types.values()):
+                raise InputError(f"rule pack {path}: phases.{phase}.types must map a layer to a list of TOGAF types")
             self.phases[str(phase)] = {
                 "layers": list(spec.get("layers") or []),
+                "types": {str(k): list(v) for k, v in types.items()},
+                "append_only": list(spec.get("append_only") or []),
+                "gap_types": list(spec.get("gap_types") or []),
                 "forbidden": entries_of(spec, "forbidden", path, REQUIRED_KEYS["forbidden"]),
                 "completeness": entries_of(spec, "completeness", path, REQUIRED_KEYS["completeness"]),
             }
+            for entry in self.phases[str(phase)]["completeness"]:
+                problems = generic_check_problems(entry)
+                if problems:
+                    raise InputError(f"rule pack {path}: phases.{phase} check {entry.get('id', entry['check'])}: " + "; ".join(problems))
+        self.views = parse_views(data.get("views"), path)
         seen = {}
         for _, entry in self.entries():
             label = entry.get("id") or entry.get("togaf") or entry.get("check") or f"{entry.get('source')} {entry.get('type')} {entry.get('target')}"
@@ -198,6 +220,93 @@ class RulePack:
 
     def completeness(self, phase: str) -> dict[str, dict]:
         return {c["check"]: c for c in (self.phases.get(phase) or {}).get("completeness", [])}
+
+    def gap_types(self) -> tuple:
+        """TOGAF types the gap analysis covers: every phase's `gap_types` in pack order, or the v0.1 set."""
+        found = []
+        for spec in self.phases.values():
+            found += [t for t in spec["gap_types"] if t not in found]
+        return tuple(found) or GAP_MATRIX_TYPES
+
+
+def names_list(value) -> bool:
+    return isinstance(value, list) and bool(value) and all(isinstance(v, str) and v for v in value)
+
+
+def generic_check_problems(entry: dict) -> list[str]:
+    """Shape problems of a `kind: related | reaches` completeness check; none for a built-in check."""
+    kind = entry.get("kind")
+    if kind is None:
+        return []
+    if kind not in CHECK_KINDS:
+        return [f"`kind` is {kind!r}; use one of {', '.join(CHECK_KINDS)}, or leave it out for a built-in check"]
+    problems = [] if names_list(entry.get("subject")) else ["`subject` must be a list of TOGAF or ArchiMate type names"]
+    if entry.get("pending") is not None and not isinstance(entry["pending"], bool):
+        problems.append("`pending` must be true or false")
+    if kind == "related":
+        if entry.get("direction") not in ("out", "in"):
+            problems.append("`direction` must be `out` (subject is the source) or `in` (subject is the target)")
+        if not all(r in RELATIONSHIP_TYPES for r in as_list(entry.get("relationship"))) or not entry.get("relationship"):
+            problems.append("`relationship` must be a relationship type or a list of them")
+        if not names_list(entry.get("other")):
+            problems.append("`other` must be a list of TOGAF or ArchiMate type names")
+        for key in ("min", "max"):
+            value = entry.get(key)
+            if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 0):
+                problems.append(f"`{key}` must be a whole number, 0 or more")
+        if entry.get("label") is not None and not isinstance(entry["label"], str):
+            problems.append("`label` must be text")
+    else:
+        along = entry.get("along")
+        if not isinstance(along, list) or not along or any(not isinstance(s, dict) or s.get("relationship") not in RELATIONSHIP_TYPES or s.get("direction") not in ("out", "in") for s in along):
+            problems.append("`along` must be a list of {relationship, direction: out | in}")
+        if not names_list(entry.get("anchors")):
+            problems.append("`anchors` must be a list of TOGAF or ArchiMate type names")
+    return problems
+
+
+def parse_views(views, path: Path) -> list[dict]:
+    """The rule pack's top-level `views`: generated catalogs and matrices, kept apart from the rules."""
+    if views is None:
+        return []
+    if not isinstance(views, list):
+        raise InputError(f"rule pack {path}: `views` must be a list")
+    seen = set()
+    for i, view in enumerate(views):
+        where = f"rule pack {path}: views[{i}]"
+        if not isinstance(view, dict):
+            raise InputError(f"{where} must be a mapping")
+        file = view.get("file")
+        if not isinstance(file, str) or not VIEW_FILE.match(file) or file in BUILT_IN_VIEWS or file in seen:
+            raise InputError(f"{where}: `file` must be a unique kebab-case .md name, not one of {', '.join(BUILT_IN_VIEWS)}")
+        seen.add(file)
+        if view.get("kind") not in VIEW_KINDS:
+            raise InputError(f"{where}: `kind` must be one of {', '.join(VIEW_KINDS)}")
+        if not isinstance(view.get("title"), str) or not names_list(view.get("rows")):
+            raise InputError(f"{where}: needs a `title` and `rows`, a list of type names")
+        if view.get("intro") is not None and not isinstance(view["intro"], str):
+            raise InputError(f"{where}: `intro` must be text")
+        if view["kind"] == "catalog":
+            columns = view.get("columns")
+            if not isinstance(columns, list) or not columns:
+                raise InputError(f"{where}: a catalog needs `columns`")
+            for column in columns:
+                ok = isinstance(column, dict) and isinstance(column.get("heading"), str)
+                if ok and "field" in column:
+                    ok = column["field"] in VIEW_FIELDS
+                elif ok:
+                    ok = column.get("relationship") in RELATIONSHIP_TYPES and column.get("direction") in ("out", "in") and names_list(column.get("other"))
+                if not ok:
+                    raise InputError(f"{where}: each column is {{heading, field: {' | '.join(VIEW_FIELDS)}}} or {{heading, relationship, direction: out | in, other, label?}}")
+        else:
+            paths = view.get("paths")
+            if not names_list(view.get("columns")) or not isinstance(paths, list) or not paths or any(
+                not isinstance(p, list) or not p or any(not isinstance(s, dict) or s.get("relationship") not in RELATIONSHIP_TYPES or s.get("direction") not in ("out", "in") for s in p) for p in paths
+            ):
+                raise InputError(f"{where}: a matrix needs `columns` (type names) and `paths`, a list of step lists {{relationship, direction}}")
+            if view.get("cell", "mark") not in ("mark", "access"):
+                raise InputError(f"{where}: `cell` must be `mark` or `access`")
+    return views
 
 
 def bad_fields(item: dict, strings: tuple, required: tuple = (), integers: tuple = ()) -> list[str]:
@@ -268,9 +377,14 @@ class Model:
 
     def _add_relationships(self, rel: dict, file: str, layer: str, findings: list):
         rel["_file"], rel["_layer"] = file, layer
-        problems = bad_fields(rel, strings=("source", "type", "target", "label", "basis"), required=("source", "type", "target"))
+        problems = bad_fields(rel, strings=("source", "type", "target", "label", "basis", "access"), required=("source", "type", "target"))
         if not problems and rel.get("basis") is not None and rel["basis"] not in RELATIONSHIP_BASES:
             problems.append(f"`basis` is {rel['basis']!r}; use one of {', '.join(RELATIONSHIP_BASES)}")
+        if not problems and rel.get("access") is not None:
+            if rel["type"] != "access":
+                problems.append("`access` applies only to an `access` relationship")
+            elif rel["access"] not in ACCESS_TYPES:
+                problems.append(f"`access` is {rel['access']!r}; use one of {', '.join(ACCESS_TYPES)}")
         if problems:
             findings.append(finding("error", "schema", f"relationship {rel.get('source')!r} -> {rel.get('target')!r}: " + "; ".join(problems), file=file))
             return
@@ -288,6 +402,11 @@ def finding(severity: str, rule: str, message: str, **where) -> dict:
     item = {"severity": severity, "rule": rule, "message": message}
     item.update({k: v for k, v in where.items() if v is not None})
     return item
+
+
+def require_phase(pack: RulePack, phase: str | None):
+    if phase is not None and phase not in pack.phases:
+        raise InputError(f"phase {phase!r} is not in the rule pack; it defines {', '.join(sorted(pack.phases)) or 'none'}")
 
 
 def load(repository: str, rule_pack: str | None, allow_missing: bool = False):
@@ -357,10 +476,9 @@ def check_relationships(model: Model, pack: RulePack, phase: str | None, finding
                 continue
         allowed = pack.allowing_rule(s_type, rel["type"], t_type, source["_layer"])
         if allowed is None:
-            findings.append(finding("error", "not-in-rule-pack", f"{label}: {s_type} -[{rel['type']}]-> {t_type} is not in the rule pack; if ArchiMate 3.2 allows it, add it to the pack", file=file, relationship=label))
+            findings.append(finding("error", "not-in-rule-pack", f"{label}: {s_type} -[{rel['type']}]-> {t_type} is not in the rule pack; if it is a valid ArchiMate 3.2 relationship, add it to the pack with its rationale and sign-off", file=file, relationship=label))
         elif not settled(allowed):
-            where = "; ".join(f"{c['spec']} {c['edition']} {c['section']}" for c in allowed.get("citation") or []) or "no citation"
-            findings.append(finding("info", "unverified-rule", f"{label}: allowed by unverified rule {allowed['id']} ({where})", file=file, relationship=label, rule_id=allowed["id"], unverified_rule=True))
+            findings.append(finding("info", "unverified-rule", f"{label}: allowed by rule {allowed['id']}, not yet signed off ({allowed['rationale']})", file=file, relationship=label, rule_id=allowed["id"], unverified_rule=True))
 
 
 def value_stream_parents(model: Model, pack: RulePack) -> dict[str, str]:
@@ -452,8 +570,83 @@ def check_gaps(model: Model, pack: RulePack, findings: list):
             findings.append(finding("warning", "gap-consistency", f"its parent capability {parent_cap[eid]} is eliminated", file=el["_file"], element=eid))
 
 
+def matches(element: dict, names, pack: RulePack) -> bool:
+    """A rule pack type list names TOGAF entities (the model's `type`) or ArchiMate elements."""
+    return element.get("type") in names or archimate_type(element, pack) in names
+
+
+def pending_or_error(model: Model, check: dict, eid: str, message: str, asked_about: set, findings: list):
+    el = model.elements[eid]
+    if check.get("pending") and eid in asked_about:
+        findings.append(finding("warning", f"{check['check']}-pending", f"{message}; an open question about it is recorded", file=el["_file"], element=eid, rule_id=check["id"]))
+    else:
+        findings.append(finding("error", check["check"], message, file=el["_file"], element=eid, rule_id=check["id"]))
+
+
+def check_related(model: Model, pack: RulePack, check: dict, asked_about: set, findings: list):
+    """`kind: related`: each subject has between `min` and `max` relationships of the given type to or from `other`."""
+    kinds, out = as_list(check["relationship"]), check["direction"] == "out"
+    low, high = check.get("min", 1), check.get("max")
+    linked = defaultdict(set)
+    for rel in model.relationships:
+        s, t = ends(model, rel)
+        if not (s and t) or rel.get("type") not in kinds or (check.get("label") is not None and rel.get("label") != check["label"]):
+            continue
+        subject, other = (s, t) if out else (t, s)
+        if matches(other, check["other"], pack):
+            linked[subject["id"]].add(other["id"])
+    arrow = f"-[{'|'.join(kinds)}{':' + check['label'] if check.get('label') else ''}]->"
+    shape = f"{arrow} {' or '.join(check['other'])}" if out else f"{' or '.join(check['other'])} {arrow} it"
+    for eid in sorted(model.elements):
+        el = model.elements[eid]
+        if eliminated(model, eid) or not matches(el, check["subject"], pack):
+            continue
+        count = len(linked[eid])
+        if count < low:
+            pending_or_error(model, check, eid, f"{el['type']} has {count} of {shape}; needs at least {low}", asked_about, findings)
+        elif high is not None and count > high:
+            findings.append(finding("error", check["check"], f"{el['type']} has {count} of {shape} ({', '.join(sorted(linked[eid]))}); allows at most {high}", file=el["_file"], element=eid, rule_id=check["id"]))
+
+
+def check_reaches(model: Model, pack: RulePack, check: dict, asked_about: set, findings: list):
+    """`kind: reaches`: each subject reaches an `anchors` element along the `along` steps, in any order."""
+    steps = defaultdict(set)
+    allowed = {(s["relationship"], s["direction"]) for s in check["along"]}
+    for rel in model.relationships:
+        s, t = ends(model, rel)
+        if not (s and t):
+            continue
+        if (rel.get("type"), "out") in allowed:
+            steps[s["id"]].add(t["id"])
+        if (rel.get("type"), "in") in allowed:
+            steps[t["id"]].add(s["id"])
+    path = ", ".join(f"{s['relationship']} {s['direction']}" for s in check["along"])
+    for eid in sorted(model.elements):
+        el = model.elements[eid]
+        if eliminated(model, eid) or not matches(el, check["subject"], pack):
+            continue
+        seen, queue, found = {eid}, deque([eid]), False
+        while queue and not found:
+            for nxt in sorted(steps[queue.popleft()]):
+                if nxt in seen:
+                    continue
+                if matches(model.elements[nxt], check["anchors"], pack):
+                    found = True
+                    break
+                seen.add(nxt)
+                queue.append(nxt)
+        if not found:
+            pending_or_error(model, check, eid, f"{el['type']} reaches no {', '.join(check['anchors'])} along {path}", asked_about, findings)
+
+
 def check_completeness(model: Model, pack: RulePack, phase: str, findings: list):
-    checks = pack.completeness(phase)
+    every = pack.completeness(phase)
+    checks = {name: c for name, c in every.items() if not c.get("kind")}  # built-in checks, by name
+    for check in every.values():
+        if check.get("kind") == "related":
+            check_related(model, pack, check, {q["about"] for q in model.open_questions}, findings)
+        elif check.get("kind") == "reaches":
+            check_reaches(model, pack, check, {q["about"] for q in model.open_questions}, findings)
     if "stage-ordered" in checks:
         by_stream = defaultdict(list)
         for stage, parent in value_stream_parents(model, pack).items():
@@ -557,6 +750,7 @@ def check_completeness(model: Model, pack: RulePack, phase: str, findings: list)
 
 def run_check(args) -> int:
     pack, model, findings = load(args.repository, args.rule_pack)
+    require_phase(pack, args.phase)
     check_elements(model, pack, args.phase, findings)
     check_relationships(model, pack, args.phase, findings)
     check_gaps(model, pack, findings)
@@ -565,7 +759,8 @@ def run_check(args) -> int:
     by_status = {status: sum(1 for _, entry in pack.entries() if entry["status"] == status) for status in RULE_STATUSES}
     unverified = by_status["unverified"]
     gap_counts = {status: sum(1 for el in model.elements.values() if el.get("gap") == status) for status in GAP_STATUSES}
-    gap_counts["not_assessed"] = sum(1 for el in model.elements.values() if el.get("gap") is None and el["type"] in GAP_MATRIX_TYPES)
+    gap_types = pack.gap_types()
+    gap_counts["not_assessed"] = sum(1 for el in model.elements.values() if el.get("gap") is None and el["type"] in gap_types)
     counts = {s: sum(1 for f in findings if f["severity"] == s) for s in ("error", "warning", "info")}
     result = {
         "ok": counts["error"] == 0,
@@ -583,7 +778,7 @@ def run_check(args) -> int:
     if args.report:
         try:
             Path(args.report).parent.mkdir(parents=True, exist_ok=True)
-            Path(args.report).write_text(report_markdown(result), encoding="utf-8")
+            Path(args.report).write_text(report_markdown(result), encoding="utf-8", newline="\n")
         except OSError as exc:
             raise InputError(f"cannot write report {args.report}: {exc}") from exc
         result["report"] = args.report
@@ -598,7 +793,7 @@ def report_markdown(result: dict) -> str:
         f"- Phase: {result['phase'] or 'none (schema and relationships only)'}",
         f"- Result: {'pass' if result['ok'] else 'FAIL'}: {c['error']} errors, {c['warning']} warnings",
         f"- Model: {c['elements']} elements, {c['relationships']} relationships, {c['open_questions']} open questions",
-        f"- Rule pack: `{result['rule_pack']}`, {c['unverified_rules_in_pack']} rules not yet verified against TOGAF 10 / ArchiMate 3.2",
+        f"- Rule pack: `{Path(result['rule_pack']).name}`, {c['unverified_rules_in_pack']} rules not yet signed off",
         "",
     ]
     for severity, title in (("error", "Errors"), ("warning", "Warnings")):
@@ -785,7 +980,7 @@ def gap_matrix(model: Model, ids: list[str]) -> list[str]:
 
 def render_gap_analysis(model: Model, pack: RulePack) -> str:
     lines = ["# Gap analysis", "", GENERATED_NOTE.format(command="render"), "", "Baseline to target, in the TOGAF gap matrix layout: baseline elements are rows, target elements columns. Elements with no `gap` are not assessed and stay out of the matrix.", ""]
-    for togaf in GAP_MATRIX_TYPES:
+    for togaf in pack.gap_types():
         ids = [e for e, el in model.elements.items() if el.get("type") == togaf]
         if not ids:
             continue
@@ -816,6 +1011,64 @@ def render_gap_analysis(model: Model, pack: RulePack) -> str:
             lines.append(f"- **{el['gap']}** {el['type']} {name(model, e)} `{e}`{note}")
         lines.append("")
     return "\n".join(lines)
+
+
+def cell_text(text: str) -> str:
+    return str(text).replace("|", "\\|").replace("\n", " ")
+
+
+def linked_ids(model: Model, pack: RulePack, eid: str, relationship: str, direction: str, other=None, label=None) -> list[tuple[str, dict]]:
+    """(other id, relationship) pairs one step from `eid`, sorted by the other end's name."""
+    found = []
+    for rel in model.relationships:
+        if rel.get("type") != relationship or (label is not None and rel.get("label") != label):
+            continue
+        near, far = (rel.get("source"), rel.get("target")) if direction == "out" else (rel.get("target"), rel.get("source"))
+        if near == eid and far in model.elements and (other is None or matches(model.elements[far], other, pack)):
+            found.append((far, rel))
+    return sorted(found, key=lambda pair: (name(model, pair[0]), pair[0], pair[1].get("access") or ""))
+
+
+def render_pack_view(model: Model, pack: RulePack, view: dict) -> str:
+    """A rule pack `views` entry: a catalog (one row per element) or a matrix (rows against columns)."""
+    by_name = lambda ids: sorted(ids, key=lambda e: (name(model, e), e))
+    rows = by_name(e for e, el in model.elements.items() if matches(el, view["rows"], pack))
+    lines = [f"# {view['title']}", "", GENERATED_NOTE.format(command="render"), ""]
+    if view.get("intro"):
+        lines += [view["intro"], ""]
+    if view["kind"] == "catalog":
+        lines += ["| " + " | ".join(c["heading"] for c in view["columns"]) + " |", "|---" * len(view["columns"]) + "|"]
+        for eid in rows:
+            el, cells = model.elements[eid], []
+            for column in view["columns"]:
+                if column.get("field") == "name":
+                    cells.append(f"{cell_text(name(model, eid))} `{eid}`")
+                elif "field" in column:
+                    cells.append(cell_text(eid if column["field"] == "id" else el.get(column["field"]) or ""))
+                else:
+                    pairs = linked_ids(model, pack, eid, column["relationship"], column["direction"], column["other"], column.get("label"))
+                    cells.append(", ".join(dict.fromkeys(cell_text(name(model, o)) for o, _ in pairs)))
+            lines.append("| " + " | ".join(cells) + " |")
+        return "\n".join(lines) + "\n"
+    cols = by_name(e for e, el in model.elements.items() if matches(el, view["columns"], pack))
+    if not cols:
+        return "\n".join(lines + [f"No {' or '.join(view['columns'])} in the model yet."]) + "\n"
+    marks = defaultdict(set)
+    for eid in rows:
+        for path in view["paths"]:
+            frontier = [(eid, None)]
+            for step in path:
+                frontier = [(o, rel) for node, _ in frontier for o, rel in linked_ids(model, pack, node, step["relationship"], step["direction"])]
+            for o, rel in frontier:
+                if o in cols:
+                    access = ACCESS_TYPES.get(rel.get("access") or "access") if view.get("cell") == "access" and len(path) == 1 else None
+                    marks[(eid, o)].add({"Access": "A", "Read": "R", "Write": "W", "ReadWrite": "RW"}[access] if access else "x")
+    lines += ["| | " + " | ".join(f"{cell_text(name(model, c))} `{c}`" for c in cols) + " |", "|---" * (len(cols) + 1) + "|"]
+    for eid in rows:
+        lines.append(f"| {cell_text(name(model, eid))} `{eid}` | " + " | ".join("/".join(sorted(marks[(eid, c)])) for c in cols) + " |")
+    if view.get("cell") == "access":
+        lines += ["", "A access (mode not stated), R read, W write, RW read and write."]
+    return "\n".join(lines) + "\n"
 
 
 # ---------------------------------------------------------------- export
@@ -862,12 +1115,15 @@ def archimate_xml(model: Model, pack: RulePack, model_name: str) -> bytes:
         properties(node, {"togaf_entity": el["type"], "source": el.get("source"), "gap": el.get("gap"), "gap_note": el.get("gap_note")})
     relationships = ET.SubElement(root, q("relationships"))
     used = defaultdict(int)
-    for rel in sorted(model.relationships, key=lambda r: (r["source"], r["type"], r["target"], r.get("label") or "")):
-        key = f"{rel['source']}|{rel['type']}|{rel['target']}|{rel.get('label') or ''}"
+    for rel in sorted(model.relationships, key=lambda r: (r["source"], r["type"], r["target"], r.get("label") or "", r.get("access") or "")):
+        key = f"{rel['source']}|{rel['type']}|{rel['target']}|{rel.get('label') or ''}" + (f"|{rel['access']}" if rel.get("access") else "")
         digest = hashlib.sha1(key.encode("utf-8")).hexdigest()[:12]
         used[digest] += 1
         rid = xml_id("r-", digest + (f"-{used[digest]}" if used[digest] > 1 else ""))
-        node = ET.SubElement(relationships, q("relationship"), {"identifier": rid, "source": xml_id("", rel["source"]), "target": xml_id("", rel["target"]), xsi_type: rel["type"].capitalize()})
+        attributes = {"identifier": rid, "source": xml_id("", rel["source"]), "target": xml_id("", rel["target"]), xsi_type: rel["type"].capitalize()}
+        if rel["type"] == "access" and rel.get("access"):
+            attributes["accessType"] = ACCESS_TYPES[rel["access"]]  # absent: the exchange schema's default, Access
+        node = ET.SubElement(relationships, q("relationship"), attributes)
         if rel.get("label"):
             text_child(node, "name", rel["label"])
         properties(node, {"basis": rel.get("basis")})
@@ -908,8 +1164,12 @@ def run_render(args) -> int:
     try:
         views.mkdir(parents=True, exist_ok=True)
         for file, render in (("capability-map.md", render_capability_map), ("value-streams.md", render_value_streams), ("ownership.md", render_ownership), ("motivation-trace.md", render_motivation_trace), ("gap-analysis.md", render_gap_analysis)):
-            (views / file).write_text(render(model, pack), encoding="utf-8")
+            (views / file).write_text(render(model, pack), encoding="utf-8", newline="\n")
             written.append(str(views / file))
+        for view in pack.views:
+            if any(matches(el, view["rows"], pack) for el in model.elements.values()):
+                (views / view["file"]).write_text(render_pack_view(model, pack, view), encoding="utf-8", newline="\n")
+                written.append(str(views / view["file"]))
     except OSError as exc:
         raise InputError(f"cannot write views in {views}: {exc}") from exc
     print(json.dumps({"ok": True, "written": written}, indent=2))
@@ -939,10 +1199,16 @@ def run_rules(args) -> int:
 # ---------------------------------------------------------------- snapshot and diff
 
 
+def element_digest(element: dict) -> str:
+    """Fingerprint of everything written for an element, so `diff` sees any edit, not just a rename."""
+    content = {k: v for k, v in element.items() if not k.startswith("_")}
+    return hashlib.sha1(json.dumps(content, sort_keys=True, default=str).encode("utf-8")).hexdigest()[:16]
+
+
 def model_state(repository: str, rule_pack: str | None, allow_missing: bool = False) -> dict:
     _, model, _ = load(repository, rule_pack, allow_missing)
     return {
-        "elements": {e: {"name": el.get("name", ""), "type": el["type"], "file": el["_file"], "layer": el["_layer"], "gap": el.get("gap")} for e, el in model.elements.items()},
+        "elements": {e: {"name": el.get("name", ""), "type": el["type"], "file": el["_file"], "layer": el["_layer"], "gap": el.get("gap"), "digest": element_digest(el)} for e, el in model.elements.items()},
         "open_questions": [{"about": q["about"], "question": q["question"], "owner": q.get("owner")} for q in model.open_questions],
     }
 
@@ -951,7 +1217,7 @@ def run_snapshot(args) -> int:
     state = model_state(args.repository, args.rule_pack, allow_missing=True)
     try:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.out).write_text(json.dumps(state, indent=2), encoding="utf-8")
+        Path(args.out).write_text(json.dumps(state, indent=2), encoding="utf-8", newline="\n")
     except OSError as exc:
         raise InputError(f"cannot write snapshot {args.out}: {exc}") from exc
     print(json.dumps({"ok": True, "snapshot": args.out, "elements": len(state["elements"]), "open_questions": len(state["open_questions"])}))
@@ -1101,14 +1367,25 @@ def run_diff(args) -> int:
         "renamed": [{"id": e, "from": b[e]["name"], "to": a[e]["name"]} for e in sorted(a.keys() & b.keys()) if b[e]["name"] != a[e]["name"]],
         "retyped": [{"id": e, "from": b[e]["type"], "to": a[e]["type"]} for e in sorted(a.keys() & b.keys()) if b[e]["type"] != a[e]["type"]],
         "gap_changes": [{"id": e, "from": b[e].get("gap"), "to": a[e]["gap"]} for e in sorted(a.keys() & b.keys()) if b[e].get("gap") != a[e]["gap"]],
+        "changed": [{"id": e, "type": a[e]["type"], "layer": a[e]["layer"]} for e in sorted(a.keys() & b.keys()) if b[e].get("digest") and b[e]["digest"] != a[e]["digest"]],
         "open_questions_resolved": [{"about": q[0], "question": q[1], "owner": owners_before.get(q)} for q in sorted(previously - still_open, key=str)],
         "open_questions_new": [{"about": q[0], "question": q[1], "owner": owners_after.get(q)} for q in sorted(still_open - previously, key=str)],
         "open_question_owner_changes": [{"about": q[0], "question": q[1], "from": owners_before.get(q), "to": owners_after.get(q)} for q in sorted(previously & still_open, key=str) if owners_before.get(q) != owners_after.get(q)],
     }
     if args.phase:
         path = Path(args.rule_pack) if args.rule_pack else DEFAULT_RULE_PACK
-        layers = (RulePack(load_yaml(path), path).phases.get(args.phase) or {}).get("layers") or []
-        result["added_outside_phase"] = [e for e in result["added"] if layers and a[e["id"]]["layer"] not in layers]
+        pack = RulePack(load_yaml(path), path)
+        require_phase(pack, args.phase)
+        spec = pack.phases[args.phase]
+        layers, types, append_only = spec["layers"], spec["types"], spec["append_only"]
+        outside = lambda el: bool(layers) and (el["layer"] not in layers or (el["layer"] in types and el["type"] not in types[el["layer"]]))
+        result["added_outside_phase"] = [e for e in result["added"] if outside(a[e["id"]])]
+        touched = sorted({e["id"] for e in result["removed"]} | {e["id"] for key in ("renamed", "retyped", "gap_changes", "changed") for e in result[key]})
+        # Elements this phase may not edit: outside its layers or types, or in a layer it may only append to.
+        result["changed_outside_phase"] = [
+            {"id": e, "type": (a.get(e) or b[e])["type"], "layer": (a.get(e) or b[e])["layer"], "removed": e not in a}
+            for e in touched if layers and (outside(b.get(e) or a[e]) or (b.get(e) or a[e])["layer"] in append_only)
+        ]
     print(json.dumps(result, indent=2))
     return 0
 
@@ -1119,7 +1396,7 @@ def main(argv=None) -> int:
     check = sub.add_parser("check", help="check the model against the schema and rule pack")
     check.add_argument("--repository", required=True, help="architecture repository folder holding model/")
     check.add_argument("--rule-pack", help="rule pack YAML (default: the one beside this script)")
-    check.add_argument("--phase", choices=["a", "b"], help="also apply this ADM phase's forbidden relationships and completeness")
+    check.add_argument("--phase", help="also apply this ADM phase's forbidden relationships and completeness (any phase in the rule pack, such as a, b or c)")
     check.add_argument("--report", help="write the findings as Markdown to this file")
     render = sub.add_parser("render", help="write Markdown views to <repository>/views/")
     render.add_argument("--repository", required=True)
@@ -1127,7 +1404,7 @@ def main(argv=None) -> int:
     export = sub.add_parser("export", help="write the model in an exchange format")
     export.add_argument("--repository", required=True)
     export.add_argument("--rule-pack")
-    export.add_argument("--format", required=True, choices=["archimate-xml"], help="archimate-xml: Open Group ArchiMate Model Exchange File")
+    export.add_argument("--format", required=True, choices=["archimate-xml"], help="archimate-xml: ArchiMate Model Exchange File Format XML")
     export.add_argument("--out", help="file to write (default: <repository>/exports/archimate-model.xml)")
     export.add_argument("--name", default="Enterprise architecture model", help="model name in the export")
     rules = sub.add_parser("rules", help="list rule pack entries")
@@ -1148,7 +1425,7 @@ def main(argv=None) -> int:
     diff.add_argument("--repository", required=True)
     diff.add_argument("--rule-pack")
     diff.add_argument("--since", required=True, help="snapshot JSON written by `snapshot`")
-    diff.add_argument("--phase", choices=["a", "b"], help="also list elements added outside this phase's layers")
+    diff.add_argument("--phase", help="also list elements added or changed outside this phase's layers and types (any phase in the rule pack)")
     args = parser.parse_args(argv)
     commands = {"check": run_check, "render": run_render, "export": run_export, "rules": run_rules, "snapshot": run_snapshot, "diff": run_diff, "trace": run_trace, "schema": run_schema}
     try:

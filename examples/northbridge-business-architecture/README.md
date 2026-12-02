@@ -16,7 +16,7 @@ Reproduce from the repository root:
 
 ```bash
 M=skills/aea/bmod-aea/scripts/aea_model.py
-P=skills/aea/bmod-aea/scripts/togaf-archimate-rules.yaml
+P=skills/aea/bmod-aea/scripts/aea-rules.yaml
 R=examples/northbridge-business-architecture/architecture
 uv run $M check --repository $R --rule-pack $P --phase b
 uv run $M export --repository $R --rule-pack $P --format archimate-xml

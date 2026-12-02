@@ -1,6 +1,6 @@
 # aea: Automated Enterprise Architecture for BMad
 
-`aea` is a [BMad](https://github.com/bmad-code-org/BMAD-METHOD) module that runs enterprise architecture through the **TOGAF 10 ADM**, keeping one governed model in the **TOGAF Content Metamodel mapped to ArchiMate 3.2**. Every phase writes into the same model, and a deterministic checker holds it to a cited rule pack. So the architecture review board and the next phase can act on the model without having been in the room.
+`aea` is an independent [BMad](https://github.com/bmad-code-org/BMAD-METHOD) module for enterprise architecture. It runs an **ADM-style phased workflow based on the TOGAF® Standard** and keeps one governed model in which **TOGAF® Content Metamodel entities are mapped to ArchiMate® 3.2 element types**. Every phase writes into the same model, and a deterministic checker holds it to a practitioner-verified rule pack. So the architecture review board and the next phase can act on the model without having been in the room.
 
 `aea` and its agent are **universal and industry-agnostic**. Nothing in the skills, rules or checker assumes a sector: they work from whatever business context you bring, whether that's an executive memo, a strategy brief or a transformation problem statement.
 
@@ -8,9 +8,9 @@
 
 | Member | What it does |
 |---|---|
-| **Vijay, Chief Enterprise Architect** (`aea-agent-chief-architect`) | Leads the ADM. He challenges a vague strategy before it is modelled, judges which phase comes next from the model rather than from impression, and gives an architecture review board readiness verdict. He hands solution design to BMad's System Architect. |
+| **Vijay, Chief Enterprise Architect** (`aea-agent-chief-architect`) | Leads the ADM-style phases. He challenges a vague strategy before it is modelled, judges which phase comes next from the model rather than from impression, and gives an architecture review board readiness verdict. He hands solution design to BMad's System Architect. |
 | **Phase A: Architecture Vision** (`aea-phase-a-vision`) | Coaches the Architecture Vision and Statement of Architecture Work through `bmad-facilitate`. It turns stakeholders, drivers, goals, measurable objectives, principles, constraints and in-scope capabilities into the model, each traced to a labelled vision item. |
-| **Phase B: Business Architecture** (`aea-phase-b-biz-arch`) | Builds on Phase A's model with no reformatting. It covers the capability map, value streams and stages, capability ownership, motivation traceability, baseline-vs-target gap analysis, and ArchiMate export. |
+| **Phase B: Business Architecture** (`aea-phase-b-biz-arch`) | Builds on Phase A's model with no reformatting. It covers the capability map, value streams and stages, capability ownership, motivation traceability, baseline-vs-target gap analysis, and ArchiMate Model Exchange File Format export. |
 
 Vijay's menu:
 
@@ -21,25 +21,25 @@ Vijay's menu:
 | `GA` | Gap analysis with candidate roadmap components |
 | `RC` | Rule check for the latest phase reached |
 | `RR` | Review board readiness |
-| `EX` | ArchiMate Open Exchange export |
+| `EX` | ArchiMate Model Exchange File Format export |
 
 Phases C (data and application) and D (technology) are not built yet. Vijay says so, and offers to record the request as an open question in the model.
 
 ## The rule pack
 
-`skills/aea/bmod-aea/scripts/togaf-archimate-rules.yaml` holds **83 rules**:
-- **66 verified**, each against a cited TOGAF 10 or ArchiMate 3.2 section;
-- **17 house rules**, which are method policy adopted and signed off rather than cited from the specifications;
+`skills/aea/bmod-aea/scripts/aea-rules.yaml` holds **100 rules**:
+- **69 verified** by practitioner review (`verified_via: practitioner-review`; `archi-import` marks a rule also round-tripped through a local Archi import);
+- **31 house rules**, method policy adopted and signed off as such;
 - **0 unverified**.
 
-Every rule has a permanent id (E, R or G), a status, a structured citation, and a record of who verified it and when.
+Every rule has a permanent id (E, R or G), a status, a one-sentence `rationale` written for this project, how it was verified (`verified_via`), and who signed it off and when. The pack is original work: it carries no specification text and no specification section references.
 
 The pack covers three things:
-- **Entity mapping:** TOGAF entity to ArchiMate element and layer.
-- **Allowed relationships:** for example, a Business Unit is an ArchiMate Business Actor and a Policy is a Principle.
+- **Entity mapping:** TOGAF entity name to ArchiMate element type and layer.
+- **Allowed relationships:** which relationship types may link which element types, for example an Application Component accessing a Data Object.
 - **Per-phase rules:** for example, every objective is measured or names who owns setting the measure; every goal answers a driver; every capability has one owner; and Phase B keeps out process flow.
 
-To tailor it, copy the file and point `modules.aea.rule_pack` at your copy. `aea_model.py rules --status unverified` lists anything you add that is not yet checked.
+To tailor it, copy the file and point `modules.aea.rule_pack` at your copy. `aea_model.py rules --status unverified` lists anything you add that is not yet signed off.
 
 ## `aea_model.py`
 
@@ -50,7 +50,7 @@ The model is plain YAML, one file per ArchiMate layer, under your architecture r
 | `check --phase a\|b` | Schema, relationship and phase completeness checks. `--report` writes Markdown. |
 | `trace --vision <doc>` | Lines up every labelled vision item and open decision with the model. |
 | `render` | Writes the capability map, value streams, ownership, motivation trace and gap analysis views. |
-| `export --format archimate-xml` | Writes ArchiMate 3.x Open Exchange Format XML, which opens in Archi and other exchange-capable tools. |
+| `export --format archimate-xml` | Writes ArchiMate® 3.2 Model Exchange File Format XML, which opens in Archi and other exchange-capable tools. |
 | `diff --since <snapshot> --phase` | Elements added, removed, renamed or retyped, plus open-question changes, since a snapshot. |
 | `snapshot`, `rules`, `schema` | Supporting commands. |
 
@@ -98,4 +98,8 @@ uv run --with pytest --with pyyaml pytest tests/aea
 
 Apache License 2.0. See [LICENSE](LICENSE).
 
-TOGAF® and ArchiMate® are registered trademarks of The Open Group. This project is not affiliated with or endorsed by The Open Group. The rule pack cites specification sections and does not reproduce them.
+## Trademarks and independence
+
+TOGAF® and ArchiMate® are registered trademarks of The Open Group. `aea` is an independent project: it is not affiliated with, sponsored by or endorsed by The Open Group. The names are used only to say which methods the module works with, and only as adjectives (the TOGAF® Standard, ArchiMate® 3.2 element types, the ArchiMate® Model Exchange File Format).
+
+No Open Group specification text, table or section reference is included in this repository, in its rule pack, or in the prompts and instructions it gives AI agents. The skills, rules and checker are original work; each rule states its own rationale and was signed off by practitioner review or as a house rule. Practitioners who need the specifications should obtain them from The Open Group.

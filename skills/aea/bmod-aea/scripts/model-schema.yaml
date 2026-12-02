@@ -1,7 +1,9 @@
 # Shape of one layer file at {architecture_repository}/model/<layer>.yaml.
 # Phase A writes motivation.yaml and top-level capabilities in strategy.yaml; Phase B adds the
-# rest of strategy.yaml, business.yaml and, for Locations, other.yaml; Phases C and D add
-# application.yaml and technology.yaml.
+# rest of strategy.yaml, business.yaml and, for Locations, other.yaml; Phase C adds
+# application.yaml (applications, their services and the Data Entities, all ArchiMate
+# Application layer) and may append Requirements and Constraints to motivation.yaml; Phase D
+# adds technology.yaml.
 
 layer: business            # one of the rule pack's layers; must match the file name
 
@@ -26,6 +28,8 @@ relationships:
     target: cap-customer-onboarding
     label: owns            # optional; `owns` on an association marks capability ownership
     basis: inferred        # optional: stated | inferred | assumed; absent means stated by the input
+    # access: read         # only on an `access` relationship: read | write | readwrite | access;
+                           # absent means the mode is not stated (exported without accessType)
 
 open_questions:
   # Gaps the input did not settle, kept visible instead of guessed.
