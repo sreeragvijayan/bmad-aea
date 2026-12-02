@@ -1,66 +1,68 @@
 # aea: Automated Enterprise Architecture for BMad
 
-`aea` is an independent [BMad](https://github.com/bmad-code-org/BMAD-METHOD) module for enterprise architecture. It runs an **ADM-style phased workflow based on the TOGAF® Standard** and keeps one governed model in which **TOGAF® Content Metamodel entities are mapped to ArchiMate® 3.2 element types**. Every phase writes into the same model, and a deterministic checker holds it to a practitioner-verified rule pack. So the architecture review board and the next phase can act on the model without having been in the room.
+**aea** is an independent BMad module for structured enterprise architecture. It organizes architecture work into an Architecture Development Method (ADM)–style phased workflow backed by a single governed YAML model that exports to the ArchiMate® 3.2 Model Exchange File Format. Every phase writes into the same model, and a deterministic Python checker validates it against a transparent rule pack so architecture review boards and downstream phases can act on the model without having been in the room.
 
-`aea` and its agent are **universal and industry-agnostic**. Nothing in the skills, rules or checker assumes a sector: they work from whatever business context you bring, whether that's an executive memo, a strategy brief or a transformation problem statement.
+`aea` and its agent are universal and industry-agnostic. Nothing in the skills, rules, or checker assumes a specific sector: they work from whatever business context you bring, whether that is an executive memo, a strategy brief, or a transformation problem statement.
 
 ## What's in it
 
 | Member | What it does |
-|---|---|
-| **Vijay, Chief Enterprise Architect** (`aea-agent-chief-architect`) | Leads the ADM-style phases. He challenges a vague strategy before it is modelled, judges which phase comes next from the model rather than from impression, and gives an architecture review board readiness verdict. He hands solution design to BMad's System Architect. |
-| **Phase A: Architecture Vision** (`aea-phase-a-vision`) | Coaches the Architecture Vision and Statement of Architecture Work through `bmad-facilitate`. It turns stakeholders, drivers, goals, measurable objectives, principles, constraints and in-scope capabilities into the model, each traced to a labelled vision item. |
-| **Phase B: Business Architecture** (`aea-phase-b-biz-arch`) | Builds on Phase A's model with no reformatting. It covers the capability map, value streams and stages, capability ownership, motivation traceability, baseline-vs-target gap analysis, and ArchiMate Model Exchange File Format export. |
-| **Phase C: Information Systems Architecture** (`aea-phase-c-info-systems`) | Data and application architecture together, on Phase B's model. It coaches the Information Systems Architecture through `bmad-facilitate`, then models Data Entities, logical and physical applications, information system services, interfaces, data access and application ownership in the Application layer, with an application gap analysis. API, schema and database design go to BMad's System Architect. |
+| --- | --- |
+| **Vijay, Chief Enterprise Architect** (`aea-agent-chief-architect`) | Leads the phased workflow. He challenges a vague strategy before it is modeled, judges which phase comes next from the model rather than from impression, and gives an architecture review board readiness verdict. He hands solution design to BMad's System Architect. |
+| **Phase A: Architecture Vision** (`aea-phase-a-vision`) | Coaches the Architecture Vision and Statement of Architecture Work through `bmad-facilitate`. It turns stakeholders, drivers, goals, measurable objectives, principles, constraints, and in-scope capabilities into the model, each traced to a labeled vision item. |
+| **Phase B: Business Architecture** (`aea-phase-b-biz-arch`) | Builds on Phase A's model with no reformatting. It covers the capability map, value streams and stages, capability ownership, motivation traceability, baseline-vs.-target gap analysis, and ArchiMate® Model Exchange XML export. |
+| **Phase C: Information Systems Architecture** (`aea-phase-c-info-systems`) | Data and application architecture together, on Phase B's model. It coaches the Information Systems Architecture through `bmad-facilitate`, then models Data Entities, logical and physical applications, information system services, interfaces, data access, and application ownership in the Application layer, with an application gap analysis. API, schema, and database design go to BMad's System Architect. |
 
-Vijay's menu:
+### Vijay's menu
 
 | Code | Does |
-|---|---|
+| --- | --- |
 | `AV` | Phase A vision and statement of work |
 | `BA` | Phase B business architecture |
 | `DA` | Phase C information systems (data and application) architecture |
 | `GA` | Gap analysis with candidate roadmap components, for the latest phase reached |
 | `RC` | Rule check for the latest phase reached |
 | `RR` | Review board readiness |
-| `EX` | ArchiMate Model Exchange File Format export |
+| `EX` | ArchiMate® Model Exchange XML export |
 
-Phase D (technology, planned for v0.3.0) and the Preliminary Phase (v0.4.0) are not built yet. Vijay says so, and offers to record the request as an open question in the model.
+Phase D (technology, planned for v0.3.0) and the Preliminary Phase (v0.4.0) are not built yet. Vijay states this explicitly and offers to record the request as an open question in the model.
 
 ## The rule pack
 
-`skills/aea/bmod-aea/scripts/aea-rules.yaml` holds **116 rules**:
-- **80 verified**: by practitioner review (`verified_via: practitioner-review`), and for the newest application-layer rules also by a local Archi import and validator run (`[practitioner-review, archi-import]`);
-- **36 house rules**, method policy adopted and signed off as such;
-- **0 unverified**.
+`skills/aea/bmod-aea/scripts/aea-rules.yaml` holds 116 independently authored modeling and governance rules:
 
-Every rule has a permanent id (E, R or G), a status, a one-sentence `rationale` written for this project, how it was verified (`verified_via`), and who signed it off and when. The pack is original work: it carries no specification text and no specification section references.
+* **80 modeling rules**, practitioner-verified for consistency with standard enterprise architecture conventions and ArchiMate® 3.2 exchange interoperability; the newest application-layer rules were also verified by a local Archi import and validator run (`verified_via: [practitioner-review, archi-import]`);
+* **36 house rules**, project-specific method policies adopted and signed off explicitly;
+* **0 unverified rules**.
 
-The pack covers three things:
-- **Entity mapping:** TOGAF entity name to ArchiMate element type and layer.
-- **Allowed relationships:** which relationship types may link which element types, for example an Application Component accessing a Data Object.
-- **Per-phase rules:** for example, every objective is measured or names who owns setting the measure; every goal answers a driver; every capability and application has one owner; every Data Entity holds business information and is used by an application; and Phases B and C keep out process flow.
+Every rule has a permanent ID (`E`, `R`, or `G`), a verification status, a one-sentence `rationale` written for this project, how it was verified (`verified_via`), and a record of who verified it and when. The pack is original work: it carries no specification text and no specification section references.
 
-To tailor it, copy the file and point `modules.aea.rule_pack` at your copy. `aea_model.py rules --status unverified` lists anything you add that is not yet signed off.
+The pack covers three areas:
+
+* **Entity mapping:** maps enterprise architecture concepts to ArchiMate®-compatible element types and layers (for example, an Organization Unit maps to a Business Actor, and a Data Entity maps to a Data Object).
+* **Allowed relationships:** constrains valid links between elements (for example, a Capability realizing an Outcome or serving a Value Stream Stage, or an Application Component accessing a Data Object).
+* **Per-phase rules:** enforces governance gates (for example, every objective is measured or names who owns setting the measure, every goal answers a driver, every capability and application has one owner, every Data Entity holds business information and is used by an application, and Phases B and C exclude detailed process flow).
+
+To tailor the rules, copy the file and point `modules.aea.rule_pack` at your copy. `aea_model.py rules --status unverified` lists any rule you add that has not yet been reviewed and signed off.
 
 ## `aea_model.py`
 
-The model is plain YAML, one file per ArchiMate layer, under your architecture repository. One script, shipped to `_bmad/aea/scripts/`, works on it:
+The model is stored as plain YAML—one file per architecture layer—under your architecture repository. A single deterministic script, shipped to `_bmad/aea/scripts/`, operates on it:
 
 | Command | Does |
-|---|---|
-| `check --phase a\|b\|c` | Schema, relationship and phase completeness checks. `--report` writes Markdown. |
-| `trace --vision <doc>` | Lines up every labelled vision item and open decision with the model. |
-| `render` | Writes the capability map, value streams, ownership, motivation trace and gap analysis views, and for Phase C the application portfolio, services, application-to-business, application-to-data and data trace views. |
-| `export --format archimate-xml` | Writes ArchiMate® 3.2 Model Exchange File Format XML, which opens in Archi and other exchange-capable tools. |
-| `diff --since <snapshot> --phase` | Elements and relationships added, removed, renamed, retyped or changed, plus open-question changes, since a snapshot; with `--phase`, what that phase may not touch. |
-| `snapshot`, `rules`, `schema` | Supporting commands. |
+| --- | --- |
+| `check --phase a\|b\|c` | Runs schema, relationship, and phase completeness checks. `--report` writes Markdown. |
+| `trace --vision <doc>` | Lines up every labeled vision item and open decision with the model. |
+| `render` | Writes the capability map, value streams, ownership, motivation trace, and gap analysis views, and for Phase C the application portfolio, services, application-to-business, application-to-data, and data trace views. |
+| `export --format archimate-xml` | Writes ArchiMate® 3.x Model Exchange File Format XML, which opens in Archi and other exchange-capable modeling tools. |
+| `diff --since <snapshot> --phase` | Reports elements and relationships added, removed, renamed, retyped, or changed, plus open-question changes since a snapshot; with `--phase`, what that phase may not touch. |
+| `snapshot`, `rules`, `schema` | Supporting utilities. |
 
-It needs only Python 3.11+ and `pyyaml`; `uv run` resolves both.
+It requires only Python 3.11+ and `pyyaml`; `uv run` resolves both.
 
 ## Install
 
-You need [BMad](https://github.com/bmad-code-org/BMAD-METHOD) 7.1.0 or later, with `bmad-facilitate`, and [uv](https://docs.astral.sh/uv/).
+You need BMad 7.1.0 or later (with `bmad-facilitate`) and `uv`.
 
 ```bash
 npx skills add sreeragvijayan/bmad-aea/skills/aea --skill '*' -y
