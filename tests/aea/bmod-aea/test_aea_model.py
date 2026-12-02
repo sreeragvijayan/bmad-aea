@@ -108,7 +108,7 @@ class AeaModelTest(unittest.TestCase):
         self.assertTrue(result["ok"])
         self.assertEqual(result["counts"]["open_questions"], 1)
         self.assertEqual(result["counts"]["unverified_rules_in_pack"], 0)
-        self.assertEqual(result["rules_by_status"], {"unverified": 0, "verified": 69, "house-rule": 31})
+        self.assertEqual(result["rules_by_status"], {"unverified": 0, "verified": 80, "house-rule": 31})
 
     def test_capability_without_owner_fails(self):
         model = valid_model()
@@ -214,11 +214,11 @@ class AeaModelTest(unittest.TestCase):
         code, result = self.run_cli("rules", "--unverified")
         self.assertEqual((code, result["count"]), (0, 0))
         _, everything = self.run_cli("rules")
-        self.assertEqual(everything["count"], 100)
+        self.assertEqual(everything["count"], 111)
         ids = [e["id"] for e in everything["entries"]]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertNotIn("R32", ids)
-        self.assertTrue(all(e["status"] in ("verified", "house-rule") and e["verified_on"] in ("2026-11-30", "2026-12-01") for e in everything["entries"]))
+        self.assertTrue(all(e["status"] in ("verified", "house-rule") and e["verified_on"] in ("2026-11-30", "2026-12-01", "2026-12-02") for e in everything["entries"]))
         _, house = self.run_cli("rules", "--status", "house-rule")
         self.assertEqual(sorted(e["id"] for e in house["entries"]), ["E30", "E31"] + [f"E{i}" for i in range(32, 37)] + [f"G0{i}" for i in range(1, 10)] + [f"G{i}" for i in range(10, 25)])
 

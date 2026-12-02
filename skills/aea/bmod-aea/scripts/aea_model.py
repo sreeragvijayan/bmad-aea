@@ -125,8 +125,11 @@ def rule_problems(entry: dict) -> list[str]:
         problems.append(f"`status` is {status!r}; use one of {', '.join(RULE_STATUSES)}")
     if not isinstance(entry.get("rationale"), str) or not entry["rationale"].strip():
         problems.append("`rationale` must be one sentence of what the rule is for")
-    if status in VERIFIED_VIA and entry.get("verified_via") not in VERIFIED_VIA[status]:
-        problems.append(f"a {status} rule needs `verified_via`: {' or '.join(VERIFIED_VIA[status])}")
+    if status in VERIFIED_VIA:
+        via = entry.get("verified_via")
+        methods = via if isinstance(via, list) else [via]  # one method, or a list such as [practitioner-review, archi-import]
+        if not methods or len(set(map(str, methods))) != len(methods) or any(m not in VERIFIED_VIA[status] for m in methods):
+            problems.append(f"a {status} rule needs `verified_via`: {' or '.join(VERIFIED_VIA[status])}, or a list of them without repeats")
     if status in SETTLED:
         if not isinstance(entry.get("verified_by"), str) or not entry["verified_by"].strip():
             problems.append(f"a {status} rule needs `verified_by`")

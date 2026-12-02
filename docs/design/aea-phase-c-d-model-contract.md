@@ -38,28 +38,44 @@ Rule ids are not reserved in advance: they are never reused, so each phase takes
 
 ## Relationships
 
-In the pack now (v0.4.0): R34 Application Service serving Business Process, Function, Role or Actor; R35 Application Component realization Capability or Application Service; R36 Data Object realization Business Object; R37 Technology Service serving Application Component; R38 Node composition or aggregation System Software; **R39–R41 Application Component, Function or Process access Data Object** (practitioner review, 2026-12-01). The generic R01–R05 (association; same-type specialization, composition, aggregation; influence into motivation) cover the rest, including any core element influencing a Principle.
+In the pack (v0.4.0):
+- R34 Application Service serving Business Process, Function, Role or Actor; R35 Application Component realization Capability or Application Service; R36 Data Object realization Business Object; R37 Technology Service serving Application Component; R38 Node composition or aggregation System Software.
+- R39–R41 Application Component, Function or Process access Data Object (practitioner review, 2026-12-01).
+- R42–R52 (2026-12-02), each `verified_via: [practitioner-review, archi-import]`:
 
-**Pending practitioner sign-off and local Archi import verification.** None of these is in the pack, and none ships `unverified`; until one is signed off the checker reports it as "not in rule pack". Each is signed off by (1) practitioner review by the Chief Architect and (2) a local round trip: a small model using the relationship, exported with `aea_model.py export --format archimate-xml`, imported into Archi without warnings and re-exported unchanged. It then enters the pack at the next free R id with `status: verified`, `verified_via: practitioner-review` or `archi-import`, and a one-sentence `rationale`.
+| Rule | Source | Relationship | Target | Archi smoke test |
+|---|---|---|---|---|
+| R42 | Application Component | assignment | Application Function, Application Process | T1a, T1b |
+| R43 | Application Function | realization | Application Service | T2a |
+| R44 | Application Process | realization | Application Service | T2b |
+| R45 | Application Component | composition | Application Interface | T3 |
+| R46 | Application Interface | assignment | Application Service | T4 |
+| R47 | Application Service | serving | Application Component, Function, Process | T5a–T5c |
+| R48 | Application Component | flow | Application Component | T6 |
+| R49 | Application Component (physical) | realization | Application Component (logical) | T8a |
+| R50 | Application Component | realization | Requirement, Constraint | T9a, T9b |
+| R51 | Application Service | realization | Requirement, Constraint | T9c, T9d |
+| R52 | Data Object | realization | Requirement, Constraint | T9e, T9f |
 
-| # | Phase | Source | Relationship | Target | Intent |
-|---|---|---|---|---|---|
-| 1 | C | Application Component | assignment | Application Function, Application Process | which application performs a function or process |
-| 2 | C | Application Function, Application Process | realization | Application Service | what delivers an application service |
-| 3 | C | Application Component | composition | Application Interface | the channels an application exposes |
-| 4 | C | Application Interface | assignment | Application Service | which channel offers which service |
-| 5 | C | Application Service | serving | Application Component, Function, Process | application-to-application dependencies |
-| 6 | C | Application Component | flow | Application Component | the application communication view |
-| 7 | C | Application Function, Application Process | realization | Business Process, Business Function | business behaviour an application automates |
-| 8 | C | Application Component (physical) | realization | Application Component (logical) | which product realizes a logical application |
-| 9 | C | Application Component, Application Service, Data Object | realization | Requirement, Constraint | Requirement/Constraint realization |
-| 10 | D | Node, Device, System Software | assignment | Technology Function, Artifact | what a platform runs or holds |
-| 11 | D | Technology Function; Node, System Software | realization | Technology Service | what delivers a technology service |
-| 12 | D | Artifact | realization | Data Object, Application Component | the deployable form of data and applications |
-| 13 | D | Communication Network, Path | association | Node, Device | how platforms connect |
-| 14 | D | Node | composition, aggregation | Device | the devices a node is built from (extends R38) |
+The generic R01–R05 (association; same-type specialization, composition, aggregation; influence into motivation) cover the rest, including any core element influencing a Principle and a physical data component specializing the Data Entity it stores (R02).
 
-**Principles.** A core element that realizes a Requirement or Constraint (row 9, once signed off) reaches a Principle through R15 and R16, already in the pack; influence on a Principle needs nothing new (R05). The Preliminary Phase therefore only adds Principles.
+**How a relationship is signed off.** Practitioner review by the Chief Architect, then a local round trip: a throwaway model using the relationship is exported with the checker's own exporter, imported into Archi and run through its validator. Only then does it enter the pack at the next free R id with `status: verified`, `verified_via: [practitioner-review, archi-import]` and a one-sentence `rationale`; until then the checker reports it as "not in rule pack", and nothing ships `unverified`.
+
+**Left out, and why.**
+- Data Object realization Data Object (T8c): the Archi validator flagged it. A physical data component specializes its logical Data Entity instead (R02, which T8d confirmed).
+- Application Function or Process realization Business Process or Business Function (T7a–T7d): excluded by house policy. Phase C shows an application supporting business behaviour through the Application Service that serves it (R43/R44, then R34), which keeps one route from applications to the business layer and leaves automation design to solution architecture.
+
+**Pending for Phase D (v0.3.0)**, signed off the same way:
+
+| # | Source | Relationship | Target | Intent |
+|---|---|---|---|---|
+| D1 | Node, Device, System Software | assignment | Technology Function, Artifact | what a platform runs or holds |
+| D2 | Technology Function; Node, System Software | realization | Technology Service | what delivers a technology service |
+| D3 | Artifact | realization | Data Object, Application Component | the deployable form of data and applications |
+| D4 | Communication Network, Path | association | Node, Device | how platforms connect |
+| D5 | Node | composition, aggregation | Device | the devices a node is built from (extends R38) |
+
+**Principles.** A core element that realizes a Requirement or Constraint (R50–R52) reaches a Principle through R15 and R16; influence on a Principle needs nothing new (R05). The Preliminary Phase therefore only adds Principles.
 
 ## Checks, views and gap types
 

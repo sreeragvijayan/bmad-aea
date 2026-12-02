@@ -27,8 +27,8 @@ Phases C (data and application) and D (technology) are not built yet. Vijay says
 
 ## The rule pack
 
-`skills/aea/bmod-aea/scripts/aea-rules.yaml` holds **100 rules**:
-- **69 verified** by practitioner review (`verified_via: practitioner-review`; `archi-import` marks a rule also round-tripped through a local Archi import);
+`skills/aea/bmod-aea/scripts/aea-rules.yaml` holds **111 rules**:
+- **80 verified**: by practitioner review (`verified_via: practitioner-review`), and for the newest application-layer rules also by a local Archi import and validator run (`[practitioner-review, archi-import]`);
 - **31 house rules**, method policy adopted and signed off as such;
 - **0 unverified**.
 

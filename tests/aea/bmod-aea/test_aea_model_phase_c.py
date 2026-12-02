@@ -329,7 +329,8 @@ class RulePackV04Test(unittest.TestCase):
         for _, entry in pack.entries():
             self.assertNotIn("citation", entry, entry["id"])
             self.assertTrue(entry["rationale"].strip(), entry["id"])
-            self.assertIn(entry["verified_via"], ("practitioner-review", "archi-import", "house-rule"), entry["id"])
+            methods = entry["verified_via"] if isinstance(entry["verified_via"], list) else [entry["verified_via"]]
+            self.assertTrue(set(methods) <= {"practitioner-review", "archi-import", "house-rule"}, entry["id"])
         text = PACK.read_text(encoding="utf-8")
         for banned in ("citation", "Appendix", "§", "section:"):
             self.assertNotIn(banned, text)
@@ -360,11 +361,53 @@ class RulePackV04Test(unittest.TestCase):
             spec.pop("gap_types", None)
         self.assertEqual(self.pack(data).gap_types(), aea_model.GAP_MATRIX_TYPES)
 
-    def test_example_relationship_type_lists(self):
+    def test_archi_verified_application_relationships(self):
+        """R42-R52: the links that passed practitioner review and the local Archi import (T1-T6, T8a, T9)."""
         pack = self.pack(self.data)
-        self.assertIsNotNone(pack.allowing_rule("Application Component", "access", "Data Object", "application"))
-        self.assertIsNone(pack.allowing_rule("Application Component", "realization", "Application Component", "application"))  # pending practitioner sign-off
+        allowed = [
+            ("Application Component", "access", "Data Object", "R39"),
+            ("Application Component", "assignment", "Application Function", "R42"),
+            ("Application Component", "assignment", "Application Process", "R42"),
+            ("Application Function", "realization", "Application Service", "R43"),
+            ("Application Process", "realization", "Application Service", "R44"),
+            ("Application Component", "composition", "Application Interface", "R45"),
+            ("Application Interface", "assignment", "Application Service", "R46"),
+            ("Application Service", "serving", "Application Component", "R47"),
+            ("Application Service", "serving", "Application Function", "R47"),
+            ("Application Service", "serving", "Application Process", "R47"),
+            ("Application Component", "flow", "Application Component", "R48"),
+            ("Application Component", "realization", "Application Component", "R49"),
+            ("Application Component", "realization", "Requirement", "R50"),
+            ("Application Component", "realization", "Constraint", "R50"),
+            ("Application Service", "realization", "Requirement", "R51"),
+            ("Application Service", "realization", "Constraint", "R51"),
+            ("Data Object", "realization", "Requirement", "R52"),
+            ("Data Object", "realization", "Constraint", "R52"),
+            ("Data Object", "specialization", "Data Object", "R02"),
+        ]
+        for source, kind, target, rule_id in allowed:
+            rule = pack.allowing_rule(source, kind, target, "application")
+            self.assertIsNotNone(rule, (source, kind, target))
+            self.assertEqual(rule["id"], rule_id, (source, kind, target))
+            if rule_id >= "R42":
+                self.assertEqual(rule["verified_via"], ["practitioner-review", "archi-import"], rule_id)
 
+    def test_links_left_out_stay_out(self):
+        pack = self.pack(self.data)
+        self.assertIsNone(pack.allowing_rule("Data Object", "realization", "Data Object", "application"))  # failed the Archi check (T8c)
+        for source in ("Application Function", "Application Process"):  # house policy (T7)
+            for target in ("Business Process", "Business Function"):
+                self.assertIsNone(pack.allowing_rule(source, "realization", target, "application"), (source, target))
+
+    def test_verified_via_list_validation(self):
+        def rule(**kw):
+            entry = {"id": "R99", "source": "x", "type": "flow", "target": "y", "status": "verified", "rationale": "Test.",
+                     "verified_by": "Tester", "verified_on": "2026-12-02", **kw}
+            return aea_model.rule_problems(entry)
+        self.assertEqual(rule(verified_via=["practitioner-review", "archi-import"]), [])
+        self.assertEqual(rule(verified_via="archi-import"), [])
+        for bad in ([], ["practitioner-review", "practitioner-review"], ["practitioner-review", "house-rule"], ["guess"], None):
+            self.assertTrue(rule(verified_via=bad), bad)
 
 if __name__ == "__main__":
     unittest.main()

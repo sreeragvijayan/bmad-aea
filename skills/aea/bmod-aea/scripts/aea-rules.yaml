@@ -10,9 +10,10 @@
 # Every rule carries `rationale`: one sentence of engineering intent, in this project's words.
 # `status` is one of:
 #   unverified  - not yet signed off
-#   verified    - signed off; needs `verified_via` (practitioner-review: checked by an
-#                 accountable practitioner; archi-import: round-tripped through a local Archi
-#                 import), `verified_by` and `verified_on` (YYYY-MM-DD)
+#   verified    - signed off; needs `verified_via`, one method or a list of them
+#                 (practitioner-review: checked by an accountable practitioner; archi-import:
+#                 a model using it exported, imported into Archi and passed its validator),
+#                 `verified_by` and `verified_on` (YYYY-MM-DD)
 #   house-rule  - aea or organisation policy adopted as such; needs `verified_via: house-rule`,
 #                 `verified_by` and `verified_on`
 # `aea_model.py rules --status unverified` lists what is left to sign off.
@@ -25,9 +26,11 @@
 # deleted.
 # 0.4.0 (2026-12-01, Chief Architect / project owner): Phase C. E32-E36 adopted as house rules;
 # R39-R41 (application elements access Data Object) verified by practitioner review; G16-G24
-# adopted. Further Phase C and Phase D relationships wait in
-# docs/design/aea-phase-c-d-model-contract.md for practitioner sign-off and a local Archi import
-# check; none is in this pack unverified. Specification references replaced by `rationale` and
+# adopted. R42-R52 (2026-12-02) verified by practitioner review and a local Archi import of a
+# throwaway smoke-test export (labels T1-T9 in each rationale). Data Object realization of a
+# Data Object failed that check and stays out (use specialization, R02); application behaviour
+# realizing business behaviour is left out by house policy. Phase D relationships wait in
+# docs/design/aea-phase-c-d-model-contract.md; none is in this pack unverified. Specification references replaced by `rationale` and
 # `verified_via`; the file was renamed from its v0.1 name to aea-rules.yaml.
 # The top-level `views` section is configuration for `render`, not rules: it has no ids or
 # status.
@@ -340,7 +343,7 @@ elements:
     togaf: "Physical Data Component"
     archimate: "Data Object"
     layer: "application"
-    note: "As E32; Phase D may realize it with an Artifact once that rule is verified."
+    note: "As E32. A physical data component specializes the Data Entity it stores (R02); realization between Data Objects is not allowed. Phase D may realize it with an Artifact once that rule is verified."
     status: "house-rule"
     rationale: "Writes a Physical Data Component as a Data Object in the application layer, so it exports to exchange-format tools unchanged."
     verified_via: "house-rule"
@@ -752,6 +755,106 @@ relationships:
     verified_via: "practitioner-review"
     verified_by: "Chief Architect / project owner"
     verified_on: "2026-12-01"
+  - id: "R42"
+    source: "Application Component"
+    type: "assignment"
+    target: ["Application Function", "Application Process"]
+    status: "verified"
+    rationale: "Records which application performs an application function or process (Archi smoke test T1)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "R43"
+    source: "Application Function"
+    type: "realization"
+    target: ["Application Service"]
+    status: "verified"
+    rationale: "Ties an application function to the application service it delivers, which G21 checks (T2)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "R44"
+    source: "Application Process"
+    type: "realization"
+    target: ["Application Service"]
+    status: "verified"
+    rationale: "Ties an application process to the application service it delivers, which G21 checks (T2)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "R45"
+    source: "Application Component"
+    type: "composition"
+    target: ["Application Interface"]
+    status: "verified"
+    rationale: "Records the named channels an application exposes (T3)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "R46"
+    source: "Application Interface"
+    type: "assignment"
+    target: ["Application Service"]
+    status: "verified"
+    rationale: "Records which channel offers which application service (T4)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "R47"
+    source: "Application Service"
+    type: "serving"
+    target: ["Application Component", "Application Function", "Application Process"]
+    status: "verified"
+    rationale: "Records application-to-application dependencies through the services one application offers another (T5)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "R48"
+    source: "Application Component"
+    type: "flow"
+    target: ["Application Component"]
+    status: "verified"
+    rationale: "Records information passed between applications, for the application communication view (T6)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "R49"
+    source: "Application Component"
+    type: "realization"
+    target: ["Application Component"]
+    note: "Use for a Physical Application Component realizing a Logical one. Between Data Objects use specialization (R02): realization between them failed the Archi check."
+    status: "verified"
+    rationale: "Lets a physical application component realize the logical one it implements (T8a)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "R50"
+    source: "Application Component"
+    type: "realization"
+    target: ["Requirement", "Constraint"]
+    status: "verified"
+    rationale: "Ties an application to the requirement or constraint it satisfies, so it can trace to a Principle (T9)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "R51"
+    source: "Application Service"
+    type: "realization"
+    target: ["Requirement", "Constraint"]
+    status: "verified"
+    rationale: "Ties an application service to the requirement or constraint it satisfies (T9)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "R52"
+    source: "Data Object"
+    type: "realization"
+    target: ["Requirement", "Constraint"]
+    status: "verified"
+    rationale: "Ties a data entity to the requirement or constraint it satisfies, such as data residency (T9)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
 
 # Per ADM phase: the layers it writes (`types` narrows a layer to some TOGAF types;
 # `append_only` layers may gain elements but not change existing ones, as `diff --phase`
