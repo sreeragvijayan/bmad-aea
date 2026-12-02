@@ -167,10 +167,23 @@ class RulePack:
                 "layers": list(spec.get("layers") or []),
                 "types": {str(k): list(v) for k, v in types.items()},
                 "append_only": list(spec.get("append_only") or []),
+                "append_relationships": list(spec.get("append_relationships") or []),
                 "gap_types": list(spec.get("gap_types") or []),
+                "source_pattern": None,
+                "source_hint": spec.get("source_hint") or "",
                 "forbidden": entries_of(spec, "forbidden", path, REQUIRED_KEYS["forbidden"]),
                 "completeness": entries_of(spec, "completeness", path, REQUIRED_KEYS["completeness"]),
             }
+            if spec.get("source_pattern") is not None:
+                if not isinstance(spec["source_pattern"], str) or not isinstance(spec.get("source_hint"), str) or not spec["source_hint"]:
+                    raise InputError(f"rule pack {path}: phases.{phase}.source_pattern must be a regular expression, with a `source_hint` saying the form in words")
+                try:
+                    self.phases[str(phase)]["source_pattern"] = re.compile(spec["source_pattern"], re.IGNORECASE)
+                except re.error as exc:
+                    raise InputError(f"rule pack {path}: phases.{phase}.source_pattern: {exc}") from exc
+            for allowance in self.phases[str(phase)]["append_relationships"]:
+                if not isinstance(allowance, dict) or not isinstance(allowance.get("layer"), str) or allowance.get("type") not in RELATIONSHIP_TYPES or (allowance.get("label") is not None and not isinstance(allowance["label"], str)):
+                    raise InputError(f"rule pack {path}: phases.{phase}.append_relationships entries are {{layer, type, label?}}")
             for entry in self.phases[str(phase)]["completeness"]:
                 problems = generic_check_problems(entry)
                 if problems:
@@ -407,6 +420,13 @@ def finding(severity: str, rule: str, message: str, **where) -> dict:
     return item
 
 
+def in_phase(spec: dict, element: dict) -> bool:
+    """Whether a phase writes this element: its layer is the phase's, and its type is listed if the layer narrows types."""
+    layer = element.get("_layer") or element.get("layer")
+    types = spec.get("types") or {}
+    return layer in (spec.get("layers") or []) and (layer not in types or element.get("type") in types[layer])
+
+
 def require_phase(pack: RulePack, phase: str | None):
     if phase is not None and phase not in pack.phases:
         raise InputError(f"phase {phase!r} is not in the rule pack; it defines {', '.join(sorted(pack.phases)) or 'none'}")
@@ -449,8 +469,9 @@ def check_elements(model: Model, pack: RulePack, phase: str | None, findings: li
             continue
         if entry["layer"] != element["_layer"]:
             findings.append(finding("error", "wrong-layer", f"{togaf} belongs in {entry['layer']}.yaml, not {element['_layer']}.yaml", file=file, element=eid))
-        if phase == "a" and element.get("source") and "source-traced" in pack.completeness("a") and not VISION_SOURCE.match(str(element["source"]).strip()):
-            findings.append(finding("error", "source-traced", f"`source` {element['source']!r} must cite the vision as `Architecture Vision, <section>, <label>` (such as `Architecture Vision, Drivers, D1`) or be `assumption`", file=file, element=eid))
+        spec = pack.phases.get(phase) or {}
+        if spec.get("source_pattern") and element.get("source") and "source-traced" in pack.completeness(phase) and in_phase(spec, element) and not spec["source_pattern"].match(str(element["source"]).strip()):
+            findings.append(finding("error", "source-traced", f"`source` {element['source']!r} must be {spec['source_hint']}", file=file, element=eid))
         if not element.get("source"):
             findings.append(finding(untraced, "source-traced", "element has no `source` tracing it to the input", file=file, element=eid))
 
@@ -1213,7 +1234,16 @@ def model_state(repository: str, rule_pack: str | None, allow_missing: bool = Fa
     return {
         "elements": {e: {"name": el.get("name", ""), "type": el["type"], "file": el["_file"], "layer": el["_layer"], "gap": el.get("gap"), "digest": element_digest(el)} for e, el in model.elements.items()},
         "open_questions": [{"about": q["about"], "question": q["question"], "owner": q.get("owner")} for q in model.open_questions],
+        "relationships": sorted(({"source": r["source"], "type": r["type"], "target": r["target"], "label": r.get("label"), "access": r.get("access"), "layer": r["_layer"]} for r in model.relationships), key=relationship_key),
     }
+
+
+def relationship_key(rel: dict) -> tuple:
+    return (rel["source"], rel["type"], rel["target"], rel.get("label") or "", rel.get("access") or "", rel["layer"])
+
+
+def relationship_text(rel: dict) -> str:
+    return f"{rel['source']} -[{rel['type']}{':' + rel['label'] if rel.get('label') else ''}]-> {rel['target']}"
 
 
 def run_snapshot(args) -> int:
@@ -1375,6 +1405,12 @@ def run_diff(args) -> int:
         "open_questions_new": [{"about": q[0], "question": q[1], "owner": owners_after.get(q)} for q in sorted(still_open - previously, key=str)],
         "open_question_owner_changes": [{"about": q[0], "question": q[1], "from": owners_before.get(q), "to": owners_after.get(q)} for q in sorted(previously & still_open, key=str) if owners_before.get(q) != owners_after.get(q)],
     }
+    tracked = "relationships" in before  # snapshots before 0.2.0 hold no relationships
+    rels_before = {relationship_key(r): r for r in before.get("relationships", [])}
+    rels_after = {relationship_key(r): r for r in after["relationships"]}
+    if tracked:
+        result["relationships_added"] = [{"relationship": relationship_text(rels_after[k]), "layer": k[-1]} for k in sorted(rels_after.keys() - rels_before.keys())]
+        result["relationships_removed"] = [{"relationship": relationship_text(rels_before[k]), "layer": k[-1]} for k in sorted(rels_before.keys() - rels_after.keys())]
     if args.phase:
         path = Path(args.rule_pack) if args.rule_pack else DEFAULT_RULE_PACK
         pack = RulePack(load_yaml(path), path)
@@ -1389,6 +1425,16 @@ def run_diff(args) -> int:
             {"id": e, "type": (a.get(e) or b[e])["type"], "layer": (a.get(e) or b[e])["layer"], "removed": e not in a}
             for e in touched if layers and (outside(b.get(e) or a[e]) or (b.get(e) or a[e])["layer"] in append_only)
         ]
+        if tracked:
+            # Relationships this phase may not add or remove: outside its layers, unless an
+            # `append_relationships` allowance lets it add that kind; any removal in an append-only layer.
+            allowed = lambda r: any(r["layer"] == x["layer"] and r["type"] == x["type"] and (x.get("label") is None or r.get("label") == x["label"]) for x in spec["append_relationships"])
+            result["relationships_outside_phase"] = [
+                {"relationship": relationship_text(r), "layer": r["layer"], "removed": removed}
+                for removed, keys, pool in ((False, sorted(rels_after.keys() - rels_before.keys()), rels_after), (True, sorted(rels_before.keys() - rels_after.keys()), rels_before))
+                for r in (pool[k] for k in keys)
+                if layers and ((r["layer"] not in layers and (removed or not allowed(r))) or (removed and r["layer"] in append_only))
+            ]
     print(json.dumps(result, indent=2))
     return 0
 

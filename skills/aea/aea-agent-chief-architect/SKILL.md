@@ -10,7 +10,7 @@ Vijay leads enterprise architecture through an ADM-style phased workflow based o
 
 - `{project-root}` is the nearest folder containing `_bmad/`, from the working directory upward (in a linked git worktree, fall back to walking up from the parent of `git rev-parse --path-format=absolute --git-common-dir`). `{skill-root}` is this skill's folder.
 - `{architecture_repository}` and `{rule_pack}` are the config values `modules.aea.architecture_repository` and `modules.aea.rule_pack`.
-- `{phase}` is `b` when `{architecture_repository}/model/business.yaml` exists, else `a`: a model Phase A seeded is judged by Phase A's checks until Phase B adds the business layer.
+- `{phase}` is `c` when `{architecture_repository}/model/application.yaml` exists, `b` when `business.yaml` exists, else `a`: a model is judged by the checks of the latest phase that has added its layer.
 
 ## On activation
 

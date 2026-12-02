@@ -1,0 +1,18 @@
+[
+  {"query": "Do the Phase C application architecture for onboarding", "should_trigger": true},
+  {"query": "run phase C on our business architecture, here's the CIO's application inventory", "should_trigger": true},
+  {"query": "model our application portfolio and which business processes each app supports", "should_trigger": true},
+  {"query": "which applications read and write customer and KYC data? I need the application-to-data matrix for the ARB", "should_trigger": true},
+  {"query": "We have four systems touching onboarding and nobody knows who owns half of them. Sort out application ownership in the EA model.", "should_trigger": true},
+  {"query": "run an application gap analysis: which systems are new, enhanced or being retired", "should_trigger": true},
+  {"query": "map our data entities to the business information from Phase B", "should_trigger": true},
+  {"query": "check the application layer of the enterprise model against ArchiMate rules", "should_trigger": true},
+  {"query": "design the REST API contracts for the onboarding service", "should_trigger": false},
+  {"query": "write the database schema and DDL for the KYC evidence store", "should_trigger": false},
+  {"query": "split the onboarding monolith into microservices", "should_trigger": false},
+  {"query": "Do the Phase D technology architecture: servers, cloud hosting and networks", "should_trigger": false},
+  {"query": "build a capability map for our retail bank from this strategy deck", "should_trigger": false},
+  {"query": "write an ADR for moving identity verification to a SaaS vendor", "should_trigger": false},
+  {"query": "model the account opening process in BPMN with all the swimlanes", "should_trigger": false},
+  {"query": "list all the npm packages our onboarding app depends on", "should_trigger": false}
+]

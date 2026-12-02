@@ -32,6 +32,10 @@
 # realizing business behaviour is left out by house policy. Phase D relationships wait in
 # docs/design/aea-phase-c-d-model-contract.md; none is in this pack unverified. Specification references replaced by `rationale` and
 # `verified_via`; the file was renamed from its v0.1 name to aea-rules.yaml.
+# Increment 2 (2026-12-02): G25 (every Application Interface composed by one Application
+# Component) and G26-G29 (application behaviour may not realize business behaviour; go through
+# a service) adopted as house rules; per-phase `source_pattern` and `append_relationships`
+# (Phase C may add only `owns` associations to business.yaml) are configuration, not rules.
 # The top-level `views` section is configuration for `render`, not rules: it has no ids or
 # status.
 
@@ -858,7 +862,9 @@ relationships:
 
 # Per ADM phase: the layers it writes (`types` narrows a layer to some TOGAF types;
 # `append_only` layers may gain elements but not change existing ones, as `diff --phase`
-# reports), the TOGAF types its gap analysis covers (`gap_types`), relationships it must leave
+# reports; `append_relationships` are the {layer, type, label?} relationships it may add outside
+# its layers; `source_pattern` is the form every in-phase element's `source` must take, with
+# `source_hint` saying it in words), the TOGAF types its gap analysis covers (`gap_types`), relationships it must leave
 # out, and the completeness checks `aea_model.py check --phase <p>` runs. A check with no
 # `kind` is built into the checker and chosen by its `check` name; `kind: related` (each
 # `subject` has `min`..`max` relationships of `relationship` to or from `other`) and
@@ -869,11 +875,14 @@ relationships:
 phases:
   a:
     layers: [motivation, strategy]
+    # A Requirement or Constraint a later phase appends to motivation cites that phase's document.
+    source_pattern: '^(?:Architecture Vision, [^,]+, (?:CAP|D|G|O|P|C|S)\d+(?:\.\d+)?|Information Systems Architecture, [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
+    source_hint: "the vision as `Architecture Vision, <section>, <label>` (such as `Architecture Vision, Drivers, D1`), a later phase's document for what it appended (such as `Information Systems Architecture, Requirements and constraints, RQ1`), or `assumption`"
     forbidden: []
     completeness:
       - id: "G10"
         check: "source-traced"
-        rule: "Every element cites the Architecture Vision section it came from, or `assumption` (as G05)."
+        rule: "Every element cites the Architecture Vision section it came from, or `assumption` (as G05); a Requirement or Constraint a later phase appended cites that phase's document instead."
         status: "house-rule"
         rationale: "Lets reviewers trace every Phase A element back to a labelled vision item."
         verified_via: "house-rule"
@@ -1010,6 +1019,10 @@ phases:
     layers: [application, motivation]
     types: {motivation: [Requirement, Constraint]}
     append_only: [motivation]
+    append_relationships:
+      - {layer: business, type: association, label: owns}
+    source_pattern: '^(?:(?:Information Systems Architecture|Architecture Vision), [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
+    source_hint: "the input as `Information Systems Architecture, <section>, <label>` (such as `Information Systems Architecture, Logical Applications, AP2`), a vision item as `Architecture Vision, <section>, <label>`, or `assumption`"
     gap_types: ["Logical Application Component", "Physical Application Component", "Information System Service", "Data Entity"]
     forbidden:
       - id: "G16"
@@ -1032,6 +1045,46 @@ phases:
         verified_via: "house-rule"
         verified_by: "Chief Architect / project owner"
         verified_on: "2026-12-01"
+      - id: "G26"
+        source: "Application Function"
+        type: "realization"
+        target: "Business Process"
+        why: "Phase C shows application support for business behaviour through a service: the Application Function realizes an Application Service (R43), which serves the Business Process (R34)."
+        status: "house-rule"
+        rationale: "Keeps one route from applications to business behaviour, through the services that serve it, and leaves automation design to solution architecture."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-02"
+      - id: "G27"
+        source: "Application Function"
+        type: "realization"
+        target: "Business Function"
+        why: "Phase C shows application support for business behaviour through a service: the Application Function realizes an Application Service (R43), which serves the Business Function (R34)."
+        status: "house-rule"
+        rationale: "Keeps one route from applications to business behaviour, through the services that serve it, and leaves automation design to solution architecture."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-02"
+      - id: "G28"
+        source: "Application Process"
+        type: "realization"
+        target: "Business Process"
+        why: "Phase C shows application support for business behaviour through a service: the Application Process realizes an Application Service (R44), which serves the Business Process (R34)."
+        status: "house-rule"
+        rationale: "Keeps one route from applications to business behaviour, through the services that serve it, and leaves automation design to solution architecture."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-02"
+      - id: "G29"
+        source: "Application Process"
+        type: "realization"
+        target: "Business Function"
+        why: "Phase C shows application support for business behaviour through a service: the Application Process realizes an Application Service (R44), which serves the Business Function (R34)."
+        status: "house-rule"
+        rationale: "Keeps one route from applications to business behaviour, through the services that serve it, and leaves automation design to solution architecture."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-02"
     completeness:
       - id: "G18"
         check: "source-traced"
@@ -1125,6 +1178,21 @@ phases:
         verified_via: "house-rule"
         verified_by: "Chief Architect / project owner"
         verified_on: "2026-12-01"
+      - id: "G25"
+        check: "interface-owned"
+        kind: "related"
+        subject: ["Application Interface"]
+        direction: "in"
+        relationship: "composition"
+        other: ["Application Component"]
+        min: 1
+        max: 1
+        rule: "Every Application Interface is composed by exactly one Application Component (R45): the application that offers that channel."
+        status: "house-rule"
+        rationale: "Ties every channel to the one application that offers it, so no interface floats free of the portfolio."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-02"
 
 # Generated views: configuration for `aea_model.py render`, kept apart from the rules above (no
 # ids, no status). Each is written to views/<file> only when the model holds an element of a

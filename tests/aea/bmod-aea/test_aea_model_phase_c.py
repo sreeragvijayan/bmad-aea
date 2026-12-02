@@ -33,10 +33,10 @@ def phase_c_model():
     model["application"] = {
         "layer": "application",
         "elements": [
-            {"id": "app-portal", "type": "Logical Application Component", "name": "Onboarding Portal", "source": "inventory 1"},
-            {"id": "app-kyc", "type": "Logical Application Component", "name": "KYC Engine", "source": "inventory 2"},
-            {"id": "asvc-intake", "type": "Information System Service", "name": "Application Intake", "source": "inventory 1"},
-            {"id": "data-customer", "type": "Data Entity", "name": "Customer", "source": "inventory 3"},
+            {"id": "app-portal", "type": "Logical Application Component", "name": "Onboarding Portal", "source": "Information Systems Architecture, Inventory, AP1"},
+            {"id": "app-kyc", "type": "Logical Application Component", "name": "KYC Engine", "source": "Information Systems Architecture, Inventory, AP2"},
+            {"id": "asvc-intake", "type": "Information System Service", "name": "Application Intake", "source": "Information Systems Architecture, Inventory, AP1"},
+            {"id": "data-customer", "type": "Data Entity", "name": "Customer", "source": "Information Systems Architecture, Inventory, AP3"},
         ],
         "relationships": [
             {"source": "app-portal", "type": "realization", "target": "asvc-intake"},
@@ -141,7 +141,7 @@ class PhaseCTest(unittest.TestCase):
 
     def test_eliminated_application_needs_nothing(self):
         model = phase_c_model()
-        model["application"]["elements"].append({"id": "app-legacy", "type": "Physical Application Component", "name": "Legacy CRM", "source": "inventory 4", "gap": "eliminated"})
+        model["application"]["elements"].append({"id": "app-legacy", "type": "Physical Application Component", "name": "Legacy CRM", "source": "Information Systems Architecture, Inventory, AP4", "gap": "eliminated"})
         self.write(model)
         code, result = self.check("c")
         self.assertEqual(code, 0, result["findings"])
@@ -149,8 +149,8 @@ class PhaseCTest(unittest.TestCase):
     def test_application_process_sequencing_forbidden_in_phase_c(self):
         model = phase_c_model()
         model["application"]["elements"] += [
-            {"id": "aproc-a", "type": "Application Process", "name": "Capture", "source": "inventory 5"},
-            {"id": "aproc-b", "type": "Application Process", "name": "Score", "source": "inventory 5"},
+            {"id": "aproc-a", "type": "Application Process", "name": "Capture", "source": "Information Systems Architecture, Inventory, AP5"},
+            {"id": "aproc-b", "type": "Application Process", "name": "Score", "source": "Information Systems Architecture, Inventory, AP5"},
         ]
         model["application"]["relationships"].append({"source": "aproc-a", "type": "triggering", "target": "aproc-b"})
         self.write(model)
@@ -170,7 +170,7 @@ class PhaseCTest(unittest.TestCase):
 
     def test_function_and_process_may_access_data(self):
         model = phase_c_model()
-        model["application"]["elements"].append({"id": "afn-score", "type": "Application Function", "name": "Risk Scoring", "source": "inventory 6"})
+        model["application"]["elements"].append({"id": "afn-score", "type": "Application Function", "name": "Risk Scoring", "source": "Information Systems Architecture, Inventory, AP6"})
         model["application"]["relationships"].append({"source": "afn-score", "type": "access", "target": "data-customer", "access": "readwrite"})
         self.write(model)
         _, result = self.check("c")
@@ -274,8 +274,8 @@ class PhaseCTest(unittest.TestCase):
 
     def test_diff_phase_c_allows_application_and_new_requirements(self):
         def change(model):
-            model["application"]["elements"].append({"id": "app-crm", "type": "Logical Application Component", "name": "CRM", "source": "inventory 7"})
-            model["motivation"]["elements"].append({"id": "req-audit", "type": "Requirement", "name": "Audit every KYC decision", "source": "inventory 8"})
+            model["application"]["elements"].append({"id": "app-crm", "type": "Logical Application Component", "name": "CRM", "source": "Information Systems Architecture, Inventory, AP7"})
+            model["motivation"]["elements"].append({"id": "req-audit", "type": "Requirement", "name": "Audit every KYC decision", "source": "Information Systems Architecture, Inventory, AP8"})
         result = self.diff_after(change)
         self.assertEqual(sorted(e["id"] for e in result["added"]), ["app-crm", "req-audit"])
         self.assertEqual(result["added_outside_phase"], [])
@@ -308,6 +308,64 @@ class PhaseCTest(unittest.TestCase):
         snap.write_text(json.dumps(state), encoding="utf-8")
         _, result = self.run_cli("diff", "--repository", str(self.repo), "--since", str(snap), "--phase", "c")
         self.assertEqual(result["changed"], [])
+
+    def test_diff_phase_c_tracks_relationships(self):
+        def change(model):
+            model["business"]["relationships"].append({"source": "ou-ops", "type": "association", "target": "app-portal", "label": "owns"})  # allowed append
+            model["business"]["relationships"].append({"source": "ou-ops", "type": "association", "target": "cap-kyc"})  # not an `owns` link
+            model["business"]["relationships"] = [r for r in model["business"]["relationships"] if not (r["source"] == "ou-retail" and r.get("label") == "owns" and r["target"] == "app-portal")]
+            model["application"]["relationships"].append({"source": "app-kyc", "type": "realization", "target": "asvc-intake"})
+        result = self.diff_after(change)
+        self.assertEqual(len(result["relationships_added"]), 3)
+        self.assertEqual([r["relationship"] for r in result["relationships_removed"]], ["ou-retail -[association:owns]-> app-portal"])
+        outside = {r["relationship"]: r["removed"] for r in result["relationships_outside_phase"]}
+        self.assertEqual(outside, {"ou-ops -[association]-> cap-kyc": False, "ou-retail -[association:owns]-> app-portal": True})
+
+    def test_diff_flags_removed_relationship_in_append_only_layer(self):
+        def change(model):
+            model["motivation"]["relationships"] = model["motivation"]["relationships"][1:]
+        result = self.diff_after(change)
+        self.assertEqual([r["removed"] for r in result["relationships_outside_phase"]], [True])
+
+    def test_diff_against_pre_v02_snapshot_skips_relationships(self):
+        snap = self.repo / "old.json"
+        self.run_cli("snapshot", "--repository", str(self.repo), "--out", str(snap))
+        state = json.loads(snap.read_text(encoding="utf-8"))
+        state.pop("relationships")
+        snap.write_text(json.dumps(state), encoding="utf-8")
+        _, result = self.run_cli("diff", "--repository", str(self.repo), "--since", str(snap), "--phase", "c")
+        self.assertNotIn("relationships_added", result)
+        self.assertNotIn("relationships_outside_phase", result)
+
+    def test_phase_c_source_must_cite_the_input(self):
+        model = phase_c_model()
+        model["application"]["elements"][0]["source"] = "the CIO said so"
+        model["application"]["elements"][1]["source"] = "Architecture Vision, Drivers, D1"
+        model["application"]["elements"][2]["source"] = "assumption"
+        self.write(model)
+        _, result = self.check("c")
+        self.assertEqual([f["element"] for f in self.findings(result, "source-traced")], ["app-portal"])
+
+    def test_interface_needs_one_owning_application(self):
+        model = phase_c_model()
+        model["application"]["elements"].append({"id": "aif-mobile", "type": "Application Interface", "name": "Mobile channel", "source": "assumption"})
+        self.write(model)
+        _, result = self.check("c")
+        self.assertEqual([f["element"] for f in self.findings(result, "interface-owned")], ["aif-mobile"])
+        model["application"]["relationships"].append({"source": "app-portal", "type": "composition", "target": "aif-mobile"})
+        self.write(model)
+        _, result = self.check("c")
+        self.assertEqual(self.findings(result, "interface-owned"), [])
+
+    def test_application_behaviour_may_not_realize_business_behaviour(self):
+        model = phase_c_model()
+        model["application"]["elements"].append({"id": "afn-capture", "type": "Application Function", "name": "Capture", "source": "assumption"})
+        model["application"]["relationships"].append({"source": "afn-capture", "type": "realization", "target": "proc-open-account"})
+        self.write(model)
+        _, result = self.check("c")
+        forbidden = self.findings(result, "phase-c-forbidden")
+        self.assertEqual([f["rule_id"] for f in forbidden], ["G26"])
+        self.assertIn("R34", forbidden[0]["message"])
 
 
 class RulePackV04Test(unittest.TestCase):
@@ -348,6 +406,21 @@ class RulePackV04Test(unittest.TestCase):
             data["views"].append(bad)
             with self.assertRaises(aea_model.InputError):
                 self.pack(data)
+
+    def test_bad_source_pattern_is_rejected(self):
+        for bad in ({"source_pattern": "(unclosed", "source_hint": "x"}, {"source_pattern": "^x$"}):
+            data = copy.deepcopy(self.data)
+            data["phases"]["c"].update(bad)
+            if "source_hint" not in bad:
+                data["phases"]["c"].pop("source_hint")
+            with self.assertRaises(aea_model.InputError):
+                self.pack(data)
+
+    def test_bad_append_relationship_is_rejected(self):
+        data = copy.deepcopy(self.data)
+        data["phases"]["c"]["append_relationships"] = [{"layer": "business"}]
+        with self.assertRaises(aea_model.InputError):
+            self.pack(data)
 
     def test_bad_generic_check_is_rejected(self):
         data = copy.deepcopy(self.data)

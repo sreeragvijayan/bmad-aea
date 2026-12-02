@@ -2,8 +2,8 @@
 # Phase A writes motivation.yaml and top-level capabilities in strategy.yaml; Phase B adds the
 # rest of strategy.yaml, business.yaml and, for Locations, other.yaml; Phase C adds
 # application.yaml (applications, their services and the Data Entities, all ArchiMate
-# Application layer) and may append Requirements and Constraints to motivation.yaml; Phase D
-# adds technology.yaml.
+# Application layer) and may append Requirements and Constraints to motivation.yaml and `owns`
+# links to business.yaml; Phase D adds technology.yaml.
 
 layer: business            # one of the rule pack's layers; must match the file name
 

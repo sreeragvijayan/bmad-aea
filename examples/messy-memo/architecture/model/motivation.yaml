@@ -186,6 +186,13 @@ elements:
     description: For Phases C and D; onboarding integrates with the core banking platform the bank has just replaced.
     source: "Architecture Vision, Constraints, C1"
 
+  # Phase C: requirements appended by the information systems architecture
+  - id: req-single-kyc-store
+    type: Requirement
+    name: Every line reads KYC evidence from one store
+    description: Retail, business banking and wealth read the same KYC evidence rather than keeping their own copies.
+    source: "Information Systems Architecture, Requirements and constraints, RQ1"
+
 relationships:
   # Drivers influence the goals they answer
   - {source: drv-applicant-abandonment, type: influence, target: goal-digital-onboarding}

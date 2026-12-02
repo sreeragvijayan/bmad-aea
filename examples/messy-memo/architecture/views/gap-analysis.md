@@ -57,6 +57,42 @@ Not assessed: Branches, Business Banking, Retail Banking, Risk, Wealth.
 
 Not assessed: Assisted Onboarding.
 
+## Logical Application Component
+
+| Baseline \ Target | Core Banking | Digital Onboarding | Identity Verification | Eliminated |
+|---|---|---|---|---|
+| Core Banking | Included |  |  |  |
+| Identity Verification |  |  | Enhanced |  |
+| New |  | New |  |  |
+
+Not assessed: Customer Relationship Management.
+
+## Physical Application Component
+
+| Baseline \ Target | IDV Product | Online Banking | Eliminated |
+|---|---|---|---|
+| IDV Product | Enhanced |  |  |
+| Online Banking |  | Enhanced |  |
+| Wealth Onboarding Tool |  |  | Eliminated |
+| New |  |  |  |
+
+## Information System Service
+
+| Baseline \ Target | Account Setup | Application Capture | Identity Check | KYC Evidence Retrieval | Eliminated |
+|---|---|---|---|---|---|
+| Account Setup | Included |  |  |  |  |
+| Identity Check |  |  | Enhanced |  |  |
+| New |  | New |  | New |  |
+
+## Data Entity
+
+| Baseline \ Target | KYC Evidence Record | Eliminated |
+|---|---|---|
+| KYC Evidence Record | Enhanced |  |
+| New |  |  |
+
+Not assessed: Account Application, Customer.
+
 ## Candidate roadmap components
 
 Every enhanced, new or eliminated element, grouped under the top-level capability it is closest to. Each group is a candidate work package; naming and sequencing them is the architect's call.
@@ -64,14 +100,19 @@ Every enhanced, new or eliminated element, grouped under the top-level capabilit
 ### Customer Identity Management `cap-customer-identity-management`
 
 - **enhanced** Business Capability Customer Identity Management `cap-customer-identity-management`: From KYC evidence held inconsistently across retail, business banking and wealth to one verified identity every line can reuse.
+- **enhanced** Physical Application Component IDV Product `app-idv-product`: Keeps all KYC evidence, not some of it.
+- **enhanced** Logical Application Component Identity Verification `app-identity-verification`: Keeps all evidence in one store and serves it to every line.
 - **enhanced** Function KYC Evidence Keeping `fn-kyc-evidence-keeping`: From inconsistent evidence across retail, business banking and wealth to one consistent record.
 - **enhanced** Value Stream Verify Identity `vs-onboard-customer-verify-identity`: Verified once and reused across retail, business banking and wealth, with consistent KYC evidence.
 
 ### Customer Onboarding `cap-customer-onboarding`
 
+- **new** Information System Service Application Capture `asvc-application-capture`
+- **new** Logical Application Component Digital Onboarding `app-digital-onboarding`
 - **new** Process Digital Self-Service Onboarding `proc-digital-self-service-onboarding`: Customers cannot do the whole thing on their phone today.
 - **enhanced** Business Capability Customer Onboarding `cap-customer-onboarding`: From mostly manual handling that takes days to end-to-end digital onboarding on the phone, with branches and brokers assisting.
 - **enhanced** Process Manual Application Handling `proc-manual-application-handling`: Fewer applications need a person; Finance's cost targets will set how many fewer.
+- **enhanced** Physical Application Component Online Banking `app-online-banking`: A full mobile onboarding journey instead of a form that drops into a queue.
 - **enhanced** Value Stream Open Account `vs-onboard-customer-open-account`: Faster than today's wait of days; target time not yet set (O1.2).
 - **enhanced** Value Stream Start Application `vs-onboard-customer-start-application`: Applicants can start and continue end to end on their phone; branches and brokers help rather than get in the way.
 
@@ -84,4 +125,10 @@ Every enhanced, new or eliminated element, grouped under the top-level capabilit
 ### Not linked to a capability
 
 - **new** Business Service Identity Verification `bsvc-identity-verification`: No shared verification exists today; each line's evidence is inconsistent.
+- **new** Information System Service KYC Evidence Retrieval `asvc-kyc-evidence-retrieval`
+- **new** Logical Data Component KYC Evidence Store `dcmp-kyc-store`
 - **enhanced** Business Service Account Opening `bsvc-account-opening`: End to end on the phone and faster than today's wait of days.
+- **enhanced** Information System Service Identity Check `asvc-identity-check`: Done once per customer and reused by every line.
+- **enhanced** Data Entity KYC Evidence Record `data-kyc-evidence-record`: From copies scattered across the IDV product, a spreadsheet and each line to one record.
+- **eliminated** Physical Data Component Operations KYC Spreadsheet `dcmp-kyc-spreadsheet`
+- **eliminated** Physical Application Component Wealth Onboarding Tool `app-wealth-onboarding-tool`

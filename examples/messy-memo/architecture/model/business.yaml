@@ -135,6 +135,13 @@ relationships:
   - {source: bsvc-identity-verification, type: serving, target: ou-wealth}
   - {source: bsvc-identity-verification, type: serving, target: proc-digital-self-service-onboarding}
   - {source: bsvc-identity-verification, type: serving, target: proc-assisted-onboarding}
+  # Phase C: application ownership
+  - {source: ou-retail-banking, type: association, target: app-digital-onboarding, label: owns}
+  - {source: ou-retail-banking, type: association, target: app-online-banking, label: owns}
+  - {source: ou-risk, type: association, target: app-identity-verification, label: owns}
+  - {source: ou-risk, type: association, target: app-idv-product, label: owns}
+  - {source: ou-operations, type: association, target: app-core-banking, label: owns}
+  - {source: ou-wealth, type: association, target: app-wealth-onboarding-tool, label: owns}
 
 open_questions:
   - about: ou-retail-banking
