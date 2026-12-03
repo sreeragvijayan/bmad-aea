@@ -14,7 +14,6 @@
   {"query": "Write a business case for entering SME lending", "should_trigger": false},
   {"query": "document the business requirements for the new onboarding app", "should_trigger": false},
   {"query": "model the account opening process in BPMN with all the swimlanes", "should_trigger": false},
-  {"query": "Do the Phase C application architecture for onboarding", "should_trigger": false},
   {"query": "run a gap analysis of our test coverage against the requirements", "should_trigger": false},
   {"query": "export this diagram as a PNG for the slide deck", "should_trigger": false},
   {"query": "Create a PRD for the digital onboarding product", "should_trigger": false},

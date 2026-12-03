@@ -1,3 +1,6 @@
+# Scratch files (Archi smoke-test models and the like)
+tmp/
+
 # Eval runs and test caches
 .eval-results/
 .pytest_cache/

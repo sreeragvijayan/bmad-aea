@@ -38,8 +38,17 @@
 # (Phase C may add only `owns` associations to business.yaml) are configuration, not rules.
 # The top-level `views` section is configuration for `render`, not rules: it has no ids or
 # status.
+# 0.5.0 (2026-12-02, Chief Architect / project owner): Phase D. E37-E42 (Device, Communication
+# Network, Path, Artifact, Technology Interface, Technology Function) adopted as house rules.
+# R53-R62 verified by practitioner review and a local Archi import of a throwaway smoke-test
+# export (labels D1-D5 and TA1-TA2 in each rationale); D4 (network and path association) needs
+# no new rule, as R01 already allows association. Technology realization of a Requirement or
+# Constraint covers only the pairs that import checked (Node, Technology Service). G30-G34
+# (Phase D checks) adopted. Phase A and Phase C `source_pattern` widened to accept
+# `Technology Architecture, <section>, <label>` for the Requirements and Constraints Phase D
+# appends; three Phase D views added.
 
-version: "0.4.0"
+version: "0.5.0"
 togaf: "10"
 archimate: "3.2"
 
@@ -301,7 +310,7 @@ elements:
     togaf: "Logical Technology Component"
     archimate: "System Software"
     layer: "technology"
-    note: "v0.1 simplified mapping; expand with Device and Communication Network in Phase D."
+    note: "v0.1 mapping kept in Phase D; a Device, Communication Network or Path is its own element type (E37-E39)."
     status: "verified"
     rationale: "Writes a Logical Technology Component as a System Software in the technology layer, so it exports to exchange-format tools unchanged."
     verified_via: "practitioner-review"
@@ -311,7 +320,7 @@ elements:
     togaf: "Physical Technology Component"
     archimate: "Node"
     layer: "technology"
-    note: "v0.1 simplified mapping; expand with Device and Communication Network in Phase D."
+    note: "v0.1 mapping kept in Phase D; a Device, Communication Network or Path is its own element type (E37-E39)."
     status: "verified"
     rationale: "Writes a Physical Technology Component as a Node in the technology layer, so it exports to exchange-format tools unchanged."
     verified_via: "practitioner-review"
@@ -383,6 +392,66 @@ elements:
     verified_via: "house-rule"
     verified_by: "Chief Architect / project owner"
     verified_on: "2026-12-01"
+  - id: "E37"
+    togaf: "Device"
+    archimate: "Device"
+    layer: "technology"
+    note: "An ArchiMate® element type with no separate TOGAF® Content Metamodel entity. The physical hardware a Node is built from (D5); name a class of device, not each serial number."
+    status: "house-rule"
+    rationale: "Writes a Device as a Device in the technology layer, so it exports to exchange-format tools unchanged."
+    verified_via: "house-rule"
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "E38"
+    togaf: "Communication Network"
+    archimate: "Communication Network"
+    layer: "technology"
+    note: "An ArchiMate® element type with no separate TOGAF® Content Metamodel entity. A named network that connects Nodes and Devices (associated through R01)."
+    status: "house-rule"
+    rationale: "Writes a Communication Network as a Communication Network in the technology layer, so it exports to exchange-format tools unchanged."
+    verified_via: "house-rule"
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "E39"
+    togaf: "Path"
+    archimate: "Path"
+    layer: "technology"
+    note: "An ArchiMate® element type with no separate TOGAF® Content Metamodel entity. A named logical link between Nodes or Devices, such as a replication or integration link (associated through R01)."
+    status: "house-rule"
+    rationale: "Writes a Path as a Path in the technology layer, so it exports to exchange-format tools unchanged."
+    verified_via: "house-rule"
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "E40"
+    togaf: "Artifact"
+    archimate: "Artifact"
+    layer: "technology"
+    note: "An ArchiMate® element type with no separate TOGAF® Content Metamodel entity. The deployable form of an application or data structure (D3); name a release unit, not each build."
+    status: "house-rule"
+    rationale: "Writes an Artifact as an Artifact in the technology layer, so it exports to exchange-format tools unchanged."
+    verified_via: "house-rule"
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "E41"
+    togaf: "Technology Interface"
+    archimate: "Technology Interface"
+    layer: "technology"
+    note: "An ArchiMate® element type with no separate TOGAF® Content Metamodel entity. Mapping only in this pack: no Technology Interface relationship has passed the Archi check yet, so only the generic rules apply."
+    status: "house-rule"
+    rationale: "Writes a Technology Interface as a Technology Interface in the technology layer, so it exports to exchange-format tools unchanged."
+    verified_via: "house-rule"
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "E42"
+    togaf: "Technology Function"
+    archimate: "Technology Function"
+    layer: "technology"
+    note: "An ArchiMate® element type with no separate TOGAF® Content Metamodel entity. What a platform does, such as workload scheduling or backup (D1, D2)."
+    status: "house-rule"
+    rationale: "Writes a Technology Function as a Technology Function in the technology layer, so it exports to exchange-format tools unchanged."
+    verified_via: "house-rule"
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
 
 # Allowed relationships. `source`/`target` are ArchiMate® element types or `any`; `type` may
 # list several relationship types. Conditions on an `any` rule: `same_type`, `source_layers`,
@@ -859,6 +928,98 @@ relationships:
     verified_via: ["practitioner-review", "archi-import"]
     verified_by: "Chief Architect / project owner"
     verified_on: "2026-12-02"
+  - id: "R53"
+    source: "Node"
+    type: "assignment"
+    target: ["Technology Function", "Artifact"]
+    status: "verified"
+    rationale: "Records what a platform runs or holds: the technology functions it performs and the artifacts deployed on it (D1a, D1b)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "R54"
+    source: "Device"
+    type: "assignment"
+    target: ["Technology Function", "Artifact"]
+    status: "verified"
+    rationale: "Records the technology functions a device performs and the artifacts installed on it (D1c, D1d)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "R55"
+    source: "System Software"
+    type: "assignment"
+    target: ["Technology Function", "Artifact"]
+    status: "verified"
+    rationale: "Records the technology functions system software performs and the artifacts it runs (D1e, D1f)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "R56"
+    source: "Technology Function"
+    type: "realization"
+    target: ["Technology Service"]
+    status: "verified"
+    rationale: "Shows which platform behaviour delivers a technology service (D2a)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "R57"
+    source: "Node"
+    type: "realization"
+    target: ["Technology Service"]
+    status: "verified"
+    rationale: "Shows which node delivers a technology service when no finer function is worth naming (D2b)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "R58"
+    source: "System Software"
+    type: "realization"
+    target: ["Technology Service"]
+    status: "verified"
+    rationale: "Shows which system software delivers a technology service (D2c)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "R59"
+    source: "Artifact"
+    type: "realization"
+    target: ["Data Object", "Application Component"]
+    status: "verified"
+    rationale: "Ties the deployable form to the application or data entity it implements, so deployment traces back to Phase C (D3a, D3b)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "R60"
+    source: "Node"
+    type: ["composition", "aggregation"]
+    target: ["Device"]
+    note: "Extends R38 from system software to devices; network and path links (D4a-D4d) need no rule of their own, as R01 allows association."
+    status: "verified"
+    rationale: "Records the devices a node is built from or bundles (D5a, D5b)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "R61"
+    source: "Node"
+    type: "realization"
+    target: ["Requirement", "Constraint"]
+    note: "Only Node and Technology Service passed the Archi check for this link; other technology elements reach a requirement through the service they realize."
+    status: "verified"
+    rationale: "Ties a platform to the requirement or constraint it satisfies, such as availability, so it can trace to a Principle (TA1)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
+  - id: "R62"
+    source: "Technology Service"
+    type: "realization"
+    target: ["Requirement", "Constraint"]
+    status: "verified"
+    rationale: "Ties a technology service to the requirement or constraint it satisfies, such as data residency (TA2)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-02"
 
 # Per ADM phase: the layers it writes (`types` narrows a layer to some TOGAF types;
 # `append_only` layers may gain elements but not change existing ones, as `diff --phase`
@@ -871,18 +1032,19 @@ relationships:
 # `kind: reaches` (each `subject` reaches an `anchors` element along the `along` steps) are
 # configured here entirely. `pending: true` makes a failure with an open question `about` the
 # element a `<check>-pending` warning. Type lists name TOGAF® entity names or ArchiMate® element types.
-# G10–G15 (Phase A) were adopted as house rules on 2026-11-30 by the Chief Architect / project owner.
+# G10–G15 (Phase A) were adopted as house rules on 2026-11-30 by the Chief Architect / project owner;
+# G30–G34 (Phase D) on 2026-12-02.
 phases:
   a:
     layers: [motivation, strategy]
     # A Requirement or Constraint a later phase appends to motivation cites that phase's document.
-    source_pattern: '^(?:Architecture Vision, [^,]+, (?:CAP|D|G|O|P|C|S)\d+(?:\.\d+)?|Information Systems Architecture, [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
-    source_hint: "the vision as `Architecture Vision, <section>, <label>` (such as `Architecture Vision, Drivers, D1`), a later phase's document for what it appended (such as `Information Systems Architecture, Requirements and constraints, RQ1`), or `assumption`"
+    source_pattern: '^(?:Architecture Vision, [^,]+, (?:CAP|D|G|O|P|C|S)\d+(?:\.\d+)?|(?:Information Systems|Technology) Architecture, [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
+    source_hint: "the vision as `Architecture Vision, <section>, <label>` (such as `Architecture Vision, Drivers, D1`), a later phase's document for what it appended (such as `Information Systems Architecture, Requirements and constraints, RQ1` or `Technology Architecture, Requirements and constraints, TR1`), or `assumption`"
     forbidden: []
     completeness:
       - id: "G10"
         check: "source-traced"
-        rule: "Every element cites the Architecture Vision section it came from, or `assumption` (as G05); a Requirement or Constraint a later phase appended cites that phase's document instead."
+        rule: "Every element cites the Architecture Vision section it came from, or `assumption` (as G05); a Requirement or Constraint a later phase appended cites that phase's document (Information Systems Architecture or Technology Architecture) instead."
         status: "house-rule"
         rationale: "Lets reviewers trace every Phase A element back to a labelled vision item."
         verified_via: "house-rule"
@@ -1021,8 +1183,9 @@ phases:
     append_only: [motivation]
     append_relationships:
       - {layer: business, type: association, label: owns}
-    source_pattern: '^(?:(?:Information Systems Architecture|Architecture Vision), [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
-    source_hint: "the input as `Information Systems Architecture, <section>, <label>` (such as `Information Systems Architecture, Logical Applications, AP2`), a vision item as `Architecture Vision, <section>, <label>`, or `assumption`"
+    # A Requirement or Constraint Phase D appends to motivation cites the Technology Architecture.
+    source_pattern: '^(?:(?:Information Systems Architecture|Technology Architecture|Architecture Vision), [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
+    source_hint: "the input as `Information Systems Architecture, <section>, <label>` (such as `Information Systems Architecture, Logical Applications, AP2`), a vision item as `Architecture Vision, <section>, <label>`, a Requirement or Constraint Phase D appended as `Technology Architecture, <section>, <label>`, or `assumption`"
     gap_types: ["Logical Application Component", "Physical Application Component", "Information System Service", "Data Entity"]
     forbidden:
       - id: "G16"
@@ -1088,7 +1251,7 @@ phases:
     completeness:
       - id: "G18"
         check: "source-traced"
-        rule: "Every element has a `source` naming where in the input it came from, or `assumption` (as G05)."
+        rule: "Every element has a `source` naming where in the input it came from, or `assumption` (as G05); a Requirement or Constraint Phase D appended cites the Technology Architecture instead."
         status: "house-rule"
         rationale: "Lets reviewers trace every Phase C element back to the input it came from."
         verified_via: "house-rule"
@@ -1194,6 +1357,79 @@ phases:
         verified_by: "Chief Architect / project owner"
         verified_on: "2026-12-02"
 
+  d:
+    layers: [technology, motivation]
+    types: {motivation: [Requirement, Constraint]}
+    append_only: [motivation]
+    # Every Phase D relationship has a technology source, so it lives in technology.yaml.
+    append_relationships: []
+    source_pattern: '^(?:(?:Technology Architecture|Information Systems Architecture|Architecture Vision), [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
+    source_hint: "the input as `Technology Architecture, <section>, <label>` (such as `Technology Architecture, Technology Services, TS1`), a Phase C item as `Information Systems Architecture, <section>, <label>`, a vision item as `Architecture Vision, <section>, <label>`, or `assumption`"
+    gap_types: ["Technology Service", "Logical Technology Component", "Physical Technology Component", "Device", "Communication Network"]
+    forbidden: []
+    completeness:
+      - id: "G30"
+        check: "source-traced"
+        rule: "Every element has a `source` naming where in the input it came from, or `assumption` (as G05)."
+        status: "house-rule"
+        rationale: "Lets reviewers trace every Phase D element back to the input it came from."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-02"
+      - id: "G31"
+        check: "question-owned"
+        rule: "Every open question names an `owner`: the role that should decide it (as G14)."
+        status: "house-rule"
+        rationale: "Makes every open decision someone's to settle."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-02"
+      - id: "G32"
+        check: "node-hosts"
+        kind: "reaches"
+        subject: ["Physical Technology Component"]
+        along:
+          - {relationship: composition, direction: out}
+          - {relationship: aggregation, direction: out}
+          - {relationship: assignment, direction: out}
+        anchors: ["System Software", "Artifact", "Technology Function"]
+        pending: true
+        rule: "No empty platforms: every Node hosts something, directly or through the devices it is built from: system software it composes or aggregates (R38), or a technology function or artifact assigned to it (R53, R54)."
+        status: "house-rule"
+        rationale: "Flags nodes that run or hold nothing, which are either missing detail or not needed."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-02"
+      - id: "G33"
+        check: "technology-service-realized"
+        kind: "related"
+        subject: ["Technology Service"]
+        direction: "in"
+        relationship: "realization"
+        other: ["Technology Function", "Node", "System Software"]
+        min: 1
+        rule: "Every Technology Service is realized by at least one Technology Function, Node or System Software (R56-R58)."
+        status: "house-rule"
+        rationale: "Makes sure every technology service the applications depend on is delivered by something in the platform."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-02"
+      - id: "G34"
+        check: "application-served"
+        kind: "related"
+        subject: ["Logical Application Component", "Physical Application Component"]
+        direction: "in"
+        relationship: "serving"
+        other: ["Technology Service"]
+        min: 1
+        pending: true
+        rule: "Every Application Component is served by at least one Technology Service (R37); none, with an open question about it, is an `application-served-pending` warning."
+        status: "house-rule"
+        rationale: "Flags applications with no recorded platform, so hosting is decided rather than assumed."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-02"
+
 # Generated views: configuration for `aea_model.py render`, kept apart from the rules above (no
 # ids, no status). Each is written to views/<file> only when the model holds an element of a
 # `rows` type. `kind: catalog` has one row per element and `columns` of {heading, field} (name,
@@ -1252,3 +1488,34 @@ views:
       - {heading: "Business information", relationship: "realization", direction: "out", other: ["Business Object"]}
       - {heading: "Accessed by", relationship: "access", direction: "in", other: ["Application Component", "Application Function", "Application Process"]}
       - {heading: "Gap", field: "gap"}
+  - file: "technology-portfolio.md"
+    title: "Technology portfolio"
+    intro: "Every Node, System Software and Device, what it hosts and the technology services it realizes."
+    kind: "catalog"
+    rows: ["Physical Technology Component", "Logical Technology Component", "Device"]
+    columns:
+      - {heading: "Platform", field: "name"}
+      - {heading: "TOGAF entity", field: "type"}
+      - {heading: "Built from", relationship: "composition", direction: "out", other: ["System Software", "Device"]}
+      - {heading: "Bundles", relationship: "aggregation", direction: "out", other: ["System Software", "Device"]}
+      - {heading: "Runs or holds", relationship: "assignment", direction: "out", other: ["Technology Function", "Artifact"]}
+      - {heading: "Realizes services", relationship: "realization", direction: "out", other: ["Technology Service"]}
+      - {heading: "Gap", field: "gap"}
+  - file: "technology-application.md"
+    title: "Technology to application matrix"
+    intro: "Which Technology Services serve which Application Components."
+    kind: "matrix"
+    rows: ["Technology Service"]
+    columns: ["Application Component"]
+    paths:
+      - [{relationship: "serving", direction: "out"}]
+  - file: "deployment.md"
+    title: "Deployment"
+    intro: "Every Artifact, the application or Data Entity it implements and the platform it is deployed on."
+    kind: "catalog"
+    rows: ["Artifact"]
+    columns:
+      - {heading: "Artifact", field: "name"}
+      - {heading: "Implements", relationship: "realization", direction: "out", other: ["Application Component", "Data Object"]}
+      - {heading: "Deployed on", relationship: "assignment", direction: "in", other: ["Node", "Device", "System Software"]}
+      - {heading: "Source", field: "source"}

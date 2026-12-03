@@ -10,7 +10,6 @@
   {"query": "design the REST API contracts for the onboarding service", "should_trigger": false},
   {"query": "write the database schema and DDL for the KYC evidence store", "should_trigger": false},
   {"query": "split the onboarding monolith into microservices", "should_trigger": false},
-  {"query": "Do the Phase D technology architecture: servers, cloud hosting and networks", "should_trigger": false},
   {"query": "build a capability map for our retail bank from this strategy deck", "should_trigger": false},
   {"query": "write an ADR for moving identity verification to a SaaS vendor", "should_trigger": false},
   {"query": "model the account opening process in BPMN with all the swimlanes", "should_trigger": false},

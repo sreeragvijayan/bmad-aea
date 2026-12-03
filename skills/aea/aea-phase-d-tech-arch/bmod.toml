@@ -1,0 +1,15 @@
+[skill]
+bmod = "bmod-aea"
+source = "github:sreeragvijayan/bmad-aea/skills/aea"
+
+# bmad-facilitate coaches the Technology Architecture document; the checker and rule pack it
+# runs ship with the module record into _bmad/aea/scripts.
+required_skills = [{ skill = "bmad-facilitate", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+recommended_skills = [{ skill = "bmad-ingest", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+
+[skill.help]
+phase = "plan"
+when = "An information systems architecture exists and the user wants the technology architecture modelled: the platforms and technology services the applications run on, system software, nodes, devices, networks and deployable artifacts, a baseline-to-target gap analysis of the technology, or the model checked against ArchiMate® rules and exported to ArchiMate® tools."
+not_when = "Server sizing, network addressing, configuration, deployment pipelines or product selection (solution and infrastructure design; Winston, bmad-agent-architect); application and data architecture (aea-phase-c-info-systems); capability maps (aea-phase-b-biz-arch)."
+after = ["aea-phase-c-info-systems"]
+writes = "{output_folder}/{active_initiative}/aea-technology-architecture-<slug>/; {architecture_repository}/model/technology.yaml, motivation.yaml (Requirements and Constraints appended); views/technology-portfolio.md, technology-application.md, deployment.md, gap-analysis.md, check-report.md; exports/archimate-model.xml"

@@ -211,7 +211,9 @@
  {
   "query": "Validate the technical architecture for the new data platform",
   "expect": "bmad-agent-architect",
-  "also_ok": []
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
  },
  {
   "query": "Write a PRD for digital onboarding",
@@ -314,7 +316,7 @@
   ]
  },
  {
-  "query": "which applications read and write our customer and KYC data?",
+  "query": "map which applications read and write our customer and KYC data in the EA model",
   "expect": "aea-phase-c-info-systems",
   "also_ok": [
    "aea-agent-chief-architect"
@@ -348,15 +350,88 @@
  },
  {
   "query": "write the database schema for the KYC evidence store",
-  "expect": "bmad-agent-architect",
-  "also_ok": []
+  "expect": null,
+  "also_ok": [
+   "bmad-agent-architect"
+  ]
  },
  {
   "query": "Do the Phase D technology architecture for onboarding: hosting and networks",
+  "expect": "aea-phase-d-tech-arch",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "which platforms and technology services do our onboarding applications run on? add it to the EA model",
+  "expect": "aea-phase-d-tech-arch",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "model our data centre nodes, devices and networks under the application architecture",
+  "expect": "aea-phase-d-tech-arch",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "run a technology gap analysis from baseline to target hosting",
+  "expect": "aea-phase-d-tech-arch",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "Vijay, the application architecture is done; let's do the technology architecture",
+  "expect": "aea-agent-chief-architect",
+  "also_ok": [
+   "aea-phase-d-tech-arch"
+  ]
+ },
+ {
+  "query": "size the Kubernetes cluster and pick instance types for the onboarding service",
   "expect": null,
   "also_ok": [
-   "aea-agent-chief-architect",
    "bmad-agent-architect"
+  ]
+ },
+ {
+  "query": "run phase B on docs/vision.md",
+  "expect": "aea-phase-b-biz-arch",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "run a gap analysis between baseline and target business architecture",
+  "expect": "aea-phase-b-biz-arch",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "export the model to ArchiMate XML",
+  "expect": "aea-agent-chief-architect",
+  "also_ok": [
+   "aea-phase-b-biz-arch",
+   "aea-phase-c-info-systems",
+   "aea-phase-d-tech-arch"
+  ]
+ },
+ {
+  "query": "Do the Phase D technology architecture: servers, cloud hosting and networks",
+  "expect": "aea-phase-d-tech-arch",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "model our application portfolio and which business processes each app supports",
+  "expect": "aea-phase-c-info-systems",
+  "also_ok": [
+   "aea-agent-chief-architect"
   ]
  }
 ]

@@ -1,0 +1,17 @@
+[
+  {"query": "Do the Phase D technology architecture for onboarding: hosting and networks", "should_trigger": true},
+  {"query": "run phase D on our application architecture, here are the infrastructure team's hosting notes", "should_trigger": true},
+  {"query": "which platforms and technology services do our onboarding applications run on? put it in the EA model", "should_trigger": true},
+  {"query": "model our data centre nodes, rack servers and networks under the application layer", "should_trigger": true},
+  {"query": "run a technology gap analysis: which platforms are new, unchanged or being retired", "should_trigger": true},
+  {"query": "map each application in the portfolio to the technology services that host it, for the ARB", "should_trigger": true},
+  {"query": "show which deployable artifacts implement which applications and where they are deployed, in the enterprise model", "should_trigger": true},
+  {"query": "check the technology layer of the enterprise model against ArchiMate rules", "should_trigger": true},
+  {"query": "size the Kubernetes cluster and pick instance types for the onboarding service", "should_trigger": false},
+  {"query": "write the Terraform for our new VPC and subnets", "should_trigger": false},
+  {"query": "set up a CI/CD pipeline that deploys the onboarding container", "should_trigger": false},
+  {"query": "write an ADR for moving identity verification to a SaaS vendor", "should_trigger": false},
+  {"query": "build a capability map for our retail bank from this strategy deck", "should_trigger": false},
+  {"query": "plan the IP addressing and firewall rules for the data centre LAN", "should_trigger": false},
+  {"query": "compare AWS and Azure pricing for hosting our onboarding app", "should_trigger": false}
+]

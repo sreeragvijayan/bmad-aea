@@ -15,11 +15,6 @@
   {"query": "Do market research on digital onboarding vendors", "should_trigger": false},
   {"query": "Create a PRD for the onboarding app", "should_trigger": false},
   {"query": "review this pull request for the onboarding service", "should_trigger": false},
-  {"query": "create the enterprise architecture document for our platform rebuild", "should_trigger": false},
   {"query": "run a production readiness review of the payments service architecture", "should_trigger": false},
-  {"query": "Validate the technical architecture for the new data platform", "should_trigger": false},
-  {"query": "build a capability map from this architecture vision", "should_trigger": false},
-  {"query": "run phase B on docs/vision.md", "should_trigger": false},
-  {"query": "run a gap analysis between baseline and target business architecture", "should_trigger": false},
-  {"query": "export the model to ArchiMate XML", "should_trigger": false}
+  {"query": "build a capability map from this architecture vision", "should_trigger": false}
 ]

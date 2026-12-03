@@ -1,5 +1,165 @@
 {
   "elements": {
+    "data-kyc-evidence-record": {
+      "name": "KYC Evidence Record",
+      "type": "Data Entity",
+      "file": "model/application.yaml",
+      "layer": "application",
+      "gap": "enhanced",
+      "digest": "01c2cc8ef67fc14f"
+    },
+    "data-customer": {
+      "name": "Customer",
+      "type": "Data Entity",
+      "file": "model/application.yaml",
+      "layer": "application",
+      "gap": null,
+      "digest": "8b798c6caad78081"
+    },
+    "data-account-application": {
+      "name": "Account Application",
+      "type": "Data Entity",
+      "file": "model/application.yaml",
+      "layer": "application",
+      "gap": null,
+      "digest": "54e9f8e8eb4a9eb8"
+    },
+    "dcmp-kyc-store": {
+      "name": "KYC Evidence Store",
+      "type": "Logical Data Component",
+      "file": "model/application.yaml",
+      "layer": "application",
+      "gap": "new",
+      "digest": "2d51dc32f110d1d3"
+    },
+    "dcmp-kyc-spreadsheet": {
+      "name": "Operations KYC Spreadsheet",
+      "type": "Physical Data Component",
+      "file": "model/application.yaml",
+      "layer": "application",
+      "gap": "eliminated",
+      "digest": "f0b9111a160cc6a4"
+    },
+    "app-digital-onboarding": {
+      "name": "Digital Onboarding",
+      "type": "Logical Application Component",
+      "file": "model/application.yaml",
+      "layer": "application",
+      "gap": "new",
+      "digest": "bd70be927e364e06"
+    },
+    "app-identity-verification": {
+      "name": "Identity Verification",
+      "type": "Logical Application Component",
+      "file": "model/application.yaml",
+      "layer": "application",
+      "gap": "enhanced",
+      "digest": "e55e558d7c20ab53"
+    },
+    "app-core-banking": {
+      "name": "Core Banking",
+      "type": "Logical Application Component",
+      "file": "model/application.yaml",
+      "layer": "application",
+      "gap": "unchanged",
+      "digest": "51e9a430635b25b5"
+    },
+    "app-crm": {
+      "name": "Customer Relationship Management",
+      "type": "Logical Application Component",
+      "file": "model/application.yaml",
+      "layer": "application",
+      "gap": null,
+      "digest": "9756a7d1a77deee3"
+    },
+    "app-idv-product": {
+      "name": "IDV Product",
+      "type": "Physical Application Component",
+      "file": "model/application.yaml",
+      "layer": "application",
+      "gap": "enhanced",
+      "digest": "8da5f951f8e19aab"
+    },
+    "app-online-banking": {
+      "name": "Online Banking",
+      "type": "Physical Application Component",
+      "file": "model/application.yaml",
+      "layer": "application",
+      "gap": "enhanced",
+      "digest": "ae9804b0cf0b8e15"
+    },
+    "app-wealth-onboarding-tool": {
+      "name": "Wealth Onboarding Tool",
+      "type": "Physical Application Component",
+      "file": "model/application.yaml",
+      "layer": "application",
+      "gap": "eliminated",
+      "digest": "fda8aff9d9058d51"
+    },
+    "asvc-application-capture": {
+      "name": "Application Capture",
+      "type": "Information System Service",
+      "file": "model/application.yaml",
+      "layer": "application",
+      "gap": "new",
+      "digest": "14e6fc24680fe1ea"
+    },
+    "asvc-identity-check": {
+      "name": "Identity Check",
+      "type": "Information System Service",
+      "file": "model/application.yaml",
+      "layer": "application",
+      "gap": "enhanced",
+      "digest": "8be6075b5f9bc470"
+    },
+    "asvc-kyc-evidence-retrieval": {
+      "name": "KYC Evidence Retrieval",
+      "type": "Information System Service",
+      "file": "model/application.yaml",
+      "layer": "application",
+      "gap": "new",
+      "digest": "8c013294b4509db7"
+    },
+    "asvc-account-setup": {
+      "name": "Account Setup",
+      "type": "Information System Service",
+      "file": "model/application.yaml",
+      "layer": "application",
+      "gap": "unchanged",
+      "digest": "6ccd4aba20128353"
+    },
+    "afn-evidence-management": {
+      "name": "Evidence Management",
+      "type": "Application Function",
+      "file": "model/application.yaml",
+      "layer": "application",
+      "gap": null,
+      "digest": "085029a7bb64a39f"
+    },
+    "aproc-application-capture": {
+      "name": "Application Capture",
+      "type": "Application Process",
+      "file": "model/application.yaml",
+      "layer": "application",
+      "gap": null,
+      "digest": "a4a3713f69e96481"
+    },
+    "aif-mobile-channel": {
+      "name": "Mobile Channel",
+      "type": "Application Interface",
+      "file": "model/application.yaml",
+      "layer": "application",
+      "gap": null,
+      "digest": "828be87f352f1038"
+    },
+    "aif-branch-workstation": {
+      "name": "Branch Workstation",
+      "type": "Application Interface",
+      "file": "model/application.yaml",
+      "layer": "application",
+      "gap": null,
+      "digest": "08e108402e3cb3ae"
+    },
     "ou-retail-banking": {
       "name": "Retail Banking",
       "type": "Organization Unit",
@@ -400,6 +560,14 @@
       "gap": null,
       "digest": "366f02672b255500"
     },
+    "req-single-kyc-store": {
+      "name": "Every line reads KYC evidence from one store",
+      "type": "Requirement",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "805ddf5683892713"
+    },
     "cap-customer-onboarding": {
       "name": "Customer Onboarding",
       "type": "Business Capability",
@@ -458,6 +626,26 @@
     }
   },
   "open_questions": [
+    {
+      "about": "data-customer",
+      "question": "Is core banking or CRM the master for customer data, and which Phase B business information does the Customer entity hold?",
+      "owner": "CIO"
+    },
+    {
+      "about": "data-account-application",
+      "question": "Phase B has no business information for the account application; should it add one?",
+      "owner": "Head of Architecture"
+    },
+    {
+      "about": "app-crm",
+      "question": "Who owns CRM, and which onboarding capability, if any, does it support?",
+      "owner": "CIO"
+    },
+    {
+      "about": "model",
+      "question": "Do brokers get their own channel into Digital Onboarding, or keep emailing documents?",
+      "owner": "Head of Retail Banking"
+    },
     {
       "about": "ou-retail-banking",
       "question": "How does Retail Banking onboard and keep KYC evidence today, and does its role in onboarding change?",
@@ -602,6 +790,278 @@
       "label": null,
       "access": null,
       "layer": "business"
+    },
+    {
+      "source": "afn-evidence-management",
+      "type": "access",
+      "target": "data-kyc-evidence-record",
+      "label": null,
+      "access": "read",
+      "layer": "application"
+    },
+    {
+      "source": "afn-evidence-management",
+      "type": "realization",
+      "target": "asvc-kyc-evidence-retrieval",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "aif-branch-workstation",
+      "type": "assignment",
+      "target": "asvc-application-capture",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "aif-mobile-channel",
+      "type": "assignment",
+      "target": "asvc-application-capture",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "app-core-banking",
+      "type": "access",
+      "target": "data-account-application",
+      "label": null,
+      "access": "read",
+      "layer": "application"
+    },
+    {
+      "source": "app-core-banking",
+      "type": "access",
+      "target": "data-customer",
+      "label": null,
+      "access": "write",
+      "layer": "application"
+    },
+    {
+      "source": "app-core-banking",
+      "type": "realization",
+      "target": "asvc-account-setup",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "app-core-banking",
+      "type": "realization",
+      "target": "con-no-core-banking-replacement",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "app-crm",
+      "type": "access",
+      "target": "data-customer",
+      "label": null,
+      "access": "read",
+      "layer": "application"
+    },
+    {
+      "source": "app-digital-onboarding",
+      "type": "assignment",
+      "target": "aproc-application-capture",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "app-digital-onboarding",
+      "type": "composition",
+      "target": "aif-branch-workstation",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "app-digital-onboarding",
+      "type": "flow",
+      "target": "app-core-banking",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "app-digital-onboarding",
+      "type": "flow",
+      "target": "app-identity-verification",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "app-digital-onboarding",
+      "type": "realization",
+      "target": "cap-customer-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "app-identity-verification",
+      "type": "access",
+      "target": "data-kyc-evidence-record",
+      "label": null,
+      "access": "readwrite",
+      "layer": "application"
+    },
+    {
+      "source": "app-identity-verification",
+      "type": "assignment",
+      "target": "afn-evidence-management",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "app-identity-verification",
+      "type": "realization",
+      "target": "asvc-identity-check",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "app-identity-verification",
+      "type": "realization",
+      "target": "cap-customer-identity-management",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "app-identity-verification",
+      "type": "realization",
+      "target": "cap-identity-verification",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "app-identity-verification",
+      "type": "realization",
+      "target": "req-single-kyc-store",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "app-idv-product",
+      "type": "realization",
+      "target": "app-identity-verification",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "app-online-banking",
+      "type": "composition",
+      "target": "aif-mobile-channel",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "app-online-banking",
+      "type": "realization",
+      "target": "app-digital-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "aproc-application-capture",
+      "type": "access",
+      "target": "data-account-application",
+      "label": null,
+      "access": "write",
+      "layer": "application"
+    },
+    {
+      "source": "aproc-application-capture",
+      "type": "realization",
+      "target": "asvc-application-capture",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "asvc-account-setup",
+      "type": "serving",
+      "target": "proc-assisted-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "asvc-account-setup",
+      "type": "serving",
+      "target": "proc-digital-self-service-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "asvc-account-setup",
+      "type": "serving",
+      "target": "proc-manual-application-handling",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "asvc-application-capture",
+      "type": "serving",
+      "target": "proc-assisted-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "asvc-application-capture",
+      "type": "serving",
+      "target": "proc-digital-self-service-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "asvc-identity-check",
+      "type": "serving",
+      "target": "app-digital-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "asvc-identity-check",
+      "type": "serving",
+      "target": "fn-identity-checking",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "asvc-identity-check",
+      "type": "serving",
+      "target": "proc-digital-self-service-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "asvc-kyc-evidence-retrieval",
+      "type": "serving",
+      "target": "fn-kyc-evidence-keeping",
+      "label": null,
+      "access": null,
+      "layer": "application"
     },
     {
       "source": "bsvc-account-opening",
@@ -780,6 +1240,38 @@
       "layer": "motivation"
     },
     {
+      "source": "data-kyc-evidence-record",
+      "type": "realization",
+      "target": "info-kyc-evidence",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "data-kyc-evidence-record",
+      "type": "realization",
+      "target": "req-one-reusable-kyc-record",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "dcmp-kyc-spreadsheet",
+      "type": "specialization",
+      "target": "dcmp-kyc-store",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
+      "source": "dcmp-kyc-store",
+      "type": "aggregation",
+      "target": "data-kyc-evidence-record",
+      "label": null,
+      "access": null,
+      "layer": "application"
+    },
+    {
       "source": "drv-applicant-abandonment",
       "type": "influence",
       "target": "goal-best-bank-to-join",
@@ -956,10 +1448,58 @@
       "layer": "business"
     },
     {
+      "source": "ou-operations",
+      "type": "association",
+      "target": "app-core-banking",
+      "label": "owns",
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "ou-retail-banking",
+      "type": "association",
+      "target": "app-digital-onboarding",
+      "label": "owns",
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "ou-retail-banking",
+      "type": "association",
+      "target": "app-online-banking",
+      "label": "owns",
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "ou-risk",
+      "type": "association",
+      "target": "app-identity-verification",
+      "label": "owns",
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "ou-risk",
+      "type": "association",
+      "target": "app-idv-product",
+      "label": "owns",
+      "access": null,
+      "layer": "business"
+    },
+    {
       "source": "ou-risk",
       "type": "association",
       "target": "fn-identity-checking",
       "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "ou-wealth",
+      "type": "association",
+      "target": "app-wealth-onboarding-tool",
+      "label": "owns",
       "access": null,
       "layer": "business"
     },

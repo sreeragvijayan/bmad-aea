@@ -1,0 +1,134 @@
+layer: technology
+
+elements:
+  # Technology services
+  - id: tsvc-application-hosting
+    type: Technology Service
+    name: Application Hosting
+    description: Runs the bank's in-house applications in containers.
+    source: "Technology Architecture, Technology services, TS1"
+    gap: new
+  - id: tsvc-relational-data
+    type: Technology Service
+    name: Relational Data Service
+    description: Keeps structured data, such as the KYC evidence, on bank-controlled hosting.
+    source: "Technology Architecture, Technology services, TS2"
+    gap: new
+  - id: tsvc-core-banking-hosting
+    type: Technology Service
+    name: Core Banking Hosting
+    description: Runs the core banking platform as it runs today.
+    source: "Technology Architecture, Technology services, TS3"
+    gap: unchanged
+
+  # Logical technology components
+  - id: sys-container-runtime
+    type: Logical Technology Component
+    name: Container Runtime
+    source: "Technology Architecture, Logical technology components, LT1"
+    gap: new
+  - id: sys-relational-database
+    type: Logical Technology Component
+    name: Relational Database Engine
+    source: "Technology Architecture, Logical technology components, LT2"
+  - id: sys-core-banking-platform
+    type: Logical Technology Component
+    name: Core Banking Platform Software
+    source: "Technology Architecture, Logical technology components, LT3"
+    gap: unchanged
+
+  # Physical technology components
+  - id: node-onboarding-platform
+    type: Physical Technology Component
+    name: Onboarding Platform
+    description: The container platform in the bank's data centre that hosts onboarding and the KYC evidence database.
+    source: "Technology Architecture, Physical technology components, PT1"
+    gap: new
+  - id: node-core-banking-host
+    type: Physical Technology Component
+    name: Core Banking Host
+    source: "Technology Architecture, Physical technology components, PT2"
+    gap: unchanged
+
+  # Devices
+  - id: dev-rack-server
+    type: Device
+    name: Rack Server
+    description: The pair of servers the onboarding platform is built from.
+    source: "Technology Architecture, Devices, DV1"
+    gap: new
+
+  # Technology functions
+  - id: tfn-workload-scheduling
+    type: Technology Function
+    name: Workload Scheduling
+    description: Places and restarts containers on the onboarding platform.
+    source: "Technology Architecture, Technology functions, TF1"
+
+  # Artifacts
+  - id: art-digital-onboarding-image
+    type: Artifact
+    name: Digital Onboarding Image
+    source: "Technology Architecture, Artifacts, AR1"
+  - id: art-kyc-evidence-schema
+    type: Artifact
+    name: KYC Evidence Schema
+    source: "Technology Architecture, Artifacts, AR2"
+
+  # Networks
+  - id: net-data-centre-lan
+    type: Communication Network
+    name: Data Centre LAN
+    source: "Technology Architecture, Networks, NW1"
+    gap: unchanged
+  - id: path-core-banking-link
+    type: Path
+    name: Core Banking Link
+    description: The dedicated link from the onboarding platform to core banking.
+    source: "Technology Architecture, Networks, NW2"
+
+relationships:
+  # Technology services serve the Phase C applications (R37)
+  - {source: tsvc-application-hosting, type: serving, target: app-digital-onboarding}
+  - {source: tsvc-application-hosting, type: serving, target: app-identity-verification}
+  - {source: tsvc-application-hosting, type: serving, target: app-online-banking}
+  - {source: tsvc-relational-data, type: serving, target: app-digital-onboarding}
+  - {source: tsvc-relational-data, type: serving, target: app-identity-verification}
+  - {source: tsvc-core-banking-hosting, type: serving, target: app-core-banking}
+  # Nodes host system software and are built from devices (R38, R60)
+  - {source: node-onboarding-platform, type: composition, target: sys-container-runtime}
+  - {source: node-onboarding-platform, type: aggregation, target: sys-relational-database}
+  - {source: node-onboarding-platform, type: composition, target: dev-rack-server}
+  - {source: node-core-banking-host, type: composition, target: sys-core-banking-platform}
+  # Functions and artifacts assigned to the platforms that run or hold them (R53, R55)
+  - {source: node-onboarding-platform, type: assignment, target: tfn-workload-scheduling}
+  - {source: node-onboarding-platform, type: assignment, target: art-digital-onboarding-image}
+  - {source: sys-relational-database, type: assignment, target: art-kyc-evidence-schema}
+  # What delivers each technology service (R56-R58)
+  - {source: tfn-workload-scheduling, type: realization, target: tsvc-application-hosting}
+  - {source: sys-relational-database, type: realization, target: tsvc-relational-data}
+  - {source: node-core-banking-host, type: realization, target: tsvc-core-banking-hosting}
+  # Artifacts are the deployable form of Phase C applications and data (R59)
+  - {source: art-digital-onboarding-image, type: realization, target: app-digital-onboarding}
+  - {source: art-kyc-evidence-schema, type: realization, target: data-kyc-evidence-record}
+  # Networks and paths connect the platforms (R01)
+  - {source: net-data-centre-lan, type: association, target: node-onboarding-platform}
+  - {source: net-data-centre-lan, type: association, target: node-core-banking-host}
+  - {source: path-core-banking-link, type: association, target: node-onboarding-platform}
+  - {source: path-core-banking-link, type: association, target: node-core-banking-host}
+  # Requirements and constraints the platform meets (R61, R62)
+  - {source: node-onboarding-platform, type: realization, target: req-tr-survive-server-loss}
+  - {source: node-core-banking-host, type: realization, target: req-work-with-current-core-banking}
+  - {source: tsvc-relational-data, type: realization, target: con-tc-kyc-evidence-bank-hosted}
+  - {source: tsvc-relational-data, type: realization, target: req-single-kyc-store}
+
+open_questions:
+  - about: app-idv-product
+    question: Is the IDV product hosted by the vendor, and does that keep the KYC evidence it holds on bank-controlled hosting?
+    owner: Risk
+  - about: app-crm
+    question: Where is CRM hosted, and who runs it?
+    owner: CIO
+  - about: sys-relational-database
+    question: Which relational database engine, and is it already licensed?
+    owner: Head of Infrastructure

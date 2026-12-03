@@ -93,6 +93,42 @@ Not assessed: Customer Relationship Management.
 
 Not assessed: Account Application, Customer.
 
+## Technology Service
+
+| Baseline \ Target | Application Hosting | Core Banking Hosting | Relational Data Service | Eliminated |
+|---|---|---|---|---|
+| Core Banking Hosting |  | Included |  |  |
+| New | New |  | New |  |
+
+## Logical Technology Component
+
+| Baseline \ Target | Container Runtime | Core Banking Platform Software | Eliminated |
+|---|---|---|---|
+| Core Banking Platform Software |  | Included |  |
+| New | New |  |  |
+
+Not assessed: Relational Database Engine.
+
+## Physical Technology Component
+
+| Baseline \ Target | Core Banking Host | Onboarding Platform | Eliminated |
+|---|---|---|---|
+| Core Banking Host | Included |  |  |
+| New |  | New |  |
+
+## Device
+
+| Baseline \ Target | Rack Server | Eliminated |
+|---|---|---|
+| New | New |  |
+
+## Communication Network
+
+| Baseline \ Target | Data Centre LAN | Eliminated |
+|---|---|---|
+| Data Centre LAN | Included |  |
+| New |  |  |
+
 ## Candidate roadmap components
 
 Every enhanced, new or eliminated element, grouped under the top-level capability it is closest to. Each group is a candidate work package; naming and sequencing them is the architect's call.
@@ -108,8 +144,11 @@ Every enhanced, new or eliminated element, grouped under the top-level capabilit
 ### Customer Onboarding `cap-customer-onboarding`
 
 - **new** Information System Service Application Capture `asvc-application-capture`
+- **new** Logical Technology Component Container Runtime `sys-container-runtime`
 - **new** Logical Application Component Digital Onboarding `app-digital-onboarding`
 - **new** Process Digital Self-Service Onboarding `proc-digital-self-service-onboarding`: Customers cannot do the whole thing on their phone today.
+- **new** Physical Technology Component Onboarding Platform `node-onboarding-platform`
+- **new** Device Rack Server `dev-rack-server`
 - **enhanced** Business Capability Customer Onboarding `cap-customer-onboarding`: From mostly manual handling that takes days to end-to-end digital onboarding on the phone, with branches and brokers assisting.
 - **enhanced** Process Manual Application Handling `proc-manual-application-handling`: Fewer applications need a person; Finance's cost targets will set how many fewer.
 - **enhanced** Physical Application Component Online Banking `app-online-banking`: A full mobile onboarding journey instead of a form that drops into a queue.
@@ -124,9 +163,11 @@ Every enhanced, new or eliminated element, grouped under the top-level capabilit
 
 ### Not linked to a capability
 
+- **new** Technology Service Application Hosting `tsvc-application-hosting`
 - **new** Business Service Identity Verification `bsvc-identity-verification`: No shared verification exists today; each line's evidence is inconsistent.
 - **new** Information System Service KYC Evidence Retrieval `asvc-kyc-evidence-retrieval`
 - **new** Logical Data Component KYC Evidence Store `dcmp-kyc-store`
+- **new** Technology Service Relational Data Service `tsvc-relational-data`
 - **enhanced** Business Service Account Opening `bsvc-account-opening`: End to end on the phone and faster than today's wait of days.
 - **enhanced** Information System Service Identity Check `asvc-identity-check`: Done once per customer and reused by every line.
 - **enhanced** Data Entity KYC Evidence Record `data-kyc-evidence-record`: From copies scattered across the IDV product, a spreadsheet and each line to one record.

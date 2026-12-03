@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.0 - 2026-12-02
+
+Phase D: Technology Architecture.
+
+- **New skill `aea-phase-d-tech-arch`.** Coaches a Technology Architecture document (new template `aea-technology-architecture`) through `bmad-facilitate`, then models technology services, system software, nodes, devices, technology functions, artifacts, networks and paths in `technology.yaml`, and appends Requirements and Constraints to `motivation.yaml`. Gated on Phase C's model; sizing, configuration and product selection go to Winston.
+- Vijay: new `TA` menu item; `{phase}` is `d` once `technology.yaml` exists; `GA` runs the Phase D gap analysis; `RC` and `EX` offer `TA`.
+- Rule pack 0.5.0 (137 rules: 90 verified, 47 house rules, 0 unverified). E37-E42 map Device, Communication Network, Path, Artifact, Technology Interface and Technology Function (house rules). R53-R62 (technology assignment, service realization, artifact realization of applications and data, node composition and aggregation of devices, and Node and Technology Service realizing Requirement and Constraint) were signed off by practitioner review and a local Archi import (D1-D5, TA1-TA2); network and path links need no new rule, as R01 allows association. G30-G34: Phase D source tracing, question ownership, every Node hosts something, every Technology Service realized, every Application Component served.
+- `phases.d`: Technology layer plus append-only Requirements and Constraints; no relationships outside its layers. Phase A's and Phase C's `source_pattern` and `source_hint` (and G10, G18) accept `Technology Architecture, <section>, <label>`, so `check --phase a` and `--phase c` stay clean once Phase D appends.
+- Three views: `technology-portfolio.md`, `technology-application.md`, `deployment.md`.
+- **Example** `examples/messy-memo/` extended through Phase D from the Head of Infrastructure's notes; its snapshot now records the model before Phase D.
+- No checker logic changed: Phase D is rule-pack data. Module version 0.3.0; routing knows Phase D.
+- Routing evals (bmad-eval, Sonnet, 3 runs per query): routing matrix 74/74 and the five trigger files 89/89 pass. Cross-skill near misses moved from the trigger files, where each skill runs alone and the nearest one always fires, into the routing matrix, where every skill is present. Vijay's skill now states that a single system's or platform's technical architecture is Winston's.
+
 ## 0.2.0 - 2026-12-02
 
 Phase C: Information Systems Architecture, data and application together.
