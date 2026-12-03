@@ -10,7 +10,6 @@
   {"query": "size the Kubernetes cluster and pick instance types for the onboarding service", "should_trigger": false},
   {"query": "write the Terraform for our new VPC and subnets", "should_trigger": false},
   {"query": "set up a CI/CD pipeline that deploys the onboarding container", "should_trigger": false},
-  {"query": "model our application portfolio and which business processes each app supports", "should_trigger": false},
   {"query": "write an ADR for moving identity verification to a SaaS vendor", "should_trigger": false},
   {"query": "build a capability map for our retail bank from this strategy deck", "should_trigger": false},
   {"query": "plan the IP addressing and firewall rules for the data centre LAN", "should_trigger": false},

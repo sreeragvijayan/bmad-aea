@@ -11,6 +11,7 @@ Phase D: Technology Architecture.
 - Three views: `technology-portfolio.md`, `technology-application.md`, `deployment.md`.
 - **Example** `examples/messy-memo/` extended through Phase D from the Head of Infrastructure's notes; its snapshot now records the model before Phase D.
 - No checker logic changed: Phase D is rule-pack data. Module version 0.3.0; routing knows Phase D.
+- Routing evals (bmad-eval, Sonnet, 3 runs per query): routing matrix 74/74 and the five trigger files 89/89 pass. Cross-skill near misses moved from the trigger files, where each skill runs alone and the nearest one always fires, into the routing matrix, where every skill is present. Vijay's skill now states that a single system's or platform's technical architecture is Winston's.
 
 ## 0.2.0 - 2026-12-02
 
