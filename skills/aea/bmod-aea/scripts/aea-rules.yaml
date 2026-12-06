@@ -47,8 +47,16 @@
 # (Phase D checks) adopted. Phase A and Phase C `source_pattern` widened to accept
 # `Technology Architecture, <section>, <label>` for the Requirements and Constraints Phase D
 # appends; three Phase D views added.
+# 0.6.0 (2026-12-03, Chief Architect / project owner): Preliminary Phase, Principles only. New
+# phase `preliminary` writes Principles to motivation (optionally `principle_scope: architecture`
+# in `attributes`) and nothing else; its source pattern cites `Architecture Principles, <section>,
+# PR<n>`, a vision principle, or `assumption`. G35-G36 (Preliminary source tracing and question
+# ownership) adopted as house rules. No new element or relationship rule: Principle is E08, and
+# its links are R01-R05 and R14-R16 already. Phase A's `source_pattern` and `source_hint` (and G10)
+# accept `Architecture Principles, <section>, PR<n>`, so `check --phase a` stays clean once the
+# Preliminary Phase has written. One view added: `principles.md`. Metamodel extensions are deferred.
 
-version: "0.5.0"
+version: "0.6.0"
 togaf: "10"
 archimate: "3.2"
 
@@ -1033,18 +1041,45 @@ relationships:
 # configured here entirely. `pending: true` makes a failure with an open question `about` the
 # element a `<check>-pending` warning. Type lists name TOGAF® entity names or ArchiMate® element types.
 # G10–G15 (Phase A) were adopted as house rules on 2026-11-30 by the Chief Architect / project owner;
-# G30–G34 (Phase D) on 2026-12-02.
+# G30–G34 (Phase D) on 2026-12-02; G35–G36 (Preliminary) on 2026-12-03.
 phases:
+  preliminary:
+    # Principles only. It may refine any Principle, but the skill leaves Phase A's vision
+    # principles to Phase A; nothing else in motivation is its to touch.
+    layers: [motivation]
+    types: {motivation: [Principle]}
+    source_pattern: '^(?:Architecture Principles, [^,]+, PR\d+(?:\.\d+)?|Architecture Vision, [^,]+, P\d+(?:\.\d+)?|assumption)$'
+    source_hint: "the Architecture Principles document as `Architecture Principles, <section>, PR<n>` (such as `Architecture Principles, Data principles, PR4`), a vision principle as `Architecture Vision, Principles, P<n>`, or `assumption`"
+    gap_types: []
+    forbidden: []
+    completeness:
+      - id: "G35"
+        check: "source-traced"
+        rule: "Every Principle cites the Architecture Principles item it came from (`Architecture Principles, <section>, PR<n>`), the vision principle it restates, or `assumption`."
+        status: "house-rule"
+        rationale: "Lets reviewers trace every enterprise principle to a labelled item the governing body approved."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-03"
+      - id: "G36"
+        check: "question-owned"
+        rule: "Every open question names an `owner`: the role that should decide it."
+        status: "house-rule"
+        rationale: "Makes every open decision about the principles someone's to settle."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-03"
   a:
     layers: [motivation, strategy]
-    # A Requirement or Constraint a later phase appends to motivation cites that phase's document.
-    source_pattern: '^(?:Architecture Vision, [^,]+, (?:CAP|D|G|O|P|C|S)\d+(?:\.\d+)?|(?:Information Systems|Technology) Architecture, [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
-    source_hint: "the vision as `Architecture Vision, <section>, <label>` (such as `Architecture Vision, Drivers, D1`), a later phase's document for what it appended (such as `Information Systems Architecture, Requirements and constraints, RQ1` or `Technology Architecture, Requirements and constraints, TR1`), or `assumption`"
+    # A Requirement or Constraint a later phase appends to motivation cites that phase's document;
+    # a Principle the Preliminary Phase wrote cites the Architecture Principles document.
+    source_pattern: '^(?:Architecture Vision, [^,]+, (?:CAP|D|G|O|P|C|S)\d+(?:\.\d+)?|(?:Information Systems|Technology) Architecture, [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|Architecture Principles, [^,]+, PR\d+(?:\.\d+)?|assumption)$'
+    source_hint: "the vision as `Architecture Vision, <section>, <label>` (such as `Architecture Vision, Drivers, D1`), a later phase's document for what it appended (such as `Information Systems Architecture, Requirements and constraints, RQ1` or `Technology Architecture, Requirements and constraints, TR1`), a Principle the Preliminary Phase wrote as `Architecture Principles, <section>, PR<n>`, or `assumption`"
     forbidden: []
     completeness:
       - id: "G10"
         check: "source-traced"
-        rule: "Every element cites the Architecture Vision section it came from, or `assumption` (as G05); a Requirement or Constraint a later phase appended cites that phase's document (Information Systems Architecture or Technology Architecture) instead."
+        rule: "Every element cites the Architecture Vision section it came from, or `assumption` (as G05); a Requirement or Constraint a later phase appended cites that phase's document (Information Systems Architecture or Technology Architecture) instead, and a Principle the Preliminary Phase wrote cites Architecture Principles."
         status: "house-rule"
         rationale: "Lets reviewers trace every Phase A element back to a labelled vision item."
         verified_via: "house-rule"
@@ -1519,3 +1554,14 @@ views:
       - {heading: "Implements", relationship: "realization", direction: "out", other: ["Application Component", "Data Object"]}
       - {heading: "Deployed on", relationship: "assignment", direction: "in", other: ["Node", "Device", "System Software"]}
       - {heading: "Source", field: "source"}
+  - file: "principles.md"
+    title: "Principles"
+    intro: "Every Principle, where it came from, the goals and outcomes it protects and the requirements and constraints that serve it."
+    kind: "catalog"
+    rows: ["Principle"]
+    columns:
+      - {heading: "Principle", field: "name"}
+      - {heading: "Statement", field: "description"}
+      - {heading: "Source", field: "source"}
+      - {heading: "Protects", relationship: "realization", direction: "out", other: ["Goal", "Outcome"]}
+      - {heading: "Served by", relationship: "realization", direction: "in", other: ["Requirement", "Constraint"]}

@@ -433,5 +433,59 @@
   "also_ok": [
    "aea-agent-chief-architect"
   ]
+ },
+ {
+  "query": "Run the preliminary phase and set our enterprise architecture principles",
+  "expect": "aea-preliminary",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "Our architecture board needs an enterprise-wide principles catalogue with rationale, implications and a dispensation process",
+  "expect": "aea-preliminary",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "Our principles already sit in an IT policy document; record them as architecture principles in the EA model",
+  "expect": "aea-preliminary",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "Write the architecture vision for the onboarding initiative, including the principles that apply to this programme",
+  "expect": "aea-phase-a-vision",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "define the design principles for the onboarding microservice: statelessness, idempotency and retries",
+  "expect": "bmad-agent-architect",
+  "also_ok": []
+ },
+ {
+  "query": "write the coding standards for our TypeScript monorepo",
+  "expect": null,
+  "also_ok": [
+   "bmad-agent-architect"
+  ]
+ },
+ {
+  "query": "Vijay, can we talk about our architecture principles before we start Phase A?",
+  "expect": "aea-agent-chief-architect",
+  "also_ok": [
+   "aea-preliminary"
+  ]
+ },
+ {
+  "query": "We have no agreed architecture principles yet. Which ADM phase comes first?",
+  "expect": "aea-agent-chief-architect",
+  "also_ok": [
+   "aea-preliminary"
+  ]
  }
 ]

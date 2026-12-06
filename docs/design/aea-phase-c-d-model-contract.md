@@ -40,6 +40,7 @@ Ids stay kebab-case and unique across the repository; prefixes are convention, n
 | D | Artifact | Artifact | `art-` | E40 (house rule) |
 | D | Technology Interface | Technology Interface | `tif-` | E41 (house rule; mapping only, no relationship rule yet) |
 | D | Technology Function | Technology Function | `tfn-` | E42 (house rule) |
+| Preliminary | Principle | Principle | `pr-` | E08 (no new mapping; source `Architecture Principles, <section>, PR<n>`, checked by G35) |
 
 Rule ids are not reserved in advance: they are never reused, so each phase takes the next free number when it adds an entry.
 
@@ -90,6 +91,8 @@ The generic R01–R05 (association; same-type specialization, composition, aggre
 Communication Network or Path association with Node or Device (D4a-D4d) needs no rule of its own: R01 allows association between any two elements. Technology realization of a Requirement or Constraint is limited to the sources the import checked (Node, Technology Service); System Software or a Device reaches a requirement through the service it realizes. Technology Interface has no relationship rule yet.
 
 **Principles.** A core element that realizes a Requirement or Constraint (R50–R52) reaches a Principle through R15 and R16; influence on a Principle needs nothing new (R05). The Preliminary Phase therefore only adds Principles.
+
+**Preliminary (v0.4.0)**: built as rule-pack data, as this contract planned. `phases.preliminary` has `layers: [motivation]` and `types: {motivation: [Principle]}`, no gap types, and G35 (`source-traced`) and G36 (`question-owned`), both house rules. Its `source_pattern` accepts `Architecture Principles, <section>, PR<n>`, a vision principle (`Architecture Vision, <section>, P<n>`), or `assumption`. Phase A's pattern, hint and G10 widen the same way the Phase C and D widenings did. `principle_scope` lives in the free `attributes` map and is not exported. One view, `principles.md`.
 
 ## Checks, views and gap types
 

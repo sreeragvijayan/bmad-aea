@@ -1,0 +1,17 @@
+[
+  {"query": "Run the preliminary phase: we need our enterprise architecture principles agreed before any initiative starts", "should_trigger": true},
+  {"query": "define our architecture principles for the whole enterprise, each with its rationale and implications", "should_trigger": true},
+  {"query": "write our EA principles catalogue from these IT policies and board mandates", "should_trigger": true},
+  {"query": "set enterprise-wide data, application and technology principles that every project's architecture must follow", "should_trigger": true},
+  {"query": "The architecture board wants a principles charter: which principle wins in a conflict and who can grant a dispensation", "should_trigger": true},
+  {"query": "revise our enterprise architecture principles now that the board adopted cloud-first, and update them in the EA model", "should_trigger": true},
+  {"query": "tailor TOGAF for our organisation, starting with the architecture principles our EA practice will work by", "should_trigger": true},
+  {"query": "check the architecture principles in our enterprise model against ArchiMate and export them", "should_trigger": true},
+  {"query": "write an architecture vision for our digital onboarding transformation", "should_trigger": false},
+  {"query": "turn the CEO's memo into drivers, goals and measurable objectives for the onboarding initiative", "should_trigger": false},
+  {"query": "agree the coding conventions and clean-code rules for the onboarding service repository", "should_trigger": false},
+  {"query": "design the microservice architecture for the KYC service", "should_trigger": false},
+  {"query": "break the onboarding PRD into epics and user stories", "should_trigger": false},
+  {"query": "write a team charter with working agreements for our new delivery squad", "should_trigger": false},
+  {"query": "summarise the company values for the new-hire handbook", "should_trigger": false}
+]

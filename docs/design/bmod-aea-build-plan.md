@@ -11,7 +11,7 @@ Approved 2026-11-30.
 |---|---|---|---|---|
 | 1 | `aea-phase-b-biz-arch` | Business architecture from the vision: capabilities, value streams, ownership, rule check (Strategy, Motivation, Business layers) | plain skill, script-backed | built 2026-11-30 |
 | 2 | `aea-phase-a-vision` | Architecture Vision and Statement of Architecture Work coached through `bmad-facilitate`; seeds the model's motivation and top-level capabilities | plain skill wrapping two templates in `bmod-aea/doc-templates/` | built 2026-11-30 |
-| 3 | `aea-preliminary` | Framework tailoring, including metamodel extensions (Capability Instance, Policy, ...) | settled at its discovery | planned |
+| 3 | `aea-preliminary` | Enterprise architecture principles, recorded as Principles in the Motivation layer (v0.4.0). Framework tailoring and metamodel extensions (Capability Instance, Policy, ...) deferred | plain skill wrapping one template in `bmod-aea/doc-templates/` | built 2026-12-03 (principles only) |
 | 4 | `aea-phase-c-data-app` | Data and application architecture traced to capabilities (Application layer) | plain skill | planned |
 | 5 | `aea-phase-d-technology` | Technology architecture (Technology layer) | plain skill | planned |
 | — | `aea-agent-chief-architect` | Vijay, Chief Enterprise Architect: persona and menu over the phase skills | agent (stateless) | built 2026-11-30 |
@@ -23,7 +23,7 @@ Phase E+ (Implementation & Migration layer) out of scope for now.
 - Rule pack `aea-rules.yaml` (all five layers) and checker `aea_model.py`, shipped by Phase B into `_bmad/aea/scripts/` and reused by C and D.
 - Config question `architecture_repository`, default `{project-root}/architecture`, team.
 - Config default `rule_pack`, `{project-root}/_bmad/aea/scripts/aea-rules.yaml`, team.
-- Roster: Vijay, Chief Enterprise Architect 🏛️ (`aea-agent-chief-architect`, built 2026-11-30), in `roster.toml`. Menu today: AV (invokes `aea-phase-a-vision`), BA and GA (invoke `aea-phase-b-biz-arch`), RC, RR and EX (module scripts). Codes reserved for phases still to build: PR Preliminary, DA Phase C, TA Phase D.
+- Roster: Vijay, Chief Enterprise Architect 🏛️ (`aea-agent-chief-architect`, built 2026-11-30), in `roster.toml`. Menu today: AV (invokes `aea-phase-a-vision`), BA and GA (invoke `aea-phase-b-biz-arch`), RC, RR and EX (module scripts). Codes reserved for phases still to build: PR Preliminary, DA Phase C, TA Phase D (all three built since: DA in v0.2.0, TA in v0.3.0, PR in v0.4.0).
 - Requires `bmad` 7.1.0 and `bmad-facilitate` (Phase A templates); recommends `bmad-ingest`.
 
 ## Rests on
