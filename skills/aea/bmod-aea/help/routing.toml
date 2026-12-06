@@ -8,7 +8,7 @@ rules = [
   "Phase C (aea-phase-c-info-systems) models data and application architecture together in the Application layer: Data Entities, applications, information system services, interfaces, data access and application ownership. It may append Requirements and Constraints to the Motivation layer and `owns` links to the Business layer, and changes nothing else from Phases A and B.",
   "Phase D (aea-phase-d-tech-arch) models the technology architecture in the Technology layer: technology services, system software, nodes, devices, networks, paths and deployable artifacts, and which technology services serve which applications. It may append Requirements and Constraints to the Motivation layer, and changes nothing else from Phases A, B and C.",
   "Enterprise scope goes to Vijay (aea-agent-chief-architect): the TOGAF ADM-style phases, capabilities, value streams, the enterprise ArchiMate model and review-board readiness. Solution scope goes to Winston (bmad-agent-architect): system or software architecture, APIs, ADRs, technology choices, cutover plans and codebase readiness. 'Enterprise architecture' alone is ambiguous: ask whether the user means the TOGAF enterprise model or a system's architecture.",
-  "Phases A, B, C and D are built. Preliminary is planned and not installable yet; do not route to it.",
+  "The Preliminary Phase and Phases A, B, C and D are built. The Preliminary Phase (aea-preliminary) sets the enterprise-wide architecture principles in the Motivation layer and writes nothing else; principles for one initiative belong to its Architecture Vision (aea-phase-a-vision), and design principles for a single system to Winston (bmad-agent-architect). Metamodel extensions and Phases E to H are not built; do not route to them.",
   "Phase A (aea-phase-a-vision) frames and scopes the engagement: Architecture Vision, Statement of Architecture Work, and the model's motivation and top-level capabilities. Phase B (aea-phase-b-biz-arch) models the business architecture on that. A business case or product brief goes to Mary (bmad-agent-analyst); an enterprise architecture spine for a software platform (arch-enterprise) or solution design goes to Winston (bmad-agent-architect).",
 ]
 
@@ -16,7 +16,14 @@ rules = [
 kind = "intent"
 when = "The user wants a chief enterprise architect to lead TOGAF ADM-style work, decide which phase comes next, challenge a strategy before modelling, or judge whether the architecture is ready for the review board."
 recommend = "aea-agent-chief-architect"
-why = "Vijay steers the ADM across phases, runs the Phase A, B, C and D workflows, the rule check, review-board readiness and the ArchiMate export, and keeps open decisions explicit."
+why = "Vijay steers the ADM across phases, runs the Preliminary Phase and the Phase A, B, C and D workflows, the rule check, review-board readiness and the ArchiMate export, and keeps open decisions explicit."
+
+[[routes]]
+kind = "intent"
+when = "The user wants the enterprise's architecture principles set, revised or reviewed before or across initiatives: enterprise-wide business, data, application or technology principles with their rationale and implications, principles for how architecture work is governed, or the principles in the model checked against or exported to ArchiMate tools."
+recommend = "aea-preliminary"
+alt = ["aea-agent-chief-architect"]
+why = "It coaches the Architecture Principles through bmad-facilitate and records them as Principles in the Motivation layer of the shared model, with the rule check and the export; Vijay runs the same workflow with a persona."
 
 [[routes]]
 kind = "intent"

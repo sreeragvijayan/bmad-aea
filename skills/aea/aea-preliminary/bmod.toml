@@ -1,0 +1,13 @@
+[skill]
+bmod = "bmod-aea"
+source = "github:sreeragvijayan/bmad-aea/skills/aea"
+
+# bmad-facilitate coaches the Architecture Principles document; Phase A is the next step it names.
+required_skills = [{ skill = "bmad-facilitate", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+recommended_skills = ["aea-phase-a-vision", { skill = "bmad-ingest", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+
+[skill.help]
+phase = "plan"
+when = "The enterprise needs its architecture principles set or revised before or across initiatives: enterprise-wide principles with their rationale and implications, principles for how architecture work is done, or the principles in the model checked against ArchiMate® rules and exported to ArchiMate® tools."
+not_when = "Principles, drivers and goals for one initiative's Architecture Vision (aea-phase-a-vision); design principles or technology choices for a single system (Winston, bmad-agent-architect); capability maps (aea-phase-b-biz-arch)."
+writes = "{output_folder}/{active_initiative}/aea-architecture-principles-<slug>/; {architecture_repository}/model/motivation.yaml (Principles only); views/principles.md, check-report.md; exports/archimate-model.xml"

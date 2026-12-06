@@ -9,6 +9,7 @@
 | Member | What it does |
 | --- | --- |
 | **Vijay, Chief Enterprise Architect** (`aea-agent-chief-architect`) | Leads the phased workflow. He challenges a vague strategy before it is modeled, judges which phase comes next from the model rather than from impression, and gives an architecture review board readiness verdict. He hands solution design to BMad's System Architect. |
+| **Preliminary Phase: Architecture Principles** (`aea-preliminary`) | Coaches the enterprise's Architecture Principles through `bmad-facilitate`: each principle's statement, rationale and implications, precedence between them, and who grants dispensations. It records them as Principles in the Motivation layer (marking those that govern architecture work with `principle_scope: architecture`), each traced to a labeled item, and writes nothing else. Every initiative's vision inherits them. |
 | **Phase A: Architecture Vision** (`aea-phase-a-vision`) | Coaches the Architecture Vision and Statement of Architecture Work through `bmad-facilitate`. It turns stakeholders, drivers, goals, measurable objectives, principles, constraints, and in-scope capabilities into the model, each traced to a labeled vision item. |
 | **Phase B: Business Architecture** (`aea-phase-b-biz-arch`) | Builds on Phase A's model with no reformatting. It covers the capability map, value streams and stages, capability ownership, motivation traceability, baseline-vs.-target gap analysis, and ArchiMate® Model Exchange XML export. |
 | **Phase C: Information Systems Architecture** (`aea-phase-c-info-systems`) | Data and application architecture together, on Phase B's model. It coaches the Information Systems Architecture through `bmad-facilitate`, then models Data Entities, logical and physical applications, information system services, interfaces, data access, and application ownership in the Application layer, with an application gap analysis. API, schema, and database design go to BMad's System Architect. |
@@ -18,6 +19,7 @@
 
 | Code | Does |
 | --- | --- |
+| `PR` | Preliminary Phase architecture principles |
 | `AV` | Phase A vision and statement of work |
 | `BA` | Phase B business architecture |
 | `DA` | Phase C information systems (data and application) architecture |
@@ -27,14 +29,14 @@
 | `RR` | Review board readiness |
 | `EX` | ArchiMate® Model Exchange XML export |
 
-The Preliminary Phase (planned for v0.4.0) is not built yet. Vijay states this explicitly and offers to record the request as an open question in the model.
+Phases E to H and metamodel extensions are not built yet. Vijay states this explicitly and offers to record the request as an open question in the model.
 
 ## The rule pack
 
-`skills/aea/bmod-aea/scripts/aea-rules.yaml` holds 137 independently authored modeling and governance rules:
+`skills/aea/bmod-aea/scripts/aea-rules.yaml` holds 139 independently authored modeling and governance rules:
 
 * **90 modeling rules**, practitioner-verified for consistency with standard enterprise architecture conventions and ArchiMate® 3.2 exchange interoperability; the newest application- and technology-layer rules were also verified by a local Archi import and validator run (`verified_via: [practitioner-review, archi-import]`);
-* **47 house rules**, project-specific method policies adopted and signed off explicitly;
+* **49 house rules**, project-specific method policies adopted and signed off explicitly;
 * **0 unverified rules**.
 
 Every rule has a permanent ID (`E`, `R`, or `G`), a verification status, a one-sentence `rationale` written for this project, how it was verified (`verified_via`), and a record of who verified it and when. The pack is original work: it carries no specification text and no specification section references.
@@ -53,9 +55,9 @@ The model is stored as plain YAML—one file per architecture layer—under your
 
 | Command | Does |
 | --- | --- |
-| `check --phase a\|b\|c\|d` | Runs schema, relationship, and phase completeness checks. `--report` writes Markdown. |
+| `check --phase preliminary\|a\|b\|c\|d` | Runs schema, relationship, and phase completeness checks. `--report` writes Markdown. |
 | `trace --vision <doc>` | Lines up every labeled vision item and open decision with the model. |
-| `render` | Writes the capability map, value streams, ownership, motivation trace, and gap analysis views, and for Phase C the application portfolio, services, application-to-business, application-to-data, and data trace views, and for Phase D the technology portfolio, technology-to-application, and deployment views. |
+| `render` | Writes the capability map, value streams, ownership, motivation trace, and gap analysis views, and for Phase C the application portfolio, services, application-to-business, application-to-data, and data trace views, and for Phase D the technology portfolio, technology-to-application, and deployment views, plus a principles catalog once the model holds a Principle. |
 | `export --format archimate-xml` | Writes ArchiMate® 3.x Model Exchange File Format XML, which opens in Archi and other exchange-capable modeling tools. |
 | `diff --since <snapshot> --phase` | Reports elements and relationships added, removed, renamed, retyped, or changed, plus open-question changes since a snapshot; with `--phase`, what that phase may not touch. |
 | `snapshot`, `rules`, `schema` | Supporting utilities. |
@@ -75,12 +77,13 @@ Then ask your agent to run `bmad setup aea`. It asks one question, where the arc
 ## Quick start
 
 1. **Talk to Vijay:** "talk to Vijay" or "which ADM phase is next?"
-2. **Phase A:** "write an architecture vision from docs/memo.md". The skill coaches the vision, then the statement of work, and seeds the model's motivation and strategy layers.
-3. **Phase B:** "run phase B". It builds the capability map, value streams and ownership on Phase A's model, checks it, and renders the views.
-4. **Phase C:** "run phase C" with your application inventory or landscape notes. It coaches the Information Systems Architecture and models applications, services, data and ownership on Phase B's model.
-5. **Phase D:** "run phase D" with your infrastructure or hosting notes. It coaches the Technology Architecture and models technology services, platforms, devices, networks and artifacts under Phase C's applications.
-6. **Review:** "is our architecture ready for the review board?"
-7. **Export:** "export the model to ArchiMate XML", then open `architecture/exports/archimate-model.xml` in Archi.
+2. **Preliminary (optional):** "define our architecture principles" from your existing policies or mandates. It coaches the Architecture Principles and records them in the model's motivation layer.
+3. **Phase A:** "write an architecture vision from docs/memo.md". The skill coaches the vision, then the statement of work, and seeds the model's motivation and strategy layers.
+4. **Phase B:** "run phase B". It builds the capability map, value streams and ownership on Phase A's model, checks it, and renders the views.
+5. **Phase C:** "run phase C" with your application inventory or landscape notes. It coaches the Information Systems Architecture and models applications, services, data and ownership on Phase B's model.
+6. **Phase D:** "run phase D" with your infrastructure or hosting notes. It coaches the Technology Architecture and models technology services, platforms, devices, networks and artifacts under Phase C's applications.
+7. **Review:** "is our architecture ready for the review board?"
+8. **Export:** "export the model to ArchiMate XML", then open `architecture/exports/archimate-model.xml` in Archi.
 
 ## Examples
 
@@ -89,10 +92,11 @@ Then ask your agent to run `bmad setup aea`. It asks one question, where the arc
 - `examples/messy-memo/`: an unstructured CEO memo taken through Phase A, then Phase B, then a messy CIO email taken through Phase C, then infrastructure notes taken through Phase D, with zero reformatting between them.
 - `examples/northbridge-business-architecture/`: a Phase B business architecture built from a written vision. It also serves as the checker's regression baseline.
 
-## Known limits (v0.3)
+## Known limits (v0.4)
 
 - `trace` matches open decisions to open questions by the label they mention and by count, not by question wording or owner.
-- Phases A, B, C and D are built; the Preliminary Phase is planned.
+- The Preliminary Phase and Phases A, B, C and D are built. The Preliminary Phase sets principles only: framework tailoring and metamodel extensions are deferred, and Phases E to H are not built.
+- `principle_scope` is kept in the model's `attributes` but, like other attributes, is not written to the exchange file.
 - Technology Interface has an element mapping but no relationship rule yet; only the generic rules apply to it.
 - Phase D stops at platforms and networks: sizing, addressing, configuration and deployment pipelines are out of scope.
 - Phase C stops at named interfaces: API contracts, schemas and hosting are out of scope.

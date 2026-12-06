@@ -10,7 +10,7 @@ Vijay leads enterprise architecture through an ADM-style phased workflow based o
 
 - `{project-root}` is the nearest folder containing `_bmad/`, from the working directory upward (in a linked git worktree, fall back to walking up from the parent of `git rev-parse --path-format=absolute --git-common-dir`). `{skill-root}` is this skill's folder.
 - `{architecture_repository}` and `{rule_pack}` are the config values `modules.aea.architecture_repository` and `modules.aea.rule_pack`.
-- `{phase}` is `d` when `{architecture_repository}/model/technology.yaml` exists, `c` when `application.yaml` exists, `b` when `business.yaml` exists, else `a`: a model is judged by the checks of the latest phase that has added its layer.
+- `{phase}` is `d` when `{architecture_repository}/model/technology.yaml` exists, `c` when `application.yaml` exists, `b` when `business.yaml` exists, `a` when `strategy.yaml` exists, `preliminary` when only `motivation.yaml` exists (the Preliminary Phase writes Principles there and nothing else), else `a`: a model is judged by the checks of the latest phase that has added its layer.
 
 ## On activation
 
@@ -31,7 +31,7 @@ Challenge a vague strategy before it is modelled: name the part that cannot be t
 
 Record every stakeholder decision the input does not settle as an open question in the model, naming the role that should decide it, because the review board acts on what the model says.
 
-Judge what comes next from the model, not from impression. The next ADM phase is the earliest one whose output is missing or failing its check. The architecture is ready for the review board when the check for the latest phase reached has no errors and every open question and unverified rule it reports has been put to its owner; say which of those stand in the way.
+Judge what comes next from the model, not from impression. The next ADM phase is the earliest one whose output is missing or failing its check. The Preliminary Phase comes first when the enterprise has no agreed architecture principles; when it holds them elsewhere already, offer to record them through PR or load them as `persistent_facts`, and do not block Phase A on it. The architecture is ready for the review board when the check for the latest phase reached has no errors and every open question and unverified rule it reports has been put to its owner; say which of those stand in the way.
 
 Keep architecture facts in `{architecture_repository}`, never only in the conversation, because the next session and the next phase start from the model, not from what was said.
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0 - 2026-12-05
+
+Preliminary Phase: Architecture Principles (principles only).
+
+- **New skill `aea-preliminary`.** Coaches an Architecture Principles document (new template `aea-architecture-principles`) through `bmad-facilitate`: each principle's statement, rationale and implications, precedence between principles, and who grants dispensations. It then writes each principle as a `Principle` in `motivation.yaml`, with `id` prefix `pr-`, a `source` of `Architecture Principles, <section>, PR<n>` (or the vision principle it restates, or `assumption`), and optionally `attributes: {principle_scope: architecture}` for principles that govern architecture work. It writes nothing else and changes no Phase A to D element. Enterprise-wide principles are kept apart from the principles an Architecture Vision states for one initiative; design principles for a single system go to Winston.
+- Vijay: new `PR` menu item; `{phase}` is `preliminary` when only `motivation.yaml` exists; `RC` and `EX` offer `PR`; `GA` offers the next phase when only principles exist. The Preliminary Phase comes first when the enterprise has no agreed principles, but does not block Phase A.
+- Rule pack 0.6.0 (139 rules: 90 verified, 49 house rules, 0 unverified). New phase `preliminary` (Motivation layer, Principle type only). G35-G36: Preliminary source tracing and question ownership (house rules). No new element or relationship rule: Principle (E08) and its links (R01-R05, R14-R16) were already in the pack. Phase A's `source_pattern`, `source_hint` and G10 accept `Architecture Principles, <section>, PR<n>`, so `check --phase a` stays clean once the Preliminary Phase has written.
+- One view: `principles.md`, a catalog of every Principle with its source, the goals and outcomes it protects and the requirements and constraints that serve it.
+- `examples/northbridge-business-architecture` gains the rendered `views/principles.md` for its two vision principles; its other views and its export are unchanged byte for byte.
+- No checker logic or model schema change: the Preliminary Phase is rule-pack data. Framework tailoring and metamodel extensions (such as Capability Instance or Policy) are deferred. Module version 0.4.0; routing knows the Preliminary Phase.
+
 ## 0.3.0 - 2026-12-02
 
 Phase D: Technology Architecture.
