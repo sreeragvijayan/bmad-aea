@@ -22,6 +22,7 @@ spec.loader.exec_module(aea_model)
 
 # The shipped rule pack's version and rule counts by status; every phase's tests read them from here.
 PACK_VERSION = "0.7.0"
+MODULE_VERSION = "0.5.0"
 PACK_STATUS = {"unverified": 0, "verified": 103, "house-rule": 60}
 
 

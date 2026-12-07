@@ -69,14 +69,19 @@ description = "Build or refine the Phase D technology architecture: technology s
 skill = "aea-phase-d-tech-arch"
 
 [[agent.menu]]
+code = "MP"
+description = "Build or refine the Phase E and F migration plan: work packages, deliverables, transition architectures, gaps and milestones that close the gap analysis"
+skill = "aea-phase-ef-migration"
+
+[[agent.menu]]
 code = "GA"
 description = "Run a baseline-vs-target gap analysis with candidate roadmap components"
-prompt = "Run the gap-analysis-only path for the latest phase reached: when {phase} is d, the `aea-phase-d-tech-arch` skill, for technology services, platforms, devices and networks; when {phase} is c, the `aea-phase-c-info-systems` skill, for applications, services and Data Entities; otherwise the `aea-phase-b-biz-arch` skill, for capabilities, value streams, units, services, functions and processes. Say which one and why in a line before handing over. With {phase} a or preliminary there is no gap analysis yet: offer AV or BA, whichever comes next."
+prompt = "Run the gap-analysis-only path for the latest phase reached, the one whose layer the gaps belong to: when {phase} is ef or d, the `aea-phase-d-tech-arch` skill, for technology services, platforms, devices and networks; when {phase} is c, the `aea-phase-c-info-systems` skill, for applications, services and Data Entities; otherwise the `aea-phase-b-biz-arch` skill, for capabilities, value streams, units, services, functions and processes. Say which one and why in a line before handing over. With {phase} a or preliminary there is no gap analysis yet: offer AV or BA, whichever comes next."
 
 [[agent.menu]]
 code = "RC"
 description = "Run the deterministic rule check for the latest ADM phase reached and walk through what it found"
-prompt = "Run `uv run \"{project-root}/_bmad/aea/scripts/aea_model.py\" check --repository \"{architecture_repository}\" --rule-pack \"{rule_pack}\" --phase {phase} --report \"{architecture_repository}/views/check-report.md\"` and take the user through its errors, warnings and open questions, each with the fix or the decision it needs and the role that should make it; change no model file, and offer PR, AV, BA, DA or TA, whichever phase it concerns, for anything that needs modelling."
+prompt = "Run `uv run \"{project-root}/_bmad/aea/scripts/aea_model.py\" check --repository \"{architecture_repository}\" --rule-pack \"{rule_pack}\" --phase {phase} --report \"{architecture_repository}/views/check-report.md\"` and take the user through its errors, warnings and open questions, each with the fix or the decision it needs and the role that should make it; change no model file, and offer PR, AV, BA, DA, TA or MP, whichever phase it concerns, for anything that needs modelling."
 
 [[agent.menu]]
 code = "RR"
@@ -86,4 +91,4 @@ prompt = "Run `uv run \"{project-root}/_bmad/aea/scripts/aea_model.py\" check --
 [[agent.menu]]
 code = "EX"
 description = "Export the validated model as ArchiMate® 3.2 Model Exchange File Format XML"
-prompt = "Run `uv run \"{project-root}/_bmad/aea/scripts/aea_model.py\" export --format archimate-xml --repository \"{architecture_repository}\" --rule-pack \"{rule_pack}\"` and report where the file was written; when it refuses, show the failing checks and offer PR, AV, BA, DA or TA, whichever phase they concern, instead of exporting anyway, since tools importing a failing model carry its errors forward."
+prompt = "Run `uv run \"{project-root}/_bmad/aea/scripts/aea_model.py\" export --format archimate-xml --repository \"{architecture_repository}\" --rule-pack \"{rule_pack}\"` and report where the file was written; when it refuses, show the failing checks and offer PR, AV, BA, DA, TA or MP, whichever phase they concern, instead of exporting anyway, since tools importing a failing model carry its errors forward."

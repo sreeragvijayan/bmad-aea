@@ -1,0 +1,17 @@
+[
+  {"query": "Run phases E and F on our gap analysis and build the architecture roadmap", "should_trigger": true},
+  {"query": "turn the candidate roadmap components from the gap analysis into work packages with deliverables and owners", "should_trigger": true},
+  {"query": "plan the migration from our baseline to the target architecture, with transition architectures in between", "should_trigger": true},
+  {"query": "run phase F: sequence the work packages and set the milestones for the regulator's deadline", "should_trigger": true},
+  {"query": "define the plateaus and gaps between baseline, transition and target in our ArchiMate model", "should_trigger": true},
+  {"query": "which work package delivers each new and enhanced capability? put the roadmap in the EA model", "should_trigger": true},
+  {"query": "Phase E opportunities and solutions: group our gaps into work packages and decide what to reuse, buy or build", "should_trigger": true},
+  {"query": "check the migration plan against ArchiMate and export the roadmap to Archi", "should_trigger": true},
+  {"query": "build a Gantt chart with dates, budgets and resourcing for the onboarding programme", "should_trigger": false},
+  {"query": "plan the cutover runbook for moving KYC evidence into the new store", "should_trigger": false},
+  {"query": "run a technology gap analysis from baseline to target hosting", "should_trigger": false},
+  {"query": "break the onboarding PRD into epics and sprint plans", "should_trigger": false},
+  {"query": "write a product roadmap for the mobile app's next three releases", "should_trigger": false},
+  {"query": "plan the database schema migration for the KYC service", "should_trigger": false},
+  {"query": "build a capability map from this architecture vision", "should_trigger": false}
+]

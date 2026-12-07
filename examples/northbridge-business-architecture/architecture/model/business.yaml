@@ -121,19 +121,37 @@ relationships:
 
   - {source: proc-verify-customer-identity, type: access, target: bi-verified-customer-record}
 
+  # Phases E and F: who carries out each work package
+  - source: ou-digital-channels
+    type: assignment
+    target: wp-digital-application
+  - source: ou-financial-crime-compliance
+    type: assignment
+    target: wp-consistent-due-diligence
+  - source: ou-group-operations
+    type: assignment
+    target: wp-fast-provisioning
+
 open_questions:
   - about: model
     question: The Vision names parent units "Risk" (over Financial Crime Compliance) and "Technology" (over Digital Channels); should they be modelled as Organization Units composing these?
+    owner: Chief Executive
   - about: model
     question: Should the branch, contact centre and broker channels, and the external broker, be modelled as Actors or Roles in this phase?
+    owner: Head of Retail Banking
   - about: fn-sme-relationship-management
     question: Does SME Banking's relationship management take part in Customer Acquisition (as modelled) for SME customers, or only in onboarding?
+    owner: Head of SME Banking
   # Gap assessment (baseline to target), raised in the gap-analysis refinement
   - about: ou-group-operations
     question: "Gap not assessed: Group Operations performs identity checks and part of SME onboarding today (§8). Whether its remit is unchanged or reduced depends on the open ownership questions on Identity Verification and Customer Onboarding."
+    owner: Head of Group Operations
   - about: ou-financial-crime-compliance
     question: "Gap not assessed: whether Financial Crime Compliance's remit is unchanged or enhanced depends on whether it takes ownership of Identity Verification end to end (§8)."
+    owner: Chief Risk Officer
   - about: fn-retail-acquisition
     question: "Gap not assessed for the acquisition functions (Retail Customer Acquisition, Wealth Client Acquisition, SME Relationship Management): they exist today (§8) but the Vision does not say whether they change; follows the Customer Acquisition gap question."
+    owner: Head of Retail Banking
   - about: ou-sme-banking
     question: "Confirm the gap: SME Banking, Retail Banking, Wealth Management and Digital Channels are marked unchanged as units because the Vision proposes no organisational change; confirm no change to their remit is intended (for example SME relationship managers moving to an assisting role under §3)."
+    owner: Chief Executive

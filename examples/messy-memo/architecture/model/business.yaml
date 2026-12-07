@@ -143,6 +143,18 @@ relationships:
   - {source: ou-operations, type: association, target: app-core-banking, label: owns}
   - {source: ou-wealth, type: association, target: app-wealth-onboarding-tool, label: owns}
 
+  # Phases E and F: who carries out each work package
+  - source: ou-operations
+    type: assignment
+    target: wp-kyc-evidence-store
+    basis: inferred
+  - source: ou-retail-banking
+    type: assignment
+    target: wp-digital-onboarding-journey
+  - source: ou-wealth
+    type: assignment
+    target: wp-wealth-tool-retirement
+
 open_questions:
   - about: ou-retail-banking
     question: How does Retail Banking onboard and keep KYC evidence today, and does its role in onboarding change?

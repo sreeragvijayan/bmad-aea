@@ -204,6 +204,11 @@ elements:
     name: KYC evidence stays on bank-controlled hosting
     description: No vendor cloud holds the KYC evidence; Risk's position in the infrastructure notes.
     source: "Technology Architecture, Requirements and constraints, TC1"
+  - id: con-mc-kyc-remediation-deadline
+    type: Constraint
+    name: KYC remediation complete by the end of next financial year
+    description: The regulator's deadline for consistent KYC evidence across retail, business banking and wealth.
+    source: "Migration Plan, Requirements and constraints, MC1"
 
 relationships:
   # Drivers influence the goals they answer

@@ -198,6 +198,50 @@
         </property>
       </properties>
     </element>
+    <element identifier="id-dlv-accounts-open-in-minutes" xsi:type="Deliverable">
+      <name xml:lang="en">Accounts open in minutes</name>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Deliverable</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Migration Plan, Deliverables, DL4</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-dlv-consistent-screening" xsi:type="Deliverable">
+      <name xml:lang="en">Consistent screening in place</name>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Deliverable</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Migration Plan, Deliverables, DL3</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-dlv-digital-applications-live" xsi:type="Deliverable">
+      <name xml:lang="en">Digital applications live</name>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Deliverable</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Migration Plan, Deliverables, DL2</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-dlv-verification-reused" xsi:type="Deliverable">
+      <name xml:lang="en">Verification reused across lines</name>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Deliverable</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Migration Plan, Deliverables, DL1</value>
+        </property>
+      </properties>
+    </element>
     <element identifier="id-drv-cost-to-serve" xsi:type="Driver">
       <name xml:lang="en">Cost to serve</name>
       <documentation xml:lang="en">Branch-assisted onboarding costs about 4x the digital channel, and 70% of applications still need manual review.</documentation>
@@ -285,6 +329,50 @@
         </property>
       </properties>
     </element>
+    <element identifier="id-gap-digital-application" xsi:type="Gap">
+      <name xml:lang="en">Web form and back-office queue to digital for every journey</name>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Gap</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Migration Plan, Gaps consolidated, GAP2</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-gap-due-diligence" xsi:type="Gap">
+      <name xml:lang="en">Manual, inconsistent screening to consistent due diligence</name>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Gap</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Migration Plan, Gaps consolidated, GAP3</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-gap-identity-once" xsi:type="Gap">
+      <name xml:lang="en">Identity checked per line to verified once</name>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Gap</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Migration Plan, Gaps consolidated, GAP1</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-gap-provisioning" xsi:type="Gap">
+      <name xml:lang="en">Slow provisioning to opening in minutes</name>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Gap</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Migration Plan, Gaps consolidated, GAP4</value>
+        </property>
+      </properties>
+    </element>
     <element identifier="id-goal-compliant-by-design" xsi:type="Goal">
       <name xml:lang="en">Be compliant by design</name>
       <properties>
@@ -315,6 +403,17 @@
         </property>
         <property propertyDefinitionRef="pd-source">
           <value xml:lang="en">Architecture Vision §2 G3</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-iev-kyc-reinspection" xsi:type="ImplementationEvent">
+      <name xml:lang="en">Regulator's KYC re-inspection (Q4 FY27)</name>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Implementation Event</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Migration Plan, Sequencing and milestones, IE1</value>
         </property>
       </properties>
     </element>
@@ -447,6 +546,42 @@
         </property>
         <property propertyDefinitionRef="pd-gap">
           <value xml:lang="en">unchanged</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-pl-baseline" xsi:type="Plateau">
+      <name xml:lang="en">Baseline</name>
+      <documentation xml:lang="en">Web form, back-office queue, manual identity check per line, manual sanctions screen, emailed hand-offs.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Plateau</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Migration Plan, Plateaus, PL1</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-pl-digital-compliant" xsi:type="Plateau">
+      <name xml:lang="en">Digital, compliant onboarding</name>
+      <documentation xml:lang="en">Consistent due diligence passes the re-inspection, and a standard account opens in minutes (end FY27).</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Plateau</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Migration Plan, Plateaus, PL3</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-pl-verified-once" xsi:type="Plateau">
+      <name xml:lang="en">Verified once, applied digitally</name>
+      <documentation xml:lang="en">Customers apply digitally on every journey and are verified once, reused across lines (Q2 FY27).</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Plateau</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Migration Plan, Plateaus, PL2</value>
         </property>
       </properties>
     </element>
@@ -771,6 +906,54 @@
         </property>
       </properties>
     </element>
+    <element identifier="id-wp-consistent-due-diligence" xsi:type="WorkPackage">
+      <name xml:lang="en">Consistent due diligence</name>
+      <documentation xml:lang="en">One KYC/AML screening and risk rating applied consistently and evidenced for the regulator.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Work Package</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Migration Plan, Work packages, WP3</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-wp-digital-application" xsi:type="WorkPackage">
+      <name xml:lang="en">Digital application for every journey</name>
+      <documentation xml:lang="en">Every application completable digitally, with branches, brokers and relationship managers assisting.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Work Package</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Migration Plan, Work packages, WP2</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-wp-fast-provisioning" xsi:type="WorkPackage">
+      <name xml:lang="en">Fast provisioning</name>
+      <documentation xml:lang="en">Account provisioning that supports opening in under 10 minutes without changing core banking.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Work Package</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Migration Plan, Work packages, WP4</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-wp-verify-once" xsi:type="WorkPackage">
+      <name xml:lang="en">Verify once</name>
+      <documentation xml:lang="en">One identity verification reused across retail, SME and wealth.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-togaf-entity">
+          <value xml:lang="en">Work Package</value>
+        </property>
+        <property propertyDefinitionRef="pd-source">
+          <value xml:lang="en">Migration Plan, Work packages, WP1</value>
+        </property>
+      </properties>
+    </element>
   </elements>
   <relationships>
     <relationship identifier="id-r-699e0eba0515" source="id-cap-account-provisioning" target="id-obj-fast-account-opening" xsi:type="Realization" />
@@ -802,6 +985,17 @@
     <relationship identifier="id-r-96304eab6c0a" source="id-cap-product-selection-offer" target="id-vs-onboard-customer-discover-choose" xsi:type="Serving" />
     <relationship identifier="id-r-d273f9577dc8" source="id-con-aml-ctf-act" target="id-goal-compliant-by-design" xsi:type="Realization" />
     <relationship identifier="id-r-9f05dec1145a" source="id-con-identity-data-in-country" target="id-goal-compliant-by-design" xsi:type="Realization" />
+    <relationship identifier="id-r-0f9e4a8e2d3e" source="id-dlv-accounts-open-in-minutes" target="id-cap-account-provisioning" xsi:type="Realization" />
+    <relationship identifier="id-r-11b12da8028c" source="id-dlv-accounts-open-in-minutes" target="id-cap-customer-onboarding" xsi:type="Realization" />
+    <relationship identifier="id-r-c919adbbf1ed" source="id-dlv-accounts-open-in-minutes" target="id-proc-provision-account" xsi:type="Realization" />
+    <relationship identifier="id-r-4ffaacaf6662" source="id-dlv-consistent-screening" target="id-cap-compliance-management" xsi:type="Realization" />
+    <relationship identifier="id-r-bc3dcfb31c10" source="id-dlv-consistent-screening" target="id-cap-customer-due-diligence" xsi:type="Realization" />
+    <relationship identifier="id-r-966e6a7e296d" source="id-dlv-consistent-screening" target="id-con-aml-ctf-act" xsi:type="Realization" />
+    <relationship identifier="id-r-5baffcde6403" source="id-dlv-consistent-screening" target="id-proc-screen-customer" xsi:type="Realization" />
+    <relationship identifier="id-r-dd5042cd7176" source="id-dlv-digital-applications-live" target="id-cap-application-capture" xsi:type="Realization" />
+    <relationship identifier="id-r-fad5ef342159" source="id-dlv-digital-applications-live" target="id-proc-onboard-sme-customer" xsi:type="Realization" />
+    <relationship identifier="id-r-4bbba2af2a42" source="id-dlv-verification-reused" target="id-cap-identity-verification" xsi:type="Realization" />
+    <relationship identifier="id-r-6bc207ed71ac" source="id-dlv-verification-reused" target="id-proc-verify-customer-identity" xsi:type="Realization" />
     <relationship identifier="id-r-03e24f3fb042" source="id-drv-cost-to-serve" target="id-goal-reduce-cost-to-serve" xsi:type="Influence" />
     <relationship identifier="id-r-d7d4c6f45da3" source="id-drv-onboarding-attrition" target="id-goal-grow-customer-base" xsi:type="Influence" />
     <relationship identifier="id-r-b94e53060602" source="id-drv-regulatory-pressure" target="id-goal-compliant-by-design" xsi:type="Influence" />
@@ -809,12 +1003,38 @@
     <relationship identifier="id-r-ac89a97b9fd1" source="id-fn-retail-acquisition" target="id-cap-customer-acquisition" xsi:type="Realization" />
     <relationship identifier="id-r-f6ea09fc668c" source="id-fn-sme-relationship-management" target="id-cap-customer-acquisition" xsi:type="Realization" />
     <relationship identifier="id-r-2df499605075" source="id-fn-wealth-client-acquisition" target="id-cap-customer-acquisition" xsi:type="Realization" />
+    <relationship identifier="id-r-ba1e6528766d" source="id-gap-digital-application" target="id-cap-application-capture" xsi:type="Association" />
+    <relationship identifier="id-r-0b706fbdd10f" source="id-gap-digital-application" target="id-fn-digital-channel-operation" xsi:type="Association" />
+    <relationship identifier="id-r-6fb185886657" source="id-gap-digital-application" target="id-pl-baseline" xsi:type="Association" />
+    <relationship identifier="id-r-651daa720924" source="id-gap-digital-application" target="id-pl-verified-once" xsi:type="Association" />
+    <relationship identifier="id-r-d9f221c4f088" source="id-gap-digital-application" target="id-proc-onboard-sme-customer" xsi:type="Association" />
+    <relationship identifier="id-r-d5de1faa8a55" source="id-gap-digital-application" target="id-vs-onboard-customer-apply" xsi:type="Association" />
+    <relationship identifier="id-r-917c04ebdf77" source="id-gap-due-diligence" target="id-cap-compliance-management" xsi:type="Association" />
+    <relationship identifier="id-r-0124465078ec" source="id-gap-due-diligence" target="id-cap-customer-due-diligence" xsi:type="Association" />
+    <relationship identifier="id-r-a9f55ca7c3eb" source="id-gap-due-diligence" target="id-pl-digital-compliant" xsi:type="Association" />
+    <relationship identifier="id-r-6ddd234f45d0" source="id-gap-due-diligence" target="id-pl-verified-once" xsi:type="Association" />
+    <relationship identifier="id-r-2944dd217681" source="id-gap-due-diligence" target="id-proc-screen-customer" xsi:type="Association" />
+    <relationship identifier="id-r-cf9cebca388c" source="id-gap-due-diligence" target="id-vs-onboard-customer-approve" xsi:type="Association" />
+    <relationship identifier="id-r-7dcc788ba551" source="id-gap-identity-once" target="id-cap-identity-verification" xsi:type="Association" />
+    <relationship identifier="id-r-f56767dd2f4d" source="id-gap-identity-once" target="id-pl-baseline" xsi:type="Association" />
+    <relationship identifier="id-r-bc5cbd424570" source="id-gap-identity-once" target="id-pl-verified-once" xsi:type="Association" />
+    <relationship identifier="id-r-926cbef97d3b" source="id-gap-identity-once" target="id-proc-verify-customer-identity" xsi:type="Association" />
+    <relationship identifier="id-r-41109f024270" source="id-gap-identity-once" target="id-vs-onboard-customer-verify" xsi:type="Association" />
+    <relationship identifier="id-r-fb930fca0a55" source="id-gap-provisioning" target="id-cap-account-provisioning" xsi:type="Association" />
+    <relationship identifier="id-r-29c7f80f9b19" source="id-gap-provisioning" target="id-cap-customer-onboarding" xsi:type="Association" />
+    <relationship identifier="id-r-f08add3b14b3" source="id-gap-provisioning" target="id-pl-digital-compliant" xsi:type="Association" />
+    <relationship identifier="id-r-23f64a78a547" source="id-gap-provisioning" target="id-pl-verified-once" xsi:type="Association" />
+    <relationship identifier="id-r-1129975083c8" source="id-gap-provisioning" target="id-proc-provision-account" xsi:type="Association" />
+    <relationship identifier="id-r-9264172cf234" source="id-gap-provisioning" target="id-vs-onboard-customer" xsi:type="Association" />
+    <relationship identifier="id-r-7800c9742c8d" source="id-gap-provisioning" target="id-vs-onboard-customer-activate" xsi:type="Association" />
     <relationship identifier="id-r-aac18d54e328" source="id-obj-fast-account-opening" target="id-goal-grow-customer-base" xsi:type="Realization" />
     <relationship identifier="id-r-08ce1cd68966" source="id-obj-kyc-reinspection" target="id-goal-compliant-by-design" xsi:type="Realization" />
     <relationship identifier="id-r-7796090ed2b4" source="id-obj-onboarding-completion" target="id-goal-grow-customer-base" xsi:type="Realization" />
     <relationship identifier="id-r-00730f61594a" source="id-obj-reduce-manual-review" target="id-goal-reduce-cost-to-serve" xsi:type="Realization" />
     <relationship identifier="id-r-84ef75eebb68" source="id-ou-digital-channels" target="id-fn-digital-channel-operation" xsi:type="Assignment" />
+    <relationship identifier="id-r-4544a8cc132f" source="id-ou-digital-channels" target="id-wp-digital-application" xsi:type="Assignment" />
     <relationship identifier="id-r-96a469a0178e" source="id-ou-financial-crime-compliance" target="id-proc-screen-customer" xsi:type="Assignment" />
+    <relationship identifier="id-r-c7ac40d36ed3" source="id-ou-financial-crime-compliance" target="id-wp-consistent-due-diligence" xsi:type="Assignment" />
     <relationship identifier="id-r-f1ec8bf1f9ba" source="id-ou-financial-crime-compliance" target="id-cap-compliance-management" xsi:type="Association">
       <name xml:lang="en">owns</name>
     </relationship>
@@ -824,6 +1044,7 @@
     <relationship identifier="id-r-7908ae326ba0" source="id-ou-group-operations" target="id-proc-onboard-sme-customer" xsi:type="Assignment" />
     <relationship identifier="id-r-f72eabc4f9a3" source="id-ou-group-operations" target="id-proc-provision-account" xsi:type="Assignment" />
     <relationship identifier="id-r-3ecc20c02d86" source="id-ou-group-operations" target="id-proc-verify-customer-identity" xsi:type="Assignment" />
+    <relationship identifier="id-r-f5cf338684e2" source="id-ou-group-operations" target="id-wp-fast-provisioning" xsi:type="Assignment" />
     <relationship identifier="id-r-12a460368488" source="id-ou-group-operations" target="id-cap-account-provisioning" xsi:type="Association">
       <name xml:lang="en">owns</name>
     </relationship>
@@ -834,6 +1055,20 @@
     <relationship identifier="id-r-5975309e17d4" source="id-ou-sme-banking" target="id-fn-sme-relationship-management" xsi:type="Assignment" />
     <relationship identifier="id-r-1cfcd67539b0" source="id-ou-sme-banking" target="id-proc-onboard-sme-customer" xsi:type="Assignment" />
     <relationship identifier="id-r-6844b474526b" source="id-ou-wealth-management" target="id-fn-wealth-client-acquisition" xsi:type="Assignment" />
+    <relationship identifier="id-r-bc32aedc02ed" source="id-pl-baseline" target="id-pl-verified-once" xsi:type="Triggering" />
+    <relationship identifier="id-r-9fb6f49ba762" source="id-pl-digital-compliant" target="id-cap-account-provisioning" xsi:type="Aggregation" />
+    <relationship identifier="id-r-ee9aa2588b5d" source="id-pl-digital-compliant" target="id-cap-application-capture" xsi:type="Aggregation" />
+    <relationship identifier="id-r-d6e0669c1508" source="id-pl-digital-compliant" target="id-cap-compliance-management" xsi:type="Aggregation" />
+    <relationship identifier="id-r-469904f8b878" source="id-pl-digital-compliant" target="id-cap-customer-due-diligence" xsi:type="Aggregation" />
+    <relationship identifier="id-r-8f9478496219" source="id-pl-digital-compliant" target="id-cap-customer-onboarding" xsi:type="Aggregation" />
+    <relationship identifier="id-r-ae7e55427f78" source="id-pl-digital-compliant" target="id-cap-identity-verification" xsi:type="Aggregation" />
+    <relationship identifier="id-r-1525e4db1ba4" source="id-pl-digital-compliant" target="id-proc-provision-account" xsi:type="Aggregation" />
+    <relationship identifier="id-r-3ce2232c99b9" source="id-pl-digital-compliant" target="id-proc-screen-customer" xsi:type="Aggregation" />
+    <relationship identifier="id-r-45e5aa0ceeb4" source="id-pl-verified-once" target="id-cap-application-capture" xsi:type="Aggregation" />
+    <relationship identifier="id-r-6912049182db" source="id-pl-verified-once" target="id-cap-identity-verification" xsi:type="Aggregation" />
+    <relationship identifier="id-r-f682c974d9aa" source="id-pl-verified-once" target="id-proc-onboard-sme-customer" xsi:type="Aggregation" />
+    <relationship identifier="id-r-4f5e385e5386" source="id-pl-verified-once" target="id-proc-verify-customer-identity" xsi:type="Aggregation" />
+    <relationship identifier="id-r-fd85073ac876" source="id-pl-verified-once" target="id-pl-digital-compliant" xsi:type="Triggering" />
     <relationship identifier="id-r-2b47cbe03203" source="id-prn-digital-first" target="id-goal-reduce-cost-to-serve" xsi:type="Realization" />
     <relationship identifier="id-r-7bc3f87f5d8e" source="id-prn-one-customer-one-identity" target="id-goal-compliant-by-design" xsi:type="Realization" />
     <relationship identifier="id-r-1f5dc5159b8b" source="id-proc-onboard-sme-customer" target="id-cap-customer-onboarding" xsi:type="Realization" />
@@ -863,6 +1098,18 @@
     <relationship identifier="id-r-94ba6732f1e1" source="id-vs-onboard-customer-approve" target="id-vs-onboard-customer-activate" xsi:type="Flow" />
     <relationship identifier="id-r-3e528bfe3c9e" source="id-vs-onboard-customer-discover-choose" target="id-vs-onboard-customer-apply" xsi:type="Flow" />
     <relationship identifier="id-r-c450468916b3" source="id-vs-onboard-customer-verify" target="id-vs-onboard-customer-approve" xsi:type="Flow" />
+    <relationship identifier="id-r-99e7a4bb22c3" source="id-wp-consistent-due-diligence" target="id-gap-due-diligence" xsi:type="Association" />
+    <relationship identifier="id-r-532bd2e15fa2" source="id-wp-consistent-due-diligence" target="id-dlv-consistent-screening" xsi:type="Realization" />
+    <relationship identifier="id-r-54e19b7e10c1" source="id-wp-consistent-due-diligence" target="id-iev-kyc-reinspection" xsi:type="Triggering" />
+    <relationship identifier="id-r-77fc8dae2f5f" source="id-wp-digital-application" target="id-gap-digital-application" xsi:type="Association" />
+    <relationship identifier="id-r-7e76880f6fe8" source="id-wp-digital-application" target="id-dlv-digital-applications-live" xsi:type="Realization" />
+    <relationship identifier="id-r-ede8a5a21eaa" source="id-wp-digital-application" target="id-wp-fast-provisioning" xsi:type="Triggering" />
+    <relationship identifier="id-r-831e84f2e6c8" source="id-wp-fast-provisioning" target="id-gap-provisioning" xsi:type="Association" />
+    <relationship identifier="id-r-3ee1d6165af9" source="id-wp-fast-provisioning" target="id-dlv-accounts-open-in-minutes" xsi:type="Realization" />
+    <relationship identifier="id-r-0cb597fdc88c" source="id-wp-verify-once" target="id-gap-identity-once" xsi:type="Association" />
+    <relationship identifier="id-r-85f435685b68" source="id-wp-verify-once" target="id-dlv-verification-reused" xsi:type="Realization" />
+    <relationship identifier="id-r-dc72fcec880c" source="id-wp-verify-once" target="id-wp-consistent-due-diligence" xsi:type="Triggering" />
+    <relationship identifier="id-r-81f4ef8f20e3" source="id-wp-verify-once" target="id-wp-digital-application" xsi:type="Triggering" />
   </relationships>
   <propertyDefinitions>
     <propertyDefinition identifier="pd-togaf-entity" type="string">

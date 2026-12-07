@@ -311,14 +311,15 @@ class MessyMemoExampleTest(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_every_phase_check_has_no_errors(self):
-        for phase in ("a", "b", "c", "d"):
+        for phase in ("a", "b", "c", "d", "ef"):
             code, result = self.run_cli("check", "--repository", str(self.repo), "--phase", phase)
             self.assertEqual(code, 0, (phase, [f for f in result["findings"] if f["severity"] == "error"]))
-        self.assertEqual((result["counts"]["elements"], result["counts"]["relationships"]), (94, 138))
+        self.assertEqual((result["counts"]["elements"], result["counts"]["relationships"]), (115, 254))  # through Phases E and F (v0.5)
 
-    def test_diff_phase_d_stays_in_phase(self):
-        _, result = self.run_cli("diff", "--repository", str(self.repo), "--since", str(self.repo / "views" / ".snapshot.json"), "--phase", "d")
-        self.assertEqual((len(result["added"]), len(result["relationships_added"])), (16, 26))
+    def test_diff_phase_ef_stays_in_phase(self):
+        """The committed snapshot is the model before Phases E and F (v0.5); before v0.5 it was the model before Phase D."""
+        _, result = self.run_cli("diff", "--repository", str(self.repo), "--since", str(self.repo / "views" / ".snapshot.json"), "--phase", "ef")
+        self.assertEqual((len(result["added"]), len(result["relationships_added"]), len(result["changed"])), (21, 116, 0))
         self.assertEqual((result["added_outside_phase"], result["changed_outside_phase"], result["relationships_outside_phase"]), ([], [], []))
 
     def test_committed_export_and_views_are_current(self):
@@ -326,7 +327,7 @@ class MessyMemoExampleTest(unittest.TestCase):
         self.run_cli("export", "--repository", str(self.repo), "--format", "archimate-xml", "--out", str(out))
         self.assertEqual(out.read_bytes(), (EXAMPLE / "exports" / "archimate-model.xml").read_bytes())
         self.run_cli("render", "--repository", str(self.repo))
-        for file in ("technology-portfolio.md", "technology-application.md", "deployment.md", "gap-analysis.md"):
+        for file in ("capability-map.md", "motivation-trace.md", "technology-portfolio.md", "technology-application.md", "deployment.md", "gap-analysis.md", "roadmap.md", "gaps.md", "work-packages.md"):
             self.assertEqual((self.repo / "views" / file).read_bytes(), (EXAMPLE / "views" / file).read_bytes(), file)
 
 

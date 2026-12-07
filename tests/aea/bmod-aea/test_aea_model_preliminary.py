@@ -270,7 +270,7 @@ class PreliminarySkillTest(unittest.TestCase):
 
     def test_module_and_menu_register_it(self):
         self.assertIn('"aea-preliminary"', self.read("skills", "aea", "bmod-aea", "bmod.toml"))
-        self.assertIn('version = "0.4.0"', self.read("skills", "aea", "bmod-aea", "bmod.toml"))
+        self.assertIn(f'version = "{base.MODULE_VERSION}"', self.read("skills", "aea", "bmod-aea", "bmod.toml"))
         menu = self.read("skills", "aea", "aea-agent-chief-architect", "customize.toml")
         self.assertIn('code = "PR"\ndescription = ', menu)
         self.assertIn('skill = "aea-preliminary"', menu)

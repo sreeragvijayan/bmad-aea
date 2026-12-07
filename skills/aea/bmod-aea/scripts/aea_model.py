@@ -62,6 +62,9 @@ VIEW_KINDS = ("catalog", "matrix")
 VIEW_FIELDS = ("name", "id", "type", "description", "source", "gap", "gap_note")
 BUILT_IN_VIEWS = ("capability-map.md", "value-streams.md", "ownership.md", "motivation-trace.md", "gap-analysis.md", "roadmap.md", "gaps.md", "check-report.md")
 IMPLEMENTATION_VIEW_TYPES = ("Work Package", "Plateau", "Gap")  # roadmap.md and gaps.md are written only when the model holds one
+# ArchiMate implementation and migration elements plan change; they are not part of the architecture they plan, so
+# capability realization, motivation traces, roadmap grouping and gap consistency never pass through them.
+IMPLEMENTATION_TYPES = {"Work Package", "Deliverable", "Implementation Event", "Plateau", "Gap"}
 VIEW_FILE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 GAP_STATUSES = ("unchanged", "enhanced", "new", "eliminated")
 ARCHIMATE_NS = "http://www.opengroup.org/xsd/archimate/3.0/"
@@ -457,6 +460,11 @@ def ends(model: Model, rel: dict):
     return model.elements.get(rel.get("source")), model.elements.get(rel.get("target"))
 
 
+def plans_change(model: Model, pack: RulePack, rel: dict) -> bool:
+    """Whether either end of a relationship is an implementation and migration element."""
+    return any(el is not None and archimate_type(el, pack) in IMPLEMENTATION_TYPES for el in ends(model, rel))
+
+
 # ---------------------------------------------------------------- check
 
 
@@ -535,7 +543,7 @@ def trace_edges(model: Model, pack: RulePack) -> dict[str, set]:
     steps = defaultdict(set)
     for rel in model.relationships:
         s, t = ends(model, rel)
-        if not (s and t):
+        if not (s and t) or plans_change(model, pack, rel):
             continue
         kind = rel.get("type")
         if kind in {"realization", "influence"}:
@@ -580,7 +588,7 @@ def check_gaps(model: Model, pack: RulePack, findings: list):
     served, realized, parent_cap = defaultdict(list), defaultdict(list), {}
     for rel in model.relationships:
         s, t = ends(model, rel)
-        if not (s and t):
+        if not (s and t) or plans_change(model, pack, rel):
             continue
         s_kind, t_kind = archimate_type(s, pack), archimate_type(t, pack)
         if rel.get("type") == "serving" and s_kind == "Capability" and t_kind == "Value Stream":
@@ -876,7 +884,7 @@ def render_capability_map(model: Model, pack: RulePack) -> str:
         if s in caps and t in caps and rel.get("type") in {"composition", "aggregation"}:
             children[s].append(t)
             has_parent.add(t)
-        if t in caps and s in model.elements and rel.get("type") == "realization":
+        if t in caps and s in model.elements and rel.get("type") == "realization" and not plans_change(model, pack, rel):
             realizers[t].append(s)
     owned = owners(model, pack)
     lines = ["# Capability map", "", GENERATED_NOTE.format(command="render"), ""]
@@ -974,7 +982,7 @@ def roadmap_groups(model: Model, pack: RulePack) -> dict[str, list[str]]:
     steps = trace_edges(model, pack)
     for rel in model.relationships:
         s, t = ends(model, rel)
-        if s and t and (rel.get("type") == "assignment" or (rel.get("type") == "association" and rel.get("label") == "owns")):
+        if s and t and not plans_change(model, pack, rel) and (rel.get("type") == "assignment" or (rel.get("type") == "association" and rel.get("label") == "owns")):
             steps[s["id"]].add(t["id"])
             steps[t["id"]].add(s["id"])
     parents = capability_parents(model, pack)

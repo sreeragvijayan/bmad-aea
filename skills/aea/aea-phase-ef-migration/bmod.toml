@@ -1,0 +1,15 @@
+[skill]
+bmod = "bmod-aea"
+source = "github:sreeragvijayan/bmad-aea/skills/aea"
+
+# bmad-facilitate coaches the Migration Plan document; the checker and rule pack it runs ship with
+# the module record into _bmad/aea/scripts.
+required_skills = [{ skill = "bmad-facilitate", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+recommended_skills = [{ skill = "bmad-ingest", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+
+[skill.help]
+phase = "plan"
+when = "A gap analysis exists from Phases B to D and the user wants it turned into an architecture roadmap: work packages and their deliverables, transition architectures (plateaus), gaps between them, milestones, who carries out each work package and in what order, or the migration plan checked against ArchiMate® rules and exported to ArchiMate® tools."
+not_when = "Project schedules, budgets, sprint or resource plans (programme and delivery management); solution design, cutover runbooks or technology selection for one work package (Winston, bmad-agent-architect); the baseline-to-target gap analysis itself (aea-phase-b-biz-arch, aea-phase-c-info-systems, aea-phase-d-tech-arch)."
+after = ["aea-phase-d-tech-arch"]
+writes = "{output_folder}/{active_initiative}/aea-migration-plan-<slug>/; {architecture_repository}/model/implementation.yaml, motivation.yaml (Requirements and Constraints appended), business.yaml (work-package assignments appended); views/roadmap.md, gaps.md, work-packages.md, check-report.md; exports/archimate-model.xml"

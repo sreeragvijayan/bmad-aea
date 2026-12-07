@@ -1,0 +1,28 @@
+# DO NOT EDIT -- overwritten on every update.
+#
+# Customization surface for aea-phase-ef-migration.
+# Team overrides:     {project-root}/_bmad/custom/aea-phase-ef-migration.toml
+# Personal overrides: {project-root}/_bmad/custom/aea-phase-ef-migration.user.toml
+#
+# Merge rules: scalars override, arrays append, tables merge key by key,
+# arrays of tables merge by `code` or `id`.
+#
+# Where the model lands and which rule pack checks it are module settings,
+# modules.aea.architecture_repository and modules.aea.rule_pack, not keys here.
+
+[workflow]
+
+# Instructions run after config is loaded, before the persistent facts.
+activation_steps_prepend = []
+
+# Instructions run after the persistent facts are loaded, before the work begins.
+activation_steps_append = []
+
+# Standing context for the whole run: literal sentences, or `file:` paths and
+# globs under {project-root} whose contents are loaded as facts. An organisation's
+# portfolio priorities, funding horizons or programme governance belong here.
+persistent_facts = []
+
+# Run after the output has been delivered. A string or an array of strings;
+# empty for none.
+on_complete = ""

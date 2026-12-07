@@ -10,6 +10,7 @@ The implementation relationships (F1-F8 in docs/design/aea-phase-ef-model-contra
 2026-12-07 and ship as R63-R73; CANDIDATES keeps their smoke-test labels for `smoke_model` and the mapping test."""
 
 import copy
+import shutil
 import sys
 import tempfile
 import unittest
@@ -320,6 +321,19 @@ class PhaseEFTest(unittest.TestCase):
         self.assertTrue((views / "work-packages.md").exists())
         self.assertNotIn(b"\r\n", (views / "roadmap.md").read_bytes())
 
+    def test_earlier_views_ignore_the_implementation_layer(self):
+        """Plateau aggregation and Deliverable realization plan change; they must not show up as structure."""
+        def views(model):
+            self.write(model)
+            self.run_cli("render", "--repository", str(self.repo), "--rule-pack", self.pack)
+            return {f: (self.repo / "views" / f).read_text(encoding="utf-8") for f in ("capability-map.md", "motivation-trace.md", "gap-analysis.md")}
+        with_plan = views(phase_ef_model())
+        model = phase_ef_model()
+        del model["implementation"]
+        model["business"]["relationships"] = [r for r in model["business"]["relationships"] if not r["target"].startswith("wp-")]
+        model["motivation"]["elements"] = [e for e in model["motivation"]["elements"] if e["id"] != "req-mr-cutover"]
+        self.assertEqual(with_plan, views(model))
+
     def test_plateau_sequence_follows_triggering_without_order(self):
         model = phase_ef_model()
         for el in self.impl(model)["elements"]:
@@ -387,6 +401,68 @@ class PhaseEFTest(unittest.TestCase):
         self.assertEqual(code, 0, result)
         names = [n.text for n in ET.parse(out).getroot().findall("a:relationships/a:relationship/a:name", {"a": aea_model.ARCHIMATE_NS})]
         self.assertEqual(sorted(names), sorted([c[0] for c in CANDIDATES] + ["F8a", "F8b"]))
+
+
+
+class NorthbridgeRoadmapExampleTest(unittest.TestCase):
+    """The business-only roadmap: Phase E/F holds on the implementation layer; Phase B is untouched."""
+    run_cli = base.AeaModelTest.run_cli
+    REPO = Path(__file__).resolve().parents[3] / "examples" / "northbridge-business-architecture" / "architecture"
+
+    def test_phase_b_still_passes_and_ef_errors_are_only_legacy_sources(self):
+        code, _ = self.run_cli("check", "--repository", str(self.REPO), "--phase", "b")
+        self.assertEqual(code, 0)
+        _, result = self.run_cli("check", "--repository", str(self.REPO), "--phase", "ef")
+        errors = [f for f in result["findings"] if f["severity"] == "error"]
+        self.assertEqual({f["rule"] for f in errors}, {"source-traced"})
+        self.assertTrue(all(f["file"] == "model/motivation.yaml" and "Architecture Vision §" in f["message"] for f in errors))
+        self.assertEqual([f["element"] for f in result["findings"] if f["rule"] == "change-delivered"], [])
+
+    def test_committed_export_and_views_are_current(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "architecture"
+            shutil.copytree(self.REPO, repo)
+            out = Path(tmp) / "fresh.xml"
+            self.run_cli("export", "--repository", str(repo), "--format", "archimate-xml", "--out", str(out))
+            self.assertEqual(out.read_bytes(), (self.REPO / "exports" / "archimate-model.xml").read_bytes())
+            self.run_cli("render", "--repository", str(repo))
+            for file in ("capability-map.md", "gap-analysis.md", "roadmap.md", "gaps.md", "work-packages.md"):
+                self.assertEqual((repo / "views" / file).read_bytes(), (self.REPO / "views" / file).read_bytes(), file)
+
+
+class PhaseEFSkillTest(unittest.TestCase):
+    ROOT = Path(__file__).resolve().parents[3]
+
+    def read(self, *parts):
+        return (self.ROOT.joinpath(*parts)).read_text(encoding="utf-8")
+
+    def test_skill_files_exist(self):
+        skill = self.ROOT / "skills" / "aea" / "aea-phase-ef-migration"
+        for f in ("SKILL.md", "bmod.toml", "customize.toml", "references/update.md"):
+            self.assertTrue((skill / f).is_file(), f)
+        self.assertIn("name: aea-phase-ef-migration", self.read("skills", "aea", "aea-phase-ef-migration", "SKILL.md"))
+        template = self.read("skills", "aea", "bmod-aea", "doc-templates", "template-aea-migration-plan.md")
+        self.assertIn("template: aea-migration-plan", template)
+        self.assertIn("agents: [aea-phase-ef-migration]", template)
+
+    def test_module_menu_and_routing_register_it(self):
+        module = self.read("skills", "aea", "bmod-aea", "bmod.toml")
+        self.assertIn('"aea-phase-ef-migration"', module)
+        self.assertIn(f'version = "{base.MODULE_VERSION}"', module)
+        menu = self.read("skills", "aea", "aea-agent-chief-architect", "customize.toml")
+        self.assertIn('code = "MP"', menu)
+        self.assertIn('skill = "aea-phase-ef-migration"', menu)
+        routing = self.read("skills", "aea", "bmod-aea", "help", "routing.toml")
+        self.assertIn('recommend = "aea-phase-ef-migration"', routing)
+        self.assertIn("Phases G and H", routing)
+        self.assertNotIn("Phases E to H are not built", routing)
+
+    def test_messy_memo_plan_cites_only_its_labels(self):
+        doc = self.read("examples", "messy-memo", "docs", "aea-migration-plan-northbridge-onboarding", "aea-migration-plan-northbridge-onboarding.md")
+        model = yaml.safe_load(self.read("examples", "messy-memo", "architecture", "model", "implementation.yaml"))
+        for el in model["elements"]:
+            label = el["source"].rsplit(", ", 1)[1]
+            self.assertIn(f"**{label}**", doc, el["id"])
 
 
 if __name__ == "__main__":

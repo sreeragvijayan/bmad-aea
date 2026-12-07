@@ -1,0 +1,161 @@
+layer: implementation
+
+elements:
+  # Plateaus
+  - id: pl-baseline
+    type: Plateau
+    name: Baseline
+    description: Web form, back-office queue, manual identity check per line, manual sanctions screen, emailed hand-offs.
+    source: "Migration Plan, Plateaus, PL1"
+    order: 1
+  - id: pl-verified-once
+    type: Plateau
+    name: Verified once, applied digitally
+    description: Customers apply digitally on every journey and are verified once, reused across lines (Q2 FY27).
+    source: "Migration Plan, Plateaus, PL2"
+    order: 2
+  - id: pl-digital-compliant
+    type: Plateau
+    name: Digital, compliant onboarding
+    description: Consistent due diligence passes the re-inspection, and a standard account opens in minutes (end FY27).
+    source: "Migration Plan, Plateaus, PL3"
+    order: 3
+
+  # Gaps
+  - id: gap-identity-once
+    type: Gap
+    name: Identity checked per line to verified once
+    source: "Migration Plan, Gaps consolidated, GAP1"
+  - id: gap-digital-application
+    type: Gap
+    name: Web form and back-office queue to digital for every journey
+    source: "Migration Plan, Gaps consolidated, GAP2"
+  - id: gap-due-diligence
+    type: Gap
+    name: Manual, inconsistent screening to consistent due diligence
+    source: "Migration Plan, Gaps consolidated, GAP3"
+  - id: gap-provisioning
+    type: Gap
+    name: Slow provisioning to opening in minutes
+    source: "Migration Plan, Gaps consolidated, GAP4"
+
+  # Work packages
+  - id: wp-verify-once
+    type: Work Package
+    name: Verify once
+    description: One identity verification reused across retail, SME and wealth.
+    source: "Migration Plan, Work packages, WP1"
+  - id: wp-digital-application
+    type: Work Package
+    name: Digital application for every journey
+    description: Every application completable digitally, with branches, brokers and relationship managers assisting.
+    source: "Migration Plan, Work packages, WP2"
+  - id: wp-consistent-due-diligence
+    type: Work Package
+    name: Consistent due diligence
+    description: One KYC/AML screening and risk rating applied consistently and evidenced for the regulator.
+    source: "Migration Plan, Work packages, WP3"
+  - id: wp-fast-provisioning
+    type: Work Package
+    name: Fast provisioning
+    description: Account provisioning that supports opening in under 10 minutes without changing core banking.
+    source: "Migration Plan, Work packages, WP4"
+
+  # Deliverables
+  - id: dlv-verification-reused
+    type: Deliverable
+    name: Verification reused across lines
+    source: "Migration Plan, Deliverables, DL1"
+  - id: dlv-digital-applications-live
+    type: Deliverable
+    name: Digital applications live
+    source: "Migration Plan, Deliverables, DL2"
+  - id: dlv-consistent-screening
+    type: Deliverable
+    name: Consistent screening in place
+    source: "Migration Plan, Deliverables, DL3"
+  - id: dlv-accounts-open-in-minutes
+    type: Deliverable
+    name: Accounts open in minutes
+    source: "Migration Plan, Deliverables, DL4"
+
+  # Implementation events
+  - id: iev-kyc-reinspection
+    type: Implementation Event
+    name: Regulator's KYC re-inspection (Q4 FY27)
+    source: "Migration Plan, Sequencing and milestones, IE1"
+
+relationships:
+  - {source: pl-baseline, type: triggering, target: pl-verified-once}
+  - {source: pl-verified-once, type: triggering, target: pl-digital-compliant}
+  - {source: pl-verified-once, type: aggregation, target: cap-identity-verification}
+  - {source: pl-verified-once, type: aggregation, target: cap-application-capture}
+  - {source: pl-verified-once, type: aggregation, target: proc-verify-customer-identity}
+  - {source: pl-verified-once, type: aggregation, target: proc-onboard-sme-customer}
+  - {source: pl-digital-compliant, type: aggregation, target: cap-identity-verification}
+  - {source: pl-digital-compliant, type: aggregation, target: cap-application-capture}
+  - {source: pl-digital-compliant, type: aggregation, target: cap-customer-due-diligence}
+  - {source: pl-digital-compliant, type: aggregation, target: cap-compliance-management}
+  - {source: pl-digital-compliant, type: aggregation, target: cap-account-provisioning}
+  - {source: pl-digital-compliant, type: aggregation, target: cap-customer-onboarding}
+  - {source: pl-digital-compliant, type: aggregation, target: proc-screen-customer}
+  - {source: pl-digital-compliant, type: aggregation, target: proc-provision-account}
+
+  - {source: gap-identity-once, type: association, target: pl-baseline}
+  - {source: gap-identity-once, type: association, target: pl-verified-once}
+  - {source: gap-identity-once, type: association, target: cap-identity-verification}
+  - {source: gap-identity-once, type: association, target: proc-verify-customer-identity}
+  - {source: gap-identity-once, type: association, target: vs-onboard-customer-verify}
+  - {source: gap-digital-application, type: association, target: pl-baseline}
+  - {source: gap-digital-application, type: association, target: pl-verified-once}
+  - {source: gap-digital-application, type: association, target: cap-application-capture}
+  - {source: gap-digital-application, type: association, target: proc-onboard-sme-customer}
+  - {source: gap-digital-application, type: association, target: fn-digital-channel-operation}
+  - {source: gap-digital-application, type: association, target: vs-onboard-customer-apply}
+  - {source: gap-due-diligence, type: association, target: pl-verified-once}
+  - {source: gap-due-diligence, type: association, target: pl-digital-compliant}
+  - {source: gap-due-diligence, type: association, target: cap-customer-due-diligence}
+  - {source: gap-due-diligence, type: association, target: proc-screen-customer}
+  - {source: gap-due-diligence, type: association, target: cap-compliance-management}
+  - {source: gap-due-diligence, type: association, target: vs-onboard-customer-approve}
+  - {source: gap-provisioning, type: association, target: pl-verified-once}
+  - {source: gap-provisioning, type: association, target: pl-digital-compliant}
+  - {source: gap-provisioning, type: association, target: cap-account-provisioning}
+  - {source: gap-provisioning, type: association, target: proc-provision-account}
+  - {source: gap-provisioning, type: association, target: cap-customer-onboarding}
+  - {source: gap-provisioning, type: association, target: vs-onboard-customer-activate}
+  - {source: gap-provisioning, type: association, target: vs-onboard-customer}
+
+  - {source: wp-verify-once, type: realization, target: dlv-verification-reused}
+  - {source: wp-digital-application, type: realization, target: dlv-digital-applications-live}
+  - {source: wp-consistent-due-diligence, type: realization, target: dlv-consistent-screening}
+  - {source: wp-fast-provisioning, type: realization, target: dlv-accounts-open-in-minutes}
+  - {source: wp-verify-once, type: association, target: gap-identity-once}
+  - {source: wp-digital-application, type: association, target: gap-digital-application}
+  - {source: wp-consistent-due-diligence, type: association, target: gap-due-diligence}
+  - {source: wp-fast-provisioning, type: association, target: gap-provisioning}
+
+  - {source: dlv-verification-reused, type: realization, target: cap-identity-verification}
+  - {source: dlv-verification-reused, type: realization, target: proc-verify-customer-identity}
+  - {source: dlv-digital-applications-live, type: realization, target: cap-application-capture}
+  - {source: dlv-digital-applications-live, type: realization, target: proc-onboard-sme-customer}
+  - {source: dlv-consistent-screening, type: realization, target: cap-customer-due-diligence}
+  - {source: dlv-consistent-screening, type: realization, target: proc-screen-customer}
+  - {source: dlv-consistent-screening, type: realization, target: cap-compliance-management}
+  - {source: dlv-consistent-screening, type: realization, target: con-aml-ctf-act}
+  - {source: dlv-accounts-open-in-minutes, type: realization, target: cap-account-provisioning}
+  - {source: dlv-accounts-open-in-minutes, type: realization, target: proc-provision-account}
+  - {source: dlv-accounts-open-in-minutes, type: realization, target: cap-customer-onboarding}
+
+  - {source: wp-verify-once, type: triggering, target: wp-digital-application}
+  - {source: wp-verify-once, type: triggering, target: wp-consistent-due-diligence}
+  - {source: wp-digital-application, type: triggering, target: wp-fast-provisioning}
+  - {source: wp-consistent-due-diligence, type: triggering, target: iev-kyc-reinspection}
+
+open_questions:
+  - about: wp-verify-once
+    question: Does Group Operations or Financial Crime Compliance carry out WP1? It follows the Identity Verification ownership dispute.
+    owner: Chief Executive
+  - about: pl-verified-once
+    question: Can a standard account open in under 10 minutes by Q2 FY27 (O1.2) before WP4 is done, or does O1.2 move to end FY27?
+    owner: Head of Retail Banking

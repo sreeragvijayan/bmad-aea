@@ -568,6 +568,22 @@
       "gap": null,
       "digest": "805ddf5683892713"
     },
+    "req-tr-survive-server-loss": {
+      "name": "The onboarding platform survives the loss of one server",
+      "type": "Requirement",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "e1fce43f31286c59"
+    },
+    "con-tc-kyc-evidence-bank-hosted": {
+      "name": "KYC evidence stays on bank-controlled hosting",
+      "type": "Constraint",
+      "file": "model/motivation.yaml",
+      "layer": "motivation",
+      "gap": null,
+      "digest": "f23265335107b261"
+    },
     "cap-customer-onboarding": {
       "name": "Customer Onboarding",
       "type": "Business Capability",
@@ -623,6 +639,118 @@
       "layer": "strategy",
       "gap": "enhanced",
       "digest": "a63a7f95672b63ab"
+    },
+    "tsvc-application-hosting": {
+      "name": "Application Hosting",
+      "type": "Technology Service",
+      "file": "model/technology.yaml",
+      "layer": "technology",
+      "gap": "new",
+      "digest": "e2d74f26d393754f"
+    },
+    "tsvc-relational-data": {
+      "name": "Relational Data Service",
+      "type": "Technology Service",
+      "file": "model/technology.yaml",
+      "layer": "technology",
+      "gap": "new",
+      "digest": "dd43423fa60a9ea2"
+    },
+    "tsvc-core-banking-hosting": {
+      "name": "Core Banking Hosting",
+      "type": "Technology Service",
+      "file": "model/technology.yaml",
+      "layer": "technology",
+      "gap": "unchanged",
+      "digest": "efc7879b2c1a885c"
+    },
+    "sys-container-runtime": {
+      "name": "Container Runtime",
+      "type": "Logical Technology Component",
+      "file": "model/technology.yaml",
+      "layer": "technology",
+      "gap": "new",
+      "digest": "df105cd7b43ca4ff"
+    },
+    "sys-relational-database": {
+      "name": "Relational Database Engine",
+      "type": "Logical Technology Component",
+      "file": "model/technology.yaml",
+      "layer": "technology",
+      "gap": null,
+      "digest": "85296dae4669242a"
+    },
+    "sys-core-banking-platform": {
+      "name": "Core Banking Platform Software",
+      "type": "Logical Technology Component",
+      "file": "model/technology.yaml",
+      "layer": "technology",
+      "gap": "unchanged",
+      "digest": "5c32b47c5472deee"
+    },
+    "node-onboarding-platform": {
+      "name": "Onboarding Platform",
+      "type": "Physical Technology Component",
+      "file": "model/technology.yaml",
+      "layer": "technology",
+      "gap": "new",
+      "digest": "d3aa081a8f901ce4"
+    },
+    "node-core-banking-host": {
+      "name": "Core Banking Host",
+      "type": "Physical Technology Component",
+      "file": "model/technology.yaml",
+      "layer": "technology",
+      "gap": "unchanged",
+      "digest": "24d7bd2271239298"
+    },
+    "dev-rack-server": {
+      "name": "Rack Server",
+      "type": "Device",
+      "file": "model/technology.yaml",
+      "layer": "technology",
+      "gap": "new",
+      "digest": "5bb86fac29a87128"
+    },
+    "tfn-workload-scheduling": {
+      "name": "Workload Scheduling",
+      "type": "Technology Function",
+      "file": "model/technology.yaml",
+      "layer": "technology",
+      "gap": null,
+      "digest": "26441b59d761577d"
+    },
+    "art-digital-onboarding-image": {
+      "name": "Digital Onboarding Image",
+      "type": "Artifact",
+      "file": "model/technology.yaml",
+      "layer": "technology",
+      "gap": null,
+      "digest": "06e9d1c71e2a8924"
+    },
+    "art-kyc-evidence-schema": {
+      "name": "KYC Evidence Schema",
+      "type": "Artifact",
+      "file": "model/technology.yaml",
+      "layer": "technology",
+      "gap": null,
+      "digest": "05b4615ad7868c55"
+    },
+    "net-data-centre-lan": {
+      "name": "Data Centre LAN",
+      "type": "Communication Network",
+      "file": "model/technology.yaml",
+      "layer": "technology",
+      "gap": "unchanged",
+      "digest": "664ae387c15965fb"
+    },
+    "path-core-banking-link": {
+      "name": "Core Banking Link",
+      "type": "Path",
+      "file": "model/technology.yaml",
+      "layer": "technology",
+      "gap": null,
+      "digest": "eaf23d65de3190f1"
     }
   },
   "open_questions": [
@@ -780,6 +908,21 @@
       "about": "cap-customer-identity-management",
       "question": "Which unit owns the shared verified identity and KYC evidence that every line reuses: Risk, Operations, or another unit?",
       "owner": "CEO"
+    },
+    {
+      "about": "app-idv-product",
+      "question": "Is the IDV product hosted by the vendor, and does that keep the KYC evidence it holds on bank-controlled hosting?",
+      "owner": "Risk"
+    },
+    {
+      "about": "app-crm",
+      "question": "Where is CRM hosted, and who runs it?",
+      "owner": "CIO"
+    },
+    {
+      "about": "sys-relational-database",
+      "question": "Which relational database engine, and is it already licensed?",
+      "owner": "Head of Infrastructure"
     }
   ],
   "relationships": [
@@ -990,6 +1133,22 @@
       "label": null,
       "access": null,
       "layer": "application"
+    },
+    {
+      "source": "art-digital-onboarding-image",
+      "type": "realization",
+      "target": "app-digital-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "art-kyc-evidence-schema",
+      "type": "realization",
+      "target": "data-kyc-evidence-record",
+      "label": null,
+      "access": null,
+      "layer": "technology"
     },
     {
       "source": "asvc-account-setup",
@@ -1376,6 +1535,94 @@
       "layer": "business"
     },
     {
+      "source": "net-data-centre-lan",
+      "type": "association",
+      "target": "node-core-banking-host",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "net-data-centre-lan",
+      "type": "association",
+      "target": "node-onboarding-platform",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "node-core-banking-host",
+      "type": "composition",
+      "target": "sys-core-banking-platform",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "node-core-banking-host",
+      "type": "realization",
+      "target": "req-work-with-current-core-banking",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "node-core-banking-host",
+      "type": "realization",
+      "target": "tsvc-core-banking-hosting",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "node-onboarding-platform",
+      "type": "aggregation",
+      "target": "sys-relational-database",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "node-onboarding-platform",
+      "type": "assignment",
+      "target": "art-digital-onboarding-image",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "node-onboarding-platform",
+      "type": "assignment",
+      "target": "tfn-workload-scheduling",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "node-onboarding-platform",
+      "type": "composition",
+      "target": "dev-rack-server",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "node-onboarding-platform",
+      "type": "composition",
+      "target": "sys-container-runtime",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "node-onboarding-platform",
+      "type": "realization",
+      "target": "req-tr-survive-server-loss",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
       "source": "obj-consistent-kyc-evidence",
       "type": "realization",
       "target": "goal-verify-once-reuse",
@@ -1504,6 +1751,22 @@
       "layer": "business"
     },
     {
+      "source": "path-core-banking-link",
+      "type": "association",
+      "target": "node-core-banking-host",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "path-core-banking-link",
+      "type": "association",
+      "target": "node-onboarding-platform",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
       "source": "proc-assisted-onboarding",
       "type": "realization",
       "target": "bsvc-account-opening",
@@ -1622,6 +1885,94 @@
       "label": null,
       "access": null,
       "layer": "motivation"
+    },
+    {
+      "source": "sys-relational-database",
+      "type": "assignment",
+      "target": "art-kyc-evidence-schema",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "sys-relational-database",
+      "type": "realization",
+      "target": "tsvc-relational-data",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "tfn-workload-scheduling",
+      "type": "realization",
+      "target": "tsvc-application-hosting",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "tsvc-application-hosting",
+      "type": "serving",
+      "target": "app-digital-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "tsvc-application-hosting",
+      "type": "serving",
+      "target": "app-identity-verification",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "tsvc-application-hosting",
+      "type": "serving",
+      "target": "app-online-banking",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "tsvc-core-banking-hosting",
+      "type": "serving",
+      "target": "app-core-banking",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "tsvc-relational-data",
+      "type": "realization",
+      "target": "con-tc-kyc-evidence-bank-hosted",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "tsvc-relational-data",
+      "type": "realization",
+      "target": "req-single-kyc-store",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "tsvc-relational-data",
+      "type": "serving",
+      "target": "app-digital-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "technology"
+    },
+    {
+      "source": "tsvc-relational-data",
+      "type": "serving",
+      "target": "app-identity-verification",
+      "label": null,
+      "access": null,
+      "layer": "technology"
     },
     {
       "source": "vs-onboard-customer",

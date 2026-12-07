@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.0 - 2026-12-07
+
+Phases E and F (migration planning), governance and the handoff to solution design.
+
+- **New skill `aea-phase-ef-migration`.** Coaches a Migration Plan (new template `aea-migration-plan`) through `bmad-facilitate` from the gap analysis of Phases B to D, then models it in a new layer, `implementation.yaml`: Plateaus (`pl-`), Gaps (`gap-`), Work Packages (`wp-`), Deliverables (`dlv-`) and Implementation Events (`iev-`), with `source` `Migration Plan, <section>, <label>`. It may append Requirements and Constraints to `motivation.yaml` and work-package `assignment`s to `business.yaml`, and changes nothing else. A business-only roadmap works from a Phase B model.
+- **ARB Charter.** New template `aea-arb-charter`; `aea-preliminary` offers it once the principles are settled. A document only: it writes nothing to the model.
+- **Vijay to Winston handoff.** Vijay hands one initiative (a Work Package, or a candidate roadmap component) to `bmad-agent-architect` with a context package from the model, in Party Mode when the scope boundary is contested; design decisions that change the enterprise come back to the owning aea phase. New `MP` menu item; `{phase}` is `ef` when `implementation.yaml` exists; routing knows Phases E and F and the handoff, and that Phases G and H are not built.
+- Rule pack 0.7.0 (163 rules: 103 verified, 60 house rules, 0 unverified). New layer `implementation`. E43-E44 (Work Package, Gap) verified; E45-E47 (Plateau, Deliverable, Implementation Event) house rules. R63-R73 verified by practitioner review and a local Archi import of a throwaway smoke model (labels F1-F8, 0 validator errors). Phase `ef` with G37-G44, including G44 `change-delivered` (every new or enhanced element reached by a Work Package). Phase A, C and D source patterns accept `Migration Plan, <section>, <label>`. New view `work-packages.md`.
+- **Checker (the contract amendment in `docs/design/aea-phase-ef-model-contract.md`).** Built-in views `roadmap.md` (Plateaus in order, Work Packages under the first Plateau they reach, in triggering order) and `gaps.md`, written only when the model holds Phase E/F elements. Generic checks gain `subject_gap` and, on `kind: reaches`, `max_steps`. Implementation elements are kept out of capability realization, motivation traces, candidate-roadmap grouping and gap consistency, so earlier views do not change. `model-schema.yaml` documents the implementation layer. The export needed no change and is now tested for it.
+- `examples/messy-memo` goes on through Phases E and F from a Transformation Office note: Migration Plan, `implementation.yaml`, roadmap and gaps views, and a new export. Its earlier views are unchanged.
+- `examples/northbridge-business-architecture` gains an ARB Charter and a business-only Migration Plan with `implementation.yaml`; its open questions gain owners; its Phase B views are unchanged byte for byte.
+- Module version 0.5.0. Evals: `aea-phase-ef-migration` triggers and nine new routing-matrix rows.
+
 ## 0.4.0 - 2026-12-05
 
 Preliminary Phase: Architecture Principles (principles only).
