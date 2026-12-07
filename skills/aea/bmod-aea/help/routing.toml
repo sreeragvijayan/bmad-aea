@@ -8,6 +8,7 @@ rules = [
   "Phase C (aea-phase-c-info-systems) models data and application architecture together in the Application layer: Data Entities, applications, information system services, interfaces, data access and application ownership. It may append Requirements and Constraints to the Motivation layer and `owns` links to the Business layer, and changes nothing else from Phases A and B.",
   "Phase D (aea-phase-d-tech-arch) models the technology architecture in the Technology layer: technology services, system software, nodes, devices, networks, paths and deployable artifacts, and which technology services serve which applications. It may append Requirements and Constraints to the Motivation layer, and changes nothing else from Phases A, B and C.",
   "Enterprise scope goes to Vijay (aea-agent-chief-architect): the TOGAF ADM-style phases, capabilities, value streams, the enterprise ArchiMate model and review-board readiness. Solution scope goes to Winston (bmad-agent-architect): system or software architecture, APIs, ADRs, technology choices, cutover plans and codebase readiness. 'Enterprise architecture' alone is ambiguous: ask whether the user means the TOGAF enterprise model or a system's architecture.",
+  "Vijay hands one initiative to Winston with a context package from the model (its Work Package or candidate roadmap component, the target elements it realizes, the Requirements, Constraints and Principles they serve, and the open questions in scope), in Party Mode when the scope boundary itself is contested; a design decision that changes the enterprise model comes back to the aea phase that owns it, not straight into the model.",
   "The Preliminary Phase and Phases A, B, C and D are built. The Preliminary Phase (aea-preliminary) sets the enterprise-wide architecture principles in the Motivation layer and writes nothing else; principles for one initiative belong to its Architecture Vision (aea-phase-a-vision), and design principles for a single system to Winston (bmad-agent-architect). Metamodel extensions and Phases E to H are not built; do not route to them.",
   "Phase A (aea-phase-a-vision) frames and scopes the engagement: Architecture Vision, Statement of Architecture Work, and the model's motivation and top-level capabilities. Phase B (aea-phase-b-biz-arch) models the business architecture on that. A business case or product brief goes to Mary (bmad-agent-analyst); an enterprise architecture spine for a software platform (arch-enterprise) or solution design goes to Winston (bmad-agent-architect).",
 ]
@@ -52,6 +53,13 @@ when = "An information systems architecture exists and the user wants the techno
 recommend = "aea-phase-d-tech-arch"
 alt = ["aea-agent-chief-architect"]
 why = "It coaches the Technology Architecture through bmad-facilitate and models it as the Technology layer of the shared model, with the gap analysis, the rule check and the export; Vijay runs the same workflow with a persona."
+
+[[routes]]
+kind = "intent"
+when = "The user wants to scope or start delivering one initiative from the enterprise roadmap: turn a Work Package or candidate roadmap component into a solution design, or settle with both architects where the enterprise scope ends and the solution design begins."
+recommend = "aea-agent-chief-architect"
+alt = ["bmad-agent-architect"]
+why = "Vijay builds the context package from the model and hands it to Winston, in Party Mode when the boundary is contested; Winston designs inside that scope."
 
 [[slots]]
 module = "method"

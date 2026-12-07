@@ -2,6 +2,8 @@
 
 Approved 2026-12-01 (Chief Architect / project owner). Locked for v0.2.0 (Phase C), v0.3.0 (Phase D) and v0.4.0 (Preliminary). Later phases add rule-pack data only: no model-schema change, no checker change.
 
+**Amended 2026-12-07 for v0.5.0 (Phases E and F):** see [aea-phase-ef-model-contract.md](aea-phase-ef-model-contract.md). It adds the `implementation` layer (`implementation.yaml`), the prefixes `wp-`, `pl-`, `gap-`, `dlv-` and `iev-`, widens the Phase A, C and D source patterns to accept `Migration Plan, <section>, <label>`, and lifts the "no checker change" lock for the model schema, two built-in views (`roadmap.md`, `gaps.md`) and a `subject_gap` filter on generic checks.
+
 This contract is original design work. It carries no specification text and no specification section references. Every rule in `aea-rules.yaml` states its own `rationale` and how it was signed off (`verified_via`).
 
 ## Model files

@@ -30,6 +30,12 @@ Have the `bmad-facilitate` skill coach the Architecture Principles rather than d
 
 If `bmad-facilitate` is not installed, say so and offer `npx skills add bmad-code-org/BMAD-METHOD --skill bmad-facilitate`.
 
+## The ARB Charter (optional)
+
+Principles need someone to apply them. Once the principles are settled, and only then, offer to coach an Architecture Review Board Charter when the inputs name no board, no dispensation authority, or a board without written decision rights; when the user asks for one directly, coach it in the same way. Skip the offer when the user declines, or when a charter already exists and nobody asks to revise it.
+
+Have `bmad-facilitate` coach it with the template `aea-arb-charter`, the same intents as above, and the settled Architecture Principles as an input, so its dispensation section and the principles' agree. The charter is a document only: it writes nothing to the model. A charter decision that binds the architecture, such as a condition every proposal must meet, is a question for the user whether to record as a principle here; anything it leaves open is an open decision in the charter, and one that concerns a principle goes into `open_questions` with `about` set to that principle's id.
+
 ## The model
 
 Once the document meets its template's `done when` and the user has confirmed it (headless, meeting `done when` is the confirmation), write each principle into `{architecture_repository}/model/motivation.yaml` in the shape `uv run "{project-root}/_bmad/aea/scripts/aea_model.py" schema` prints, which you read first.
@@ -46,7 +52,7 @@ Once the document meets its template's `done when` and the user has confirmed it
 1. Check with `uv run "{project-root}/_bmad/aea/scripts/aea_model.py" check --repository "{architecture_repository}" --rule-pack "{rule_pack}" --phase preliminary --report "{architecture_repository}/views/check-report.md"` and fix every error that is a modelling mistake. When the model already holds Phase A, also run `check --phase a` without `--report`: the principles written this run must pass its source check too.
 2. Render with `uv run "{project-root}/_bmad/aea/scripts/aea_model.py" render --repository "{architecture_repository}" --rule-pack "{rule_pack}"`, and export with `uv run "{project-root}/_bmad/aea/scripts/aea_model.py" export --format archimate-xml --repository "{architecture_repository}" --rule-pack "{rule_pack}"`.
 3. When a snapshot was taken, run `uv run "{project-root}/_bmad/aea/scripts/aea_model.py" diff --repository "{architecture_repository}" --since "{architecture_repository}/views/.snapshot.json" --phase preliminary`, and put to the user every entry under `added_outside_phase`, `changed_outside_phase` and `relationships_outside_phase`, since this phase writes only Principles, and every principle under `removed`, since later phases cite those ids.
-4. Report where the document and model are, the check's counts, its `open_questions` with their owners, and its `assumptions`.
+4. Report where the document, the ARB Charter if one was written, and the model are, the check's counts, its `open_questions` with their owners, and its `assumptions`.
 5. Name the next step: Phase A, the `aea-phase-a-vision` skill, whose vision inherits these principles.
 6. Run `{workflow.on_complete}`.
 
