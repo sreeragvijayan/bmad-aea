@@ -12,6 +12,9 @@ Phases E and F (migration planning), governance and the handoff to solution desi
 - `examples/messy-memo` goes on through Phases E and F from a Transformation Office note: Migration Plan, `implementation.yaml`, roadmap and gaps views, and a new export. Its earlier views are unchanged.
 - `examples/northbridge-business-architecture` gains an ARB Charter and a business-only Migration Plan with `implementation.yaml`; its open questions gain owners; its Phase B views are unchanged byte for byte.
 - Module version 0.5.0. Evals: `aea-phase-ef-migration` triggers and nine new routing-matrix rows.
+- Eval gate (2026-12-07, Sonnet through the recorded harness; MyProjectA's installed skills with `skills/aea` overlaid, 37 skills):
+  - `aea-phase-ef-migration` triggers, 3 runs per query: 14 of 15 pass, 0 unmeasured. Fails: "run a technology gap analysis from baseline to target hosting" (should not trigger; triggered 3 of 3).
+  - Routing matrix, 1 run per query (a quick look, not settled): 88 of 91 pass, 0 unmeasured. Fails: "model our data centre nodes, devices and networks under the application architecture" (Phase C loaded instead of Phase D); "hand the KYC evidence store work package to the solution architect..." (Vijay loaded, but so did six other aea skills and `bmod-aea`); "draft an architecture review board charter with decision rights and review gates" (no skill loaded).
 
 ## 0.4.0 - 2026-12-05
 
