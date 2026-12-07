@@ -66,10 +66,10 @@ class RulePackV05Test(unittest.TestCase):
         self.pack = aea_model.RulePack(self.data, PACK)
 
     def test_pack_is_050_with_nothing_unverified(self):
-        self.assertEqual(self.data["version"], "0.6.0")
+        self.assertEqual(self.data["version"], base.PACK_VERSION)
         statuses = [e["status"] for _, e in self.pack.entries()]
-        self.assertEqual((statuses.count("unverified"), statuses.count("verified"), statuses.count("house-rule")), (0, 90, 49))
-        self.assertEqual(sorted(self.pack.phases), ["a", "b", "c", "d", "preliminary"])
+        self.assertEqual((statuses.count("unverified"), statuses.count("verified"), statuses.count("house-rule")), tuple(base.PACK_STATUS.values()))
+        self.assertEqual(sorted(self.pack.phases), ["a", "b", "c", "d", "ef", "preliminary"])
 
     def test_technology_element_mappings(self):
         expected = {"Device": ("E37", "Device"), "Communication Network": ("E38", "Communication Network"), "Path": ("E39", "Path"),
@@ -142,7 +142,7 @@ class RulePackV05Test(unittest.TestCase):
 
     def test_phase_d_views(self):
         files = [v["file"] for v in self.pack.views]
-        self.assertEqual(files[-4:-1], ["technology-portfolio.md", "technology-application.md", "deployment.md"])  # principles.md (v0.4) follows
+        self.assertEqual(files[-5:-2], ["technology-portfolio.md", "technology-application.md", "deployment.md"])  # principles.md (v0.4) and work-packages.md (v0.5) follow
 
 
 class PhaseDTest(unittest.TestCase):

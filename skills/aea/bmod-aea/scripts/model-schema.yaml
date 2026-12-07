@@ -3,7 +3,8 @@
 # rest of strategy.yaml, business.yaml and, for Locations, other.yaml; Phase C adds
 # application.yaml (applications, their services and the Data Entities, all ArchiMate
 # Application layer) and may append Requirements and Constraints to motivation.yaml and `owns`
-# links to business.yaml; Phase D adds technology.yaml.
+# links to business.yaml; Phase D adds technology.yaml; Phases E and F add implementation.yaml
+# (shape at the end of this file) and may append `assignment` links to business.yaml.
 
 layer: business            # one of the rule pack's layers; must match the file name
 
@@ -36,3 +37,38 @@ open_questions:
   - about: cap-customer-onboarding   # element id, or "model"; an unowned capability needs one about it
     question: Does Retail Banking or Group Operations own onboarding for SME customers?
     owner: Chief Executive   # optional; the role that should decide it
+
+# --- implementation.yaml (Phases E and F) -------------------------------------------------
+# Same shape; the elements plan the change Phases B-D assessed with `gap`. Prefixes: wp- Work
+# Package, dlv- Deliverable, iev- Implementation Event, pl- Plateau, gap- Gap. A `Gap` element
+# names one difference between two Plateaus; it is not the `gap` field above.
+#
+# layer: implementation
+# elements:
+#   - id: pl-transition-1
+#     type: Plateau
+#     name: Transition 1 - digital onboarding live
+#     source: "Migration Plan, Transition Architectures, PL2"
+#     order: 2             # optional; sequences Plateaus ahead of `triggering`
+#   - id: wp-kyc-platform
+#     type: Work Package
+#     name: KYC platform
+#     source: "Migration Plan, Work Packages, WP1"
+#   - id: dlv-kyc-service-live
+#     type: Deliverable
+#     name: KYC service in production
+#     source: "Migration Plan, Work Packages, DL1"
+#   - id: gap-manual-kyc
+#     type: Gap
+#     name: Manual to automated KYC
+#     source: "Migration Plan, Gaps, GAP1"
+# relationships:
+#   - {source: wp-kyc-platform, type: realization, target: dlv-kyc-service-live}
+#   - {source: dlv-kyc-service-live, type: realization, target: app-kyc-service}   # a Phase C element
+#   - {source: pl-transition-1, type: aggregation, target: app-kyc-service}
+#   - {source: pl-baseline, type: triggering, target: pl-transition-1}
+#   - {source: gap-manual-kyc, type: association, target: pl-baseline}
+#   - {source: gap-manual-kyc, type: association, target: pl-transition-1}
+#   - {source: wp-kyc-platform, type: association, target: gap-manual-kyc}
+# Who carries out a Work Package is an `assignment` from a Business Actor or Role, kept in
+# business.yaml with its source: {source: ou-group-operations, type: assignment, target: wp-kyc-platform}

@@ -12,7 +12,7 @@ TOGAF® Phases E (Opportunities and Solutions) and F (Migration Planning) are bu
 |---|---|
 | A seventh layer, `implementation`, and its file `implementation.yaml` | The pack's `layers` list is data, but the model schema (`model-schema.yaml`, printed by `aea_model.py schema`) documents each layer file's shape, and the implementation elements need their own example. |
 | Built-in views `roadmap.md` and `gaps.md` | Both order Plateaus along a `triggering` chain and place each Work Package on the first Plateau its Deliverables reach. Neither a `catalog` nor a `matrix` view can sequence or traverse two steps. |
-| An optional `subject_gap` filter on `kind: related` and `kind: reaches` checks | "Every new or enhanced element is delivered by a Work Package" needs a check limited to elements by their `gap` value; a type list alone cannot say it. |
+| An optional `subject_gap` filter on `kind: related` and `kind: reaches` checks, and `max_steps` on `kind: reaches` | "Every new or enhanced element is delivered by a Work Package" needs a check limited to elements by their `gap` value, and a walk of at most two steps (Work Package to Deliverable to element, or Work Package to Gap to element) so it cannot wander through Plateaus to an unrelated Work Package; a type list and an unbounded walk cannot say it. |
 | `--phase ef` naming in help text, Vijay's `{phase}`, and the export | No code branch: `ef` is a phase key like any other. The exchange export already writes `xsi:type` as the ArchiMate type name with spaces removed (`WorkPackage`, `Deliverable`, `ImplementationEvent`, `Plateau`, `Gap`) and `Triggering` relationships; v0.5.0 adds tests that hold it to that, and no new property definitions, so earlier exports do not move. |
 
 The two built-in views are written only when the model holds a Work Package, Plateau or Gap, so a model without Phase E/F renders exactly as before.
@@ -43,7 +43,7 @@ Phase E/F cites `Migration Plan, <section>, <label>` (labels such as `WP1`, `DL1
 
 ## Relationships
 
-Candidates, smoke-test labels F1-F8. None enters the pack until it has passed practitioner review and a local Archi import of `tmp/phase-ef-archi-smoke.xml` with 0 validator errors; each then takes the next free R id (from R63) with `status: verified` and `verified_via: [practitioner-review, archi-import]`. A candidate the validator rejects stays out and is listed below with its result. Nothing ships `unverified`.
+Smoke-test labels F1-F8. A throwaway model with one relationship per candidate, each named by its label, was exported with the checker's own exporter (`tmp/phase-ef-archi-smoke.xml`, 21 elements, 45 relationships) and imported into Archi on 2026-12-07: 0 validator errors (only the 66 unused-element and unused-relationship warnings expected of a model with no diagrams). Every candidate passed, F2k and F5d included, and entered the pack as below with `status: verified` and `verified_via: [practitioner-review, archi-import]`. Nothing ships `unverified`.
 
 | Label | Source | Relationship | Target |
 |---|---|---|---|
@@ -62,7 +62,21 @@ Candidates, smoke-test labels F1-F8. None enters the pack until it has passed pr
 | F7c, F7d | Deliverable | realization | Requirement, Constraint |
 | F8a, F8b | Gap | association | Plateau, Capability (R01 already allows; in the smoke model only to confirm the import) |
 
-Gap association with any element needs no rule of its own: R01 allows association between any two elements.
+| Rule | Source | Relationship | Target | Smoke test |
+|---|---|---|---|---|
+| R63 | Work Package | realization | Deliverable | F1 |
+| R64 | Deliverable | realization | the ten core targets of F2a-F2j | F2a-F2j |
+| R65 | Deliverable | realization | Plateau | F2k |
+| R66 | Plateau | aggregation, composition | the ten core targets | F3a-F3t |
+| R67 | Plateau | triggering | Plateau | F4 |
+| R68 | Work Package | triggering | Work Package, Implementation Event | F5a, F5c |
+| R69 | Implementation Event | triggering | Work Package, Plateau | F5b, F5d |
+| R70 | Business Actor | assignment | Work Package | F6a |
+| R71 | Business Role | assignment | Work Package | F6b |
+| R72 | Work Package | realization | Requirement, Constraint | F7a, F7b |
+| R73 | Deliverable | realization | Requirement, Constraint | F7c, F7d |
+
+Gap association with any element needs no rule of its own: R01 allows association between any two elements. F8a and F8b confirmed the import.
 
 ## Checks
 
@@ -77,7 +91,7 @@ Gap association with any element needs no rule of its own: R01 allows associatio
 | G41 | `deliverable-realizes` | related | every Deliverable realizes at least one target element or Plateau (pending with an open question) |
 | G42 | `gap-between-plateaus` | related | every Gap is associated with exactly two Plateaus |
 | G43 | `work-package-owned` | related | every Work Package has an Organization Unit, Actor or Role assigned to it (pending with an open question) |
-| G44 | `change-delivered` | reaches, `subject_gap: [new, enhanced]` | every new or enhanced Phase B-D element is reached from a Work Package along realization (through its Deliverable) or association (through a Gap the Work Package is associated with); pending with an open question |
+| G44 | `change-delivered` | reaches, `subject_gap: [new, enhanced]`, `max_steps: 2` | every new or enhanced Phase B-D element is reached from a Work Package along realization (through its Deliverable) or association (through a Gap the Work Package is associated with); pending with an open question |
 
 Eliminated elements are skipped by every generic check, as before; retiring one is recorded by associating it with a Gap.
 

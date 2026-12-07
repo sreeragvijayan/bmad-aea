@@ -14,8 +14,9 @@ of The Open Group; this project is not affiliated with it.
 Commands, each printing one JSON object on stdout:
   check     schema, relationship and (with --phase, any phase the rule pack defines) completeness
             checks; --report writes Markdown
-  render    writes Markdown views, gap analysis included, to <repository>/views/, plus each view in
-            the rule pack's `views` whose row types the model holds; refuses a model with schema errors
+  render    writes Markdown views, gap analysis included, to <repository>/views/, plus roadmap.md and
+            gaps.md when the model holds Phase E/F implementation elements, plus each view in the
+            rule pack's `views` whose row types the model holds; refuses a model with schema errors
   export    --format archimate-xml: an ArchiMate 3.2 Model Exchange File Format file (elements and
             relationships, no diagrams) to <repository>/exports/archimate-model.xml or --out;
             refuses a model that fails `check`. An `access` relationship's `access` mode becomes
@@ -59,7 +60,8 @@ ACCESS_TYPES = {"access": "Access", "read": "Read", "write": "Write", "readwrite
 CHECK_KINDS = ("related", "reaches")  # generic completeness checks, configured entirely in the rule pack
 VIEW_KINDS = ("catalog", "matrix")
 VIEW_FIELDS = ("name", "id", "type", "description", "source", "gap", "gap_note")
-BUILT_IN_VIEWS = ("capability-map.md", "value-streams.md", "ownership.md", "motivation-trace.md", "gap-analysis.md", "check-report.md")
+BUILT_IN_VIEWS = ("capability-map.md", "value-streams.md", "ownership.md", "motivation-trace.md", "gap-analysis.md", "roadmap.md", "gaps.md", "check-report.md")
+IMPLEMENTATION_VIEW_TYPES = ("Work Package", "Plateau", "Gap")  # roadmap.md and gaps.md are written only when the model holds one
 VIEW_FILE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 GAP_STATUSES = ("unchanged", "enhanced", "new", "eliminated")
 ARCHIMATE_NS = "http://www.opengroup.org/xsd/archimate/3.0/"
@@ -259,6 +261,8 @@ def generic_check_problems(entry: dict) -> list[str]:
     problems = [] if names_list(entry.get("subject")) else ["`subject` must be a list of TOGAF or ArchiMate type names"]
     if entry.get("pending") is not None and not isinstance(entry["pending"], bool):
         problems.append("`pending` must be true or false")
+    if entry.get("subject_gap") is not None and (not isinstance(entry["subject_gap"], list) or not entry["subject_gap"] or any(g not in GAP_STATUSES for g in entry["subject_gap"])):
+        problems.append(f"`subject_gap` must be a list of gap values: {', '.join(GAP_STATUSES)}")
     if kind == "related":
         if entry.get("direction") not in ("out", "in"):
             problems.append("`direction` must be `out` (subject is the source) or `in` (subject is the target)")
@@ -278,6 +282,9 @@ def generic_check_problems(entry: dict) -> list[str]:
             problems.append("`along` must be a list of {relationship, direction: out | in}")
         if not names_list(entry.get("anchors")):
             problems.append("`anchors` must be a list of TOGAF or ArchiMate type names")
+        value = entry.get("max_steps")
+        if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 1):
+            problems.append("`max_steps` must be a whole number, 1 or more")
     return problems
 
 
@@ -599,6 +606,14 @@ def matches(element: dict, names, pack: RulePack) -> bool:
     return element.get("type") in names or archimate_type(element, pack) in names
 
 
+def is_subject(model: Model, pack: RulePack, check: dict, eid: str) -> bool:
+    """A generic check's subject: not being eliminated, of a `subject` type, and of a `subject_gap` value when one is set."""
+    el = model.elements[eid]
+    if eliminated(model, eid) or not matches(el, check["subject"], pack):
+        return False
+    return check.get("subject_gap") is None or el.get("gap") in check["subject_gap"]
+
+
 def pending_or_error(model: Model, check: dict, eid: str, message: str, asked_about: set, findings: list):
     el = model.elements[eid]
     if check.get("pending") and eid in asked_about:
@@ -623,7 +638,7 @@ def check_related(model: Model, pack: RulePack, check: dict, asked_about: set, f
     shape = f"{arrow} {' or '.join(check['other'])}" if out else f"{' or '.join(check['other'])} {arrow} it"
     for eid in sorted(model.elements):
         el = model.elements[eid]
-        if eliminated(model, eid) or not matches(el, check["subject"], pack):
+        if not is_subject(model, pack, check, eid):
             continue
         count = len(linked[eid])
         if count < low:
@@ -633,7 +648,7 @@ def check_related(model: Model, pack: RulePack, check: dict, asked_about: set, f
 
 
 def check_reaches(model: Model, pack: RulePack, check: dict, asked_about: set, findings: list):
-    """`kind: reaches`: each subject reaches an `anchors` element along the `along` steps, in any order."""
+    """`kind: reaches`: each subject reaches an `anchors` element along the `along` steps, in any order, within `max_steps` when set."""
     steps = defaultdict(set)
     allowed = {(s["relationship"], s["direction"]) for s in check["along"]}
     for rel in model.relationships:
@@ -645,22 +660,27 @@ def check_reaches(model: Model, pack: RulePack, check: dict, asked_about: set, f
         if (rel.get("type"), "in") in allowed:
             steps[t["id"]].add(s["id"])
     path = ", ".join(f"{s['relationship']} {s['direction']}" for s in check["along"])
+    limit = check.get("max_steps")
+    within = f" within {limit} steps" if limit else ""
     for eid in sorted(model.elements):
         el = model.elements[eid]
-        if eliminated(model, eid) or not matches(el, check["subject"], pack):
+        if not is_subject(model, pack, check, eid):
             continue
-        seen, queue, found = {eid}, deque([eid]), False
+        seen, queue, found = {eid}, deque([(eid, 0)]), False
         while queue and not found:
-            for nxt in sorted(steps[queue.popleft()]):
+            node, depth = queue.popleft()
+            if limit and depth >= limit:
+                continue
+            for nxt in sorted(steps[node]):
                 if nxt in seen:
                     continue
                 if matches(model.elements[nxt], check["anchors"], pack):
                     found = True
                     break
                 seen.add(nxt)
-                queue.append(nxt)
+                queue.append((nxt, depth + 1))
         if not found:
-            pending_or_error(model, check, eid, f"{el['type']} reaches no {', '.join(check['anchors'])} along {path}", asked_about, findings)
+            pending_or_error(model, check, eid, f"{el['type']} reaches no {', '.join(check['anchors'])} along {path}{within}", asked_about, findings)
 
 
 def check_completeness(model: Model, pack: RulePack, phase: str, findings: list):
@@ -1095,6 +1115,146 @@ def render_pack_view(model: Model, pack: RulePack, view: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+# ---------------------------------------------------------------- Phase E/F views
+
+
+def of_type(model: Model, pack: RulePack, eid: str, kind: str) -> bool:
+    return archimate_type(model.elements[eid], pack) == kind
+
+
+def plateau_sequence(model: Model, pack: RulePack) -> list[str]:
+    """Plateaus in migration order: by `order` where set, then along `triggering`, then by name."""
+    return triggering_order(model, [e for e in model.elements if of_type(model, pack, e, "Plateau")])
+
+
+def triggering_order(model: Model, ids: list[str]) -> list[str]:
+    """`ids` ordered so each comes after what triggers it among them; ties by `order`, then name. A cycle keeps the rest by order and name."""
+    nxt, waiting = defaultdict(set), {p: 0 for p in ids}
+    for rel in model.relationships:
+        if rel.get("type") == "triggering" and rel.get("source") in waiting and rel.get("target") in waiting and rel["source"] != rel["target"]:
+            if rel["target"] not in nxt[rel["source"]]:
+                nxt[rel["source"]].add(rel["target"])
+                waiting[rel["target"]] += 1
+    key = lambda p: (model.elements[p].get("order") if isinstance(model.elements[p].get("order"), int) else float("inf"), name(model, p), p)
+    ready, ordered = sorted((p for p in ids if not waiting[p]), key=key), []
+    while ready:
+        p = ready.pop(0)
+        ordered.append(p)
+        for q in nxt[p]:
+            waiting[q] -= 1
+            if not waiting[q]:
+                ready = sorted(ready + [q], key=key)
+    return ordered + sorted((p for p in ids if p not in ordered), key=key)
+
+
+def targets(model: Model, pack: RulePack, eid: str, relationships: tuple, direction: str = "out", kinds: tuple | None = None) -> list[str]:
+    found = []
+    for relationship in relationships:
+        found += [o for o, _ in linked_ids(model, pack, eid, relationship, direction) if kinds is None or archimate_type(model.elements[o], pack) in kinds]
+    return list(dict.fromkeys(found))
+
+
+def names_of(model: Model, ids) -> str:
+    return ", ".join(f"{cell_text(name(model, e))} `{e}`" for e in ids)
+
+
+def work_package_plateaus(model: Model, pack: RulePack, sequence: list[str]) -> dict[str, str | None]:
+    """Each Work Package on the first Plateau its Deliverables realize, or that holds what they realize."""
+    holds = {p: set(targets(model, pack, p, ("aggregation", "composition"))) for p in sequence}
+    placed = {}
+    for wp in (e for e in model.elements if of_type(model, pack, e, "Work Package")):
+        realized = {t for d in targets(model, pack, wp, ("realization",), kinds=("Deliverable",)) for t in targets(model, pack, d, ("realization",))}
+        placed[wp] = next((p for p in sequence if p in realized or holds[p] & realized), None)
+    return placed
+
+
+def delivered(model: Model, pack: RulePack) -> set[str]:
+    """Elements a Work Package reaches: through a Deliverable that realizes them, or a Gap both are associated with."""
+    reached = set()
+    for wp in (e for e in model.elements if of_type(model, pack, e, "Work Package")):
+        for d in targets(model, pack, wp, ("realization",), kinds=("Deliverable",)):
+            reached |= set(targets(model, pack, d, ("realization",)))
+        for gap in targets(model, pack, wp, ("association",), "out", ("Gap",)) + targets(model, pack, wp, ("association",), "in", ("Gap",)):
+            reached |= set(targets(model, pack, gap, ("association",), "out") + targets(model, pack, gap, ("association",), "in"))
+    return reached
+
+
+def render_roadmap(model: Model, pack: RulePack) -> str:
+    sequence = plateau_sequence(model, pack)
+    placed = work_package_plateaus(model, pack, sequence)
+    lines = ["# Migration roadmap", "", GENERATED_NOTE.format(command="render"), "",
+             "Plateaus in migration order (by `order` where set, then along `triggering`, then by name), each Work Package under the first Plateau its Deliverables reach, in the order `triggering` sets among them.", ""]
+    lines += ["## Plateaus", ""]
+    if not sequence:
+        lines += ["No Plateau in the model yet.", ""]
+    else:
+        lines += ["| # | Plateau | Holds | Next |", "|---|---|---|---|"]
+        for i, p in enumerate(sequence, 1):
+            held = targets(model, pack, p, ("aggregation", "composition"))
+            following = targets(model, pack, p, ("triggering",), kinds=("Plateau",))
+            lines.append(f"| {i} | {cell_text(name(model, p))} `{p}` | {len(held)} element{'' if len(held) == 1 else 's'} | {names_of(model, following)} |")
+        lines.append("")
+    by_trigger = {w: i for i, w in enumerate(triggering_order(model, list(placed)))}
+    rows = sorted(placed, key=lambda w: (sequence.index(placed[w]) if placed[w] else len(sequence), by_trigger[w]))
+    lines += ["## Work packages", ""]
+    if not rows:
+        lines += ["No Work Package in the model yet.", ""]
+    for plateau in list(dict.fromkeys(placed[w] for w in rows)):
+        lines += [f"### {'Towards ' + name(model, plateau) + ' `' + plateau + '`' if plateau else 'Not placed on a Plateau'}", "",
+                  "| Work package | Carried out by | Deliverables | Realizes | Triggered by | Triggers |", "|---|---|---|---|---|---|"]
+        for wp in (w for w in rows if placed[w] == plateau):
+            deliverables = targets(model, pack, wp, ("realization",), kinds=("Deliverable",))
+            realized = list(dict.fromkeys(t for d in deliverables for t in targets(model, pack, d, ("realization",))))
+            lines.append("| " + " | ".join([
+                f"{cell_text(name(model, wp))} `{wp}`",
+                names_of(model, targets(model, pack, wp, ("assignment",), "in")),
+                names_of(model, deliverables),
+                names_of(model, realized),
+                names_of(model, targets(model, pack, wp, ("triggering",), "in")),
+                names_of(model, targets(model, pack, wp, ("triggering",), "out")),
+            ]) + " |")
+        lines.append("")
+    events = sorted((e for e in model.elements if of_type(model, pack, e, "Implementation Event")), key=lambda e: (name(model, e), e))
+    if events:
+        lines += ["## Implementation events", "", "| Event | Triggered by | Triggers |", "|---|---|---|"]
+        lines += [f"| {cell_text(name(model, e))} `{e}` | {names_of(model, targets(model, pack, e, ('triggering',), 'in'))} | {names_of(model, targets(model, pack, e, ('triggering',), 'out'))} |" for e in events]
+        lines.append("")
+    reached, gap_types = delivered(model, pack), set(pack.gap_types())
+    missing = sorted((e for e, el in model.elements.items() if el.get("gap") in ("new", "enhanced") and el["type"] in gap_types and e not in reached), key=lambda e: (name(model, e), e))
+    lines += ["## Not on the roadmap yet", ""]
+    lines += [f"- **{model.elements[e]['gap']}** {model.elements[e]['type']} {name(model, e)} `{e}`" for e in missing] or ["Every new or enhanced element is reached by a Work Package."]
+    return "\n".join(lines) + "\n"
+
+
+def render_gaps(model: Model, pack: RulePack) -> str:
+    sequence = plateau_sequence(model, pack)
+    rank = {p: i for i, p in enumerate(sequence)}
+    lines = ["# Gaps", "", GENERATED_NOTE.format(command="render"), "",
+             "Each Gap between two Plateaus (in migration order), the elements it concerns and the Work Packages that close it: those associated with the Gap, or whose Deliverables realize an element it concerns.", ""]
+    gaps = []
+    for g in (e for e in model.elements if of_type(model, pack, e, "Gap")):
+        linked = targets(model, pack, g, ("association",), "out") + targets(model, pack, g, ("association",), "in")
+        plateaus = sorted((e for e in linked if e in rank), key=rank.get)
+        gaps.append((g, plateaus, [e for e in linked if e not in rank and not of_type(model, pack, e, "Work Package")], [e for e in linked if of_type(model, pack, e, "Work Package")]))
+    gaps.sort(key=lambda x: (rank.get(x[1][0], len(rank)) if x[1] else len(rank), name(model, x[0]), x[0]))
+    if not gaps:
+        return "\n".join(lines + ["No Gap in the model yet."]) + "\n"
+    lines += ["| Gap | From | To | Concerns | Closed by |", "|---|---|---|---|---|"]
+    for g, plateaus, concerns, wps in gaps:
+        closing = list(wps)
+        for wp in (e for e in model.elements if of_type(model, pack, e, "Work Package")):
+            realized = {t for d in targets(model, pack, wp, ("realization",), kinds=("Deliverable",)) for t in targets(model, pack, d, ("realization",))}
+            if realized & set(concerns) and wp not in closing:
+                closing.append(wp)
+        start = names_of(model, plateaus[:1]) if plateaus else ""
+        end = names_of(model, plateaus[1:]) if len(plateaus) > 1 else ""
+        concern_text = names_of(model, concerns)
+        if model.elements[g].get("description"):
+            concern_text = cell_text(model.elements[g]["description"]) + (f" ({concern_text})" if concern_text else "")
+        lines.append(f"| {cell_text(name(model, g))} `{g}` | {start} | {end} | {concern_text} | {names_of(model, sorted(closing, key=lambda w: (name(model, w), w)))} |")
+    return "\n".join(lines) + "\n"
+
+
 # ---------------------------------------------------------------- export
 
 
@@ -1190,6 +1350,10 @@ def run_render(args) -> int:
         for file, render in (("capability-map.md", render_capability_map), ("value-streams.md", render_value_streams), ("ownership.md", render_ownership), ("motivation-trace.md", render_motivation_trace), ("gap-analysis.md", render_gap_analysis)):
             (views / file).write_text(render(model, pack), encoding="utf-8", newline="\n")
             written.append(str(views / file))
+        if any(el["type"] in IMPLEMENTATION_VIEW_TYPES for el in model.elements.values()):
+            for file, render in (("roadmap.md", render_roadmap), ("gaps.md", render_gaps)):
+                (views / file).write_text(render(model, pack), encoding="utf-8", newline="\n")
+                written.append(str(views / file))
         for view in pack.views:
             if any(matches(el, view["rows"], pack) for el in model.elements.values()):
                 (views / view["file"]).write_text(render_pack_view(model, pack, view), encoding="utf-8", newline="\n")
@@ -1445,7 +1609,7 @@ def main(argv=None) -> int:
     check = sub.add_parser("check", help="check the model against the schema and rule pack")
     check.add_argument("--repository", required=True, help="architecture repository folder holding model/")
     check.add_argument("--rule-pack", help="rule pack YAML (default: the one beside this script)")
-    check.add_argument("--phase", help="also apply this ADM phase's forbidden relationships and completeness (any phase in the rule pack, such as a, b, c or d)")
+    check.add_argument("--phase", help="also apply this ADM phase's forbidden relationships and completeness (any phase in the rule pack, such as preliminary, a, b, c, d or ef)")
     check.add_argument("--report", help="write the findings as Markdown to this file")
     render = sub.add_parser("render", help="write Markdown views to <repository>/views/")
     render.add_argument("--repository", required=True)

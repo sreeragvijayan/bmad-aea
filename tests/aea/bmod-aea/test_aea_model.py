@@ -20,6 +20,10 @@ spec = importlib.util.spec_from_file_location("aea_model", SCRIPT)
 aea_model = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(aea_model)
 
+# The shipped rule pack's version and rule counts by status; every phase's tests read them from here.
+PACK_VERSION = "0.7.0"
+PACK_STATUS = {"unverified": 0, "verified": 103, "house-rule": 60}
+
 
 def valid_model():
     return {
@@ -108,7 +112,7 @@ class AeaModelTest(unittest.TestCase):
         self.assertTrue(result["ok"])
         self.assertEqual(result["counts"]["open_questions"], 1)
         self.assertEqual(result["counts"]["unverified_rules_in_pack"], 0)
-        self.assertEqual(result["rules_by_status"], {"unverified": 0, "verified": 90, "house-rule": 49})
+        self.assertEqual(result["rules_by_status"], PACK_STATUS)
 
     def test_capability_without_owner_fails(self):
         model = valid_model()
@@ -214,13 +218,13 @@ class AeaModelTest(unittest.TestCase):
         code, result = self.run_cli("rules", "--unverified")
         self.assertEqual((code, result["count"]), (0, 0))
         _, everything = self.run_cli("rules")
-        self.assertEqual(everything["count"], 139)
+        self.assertEqual(everything["count"], sum(PACK_STATUS.values()))
         ids = [e["id"] for e in everything["entries"]]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertNotIn("R32", ids)
-        self.assertTrue(all(e["status"] in ("verified", "house-rule") and e["verified_on"] in ("2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03") for e in everything["entries"]))
+        self.assertTrue(all(e["status"] in ("verified", "house-rule") and e["verified_on"] in ("2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-07") for e in everything["entries"]))
         _, house = self.run_cli("rules", "--status", "house-rule")
-        self.assertEqual(sorted(e["id"] for e in house["entries"]), ["E30", "E31"] + [f"E{i}" for i in range(32, 43)] + [f"G0{i}" for i in range(1, 10)] + [f"G{i}" for i in range(10, 37)])
+        self.assertEqual(sorted(e["id"] for e in house["entries"]), sorted(["E30", "E31"] + [f"E{i}" for i in range(32, 43)] + ["E45", "E46", "E47"] + [f"G0{i}" for i in range(1, 10)] + [f"G{i}" for i in range(10, 45)]))
 
     def test_two_owners_fail(self):
         model = valid_model()
