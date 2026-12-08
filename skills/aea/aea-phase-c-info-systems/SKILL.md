@@ -1,6 +1,6 @@
 ---
 name: aea-phase-c-info-systems
-description: 'Builds TOGAF® Phase C information systems architecture, data and application together, as an ArchiMate® model. Use when the user says ''run phase C'', ''model our application portfolio'', ''map applications to data'', ''which applications support which processes'', ''who owns each application'', ''run an application gap analysis'' or ''check the application architecture against ArchiMate''.'
+description: 'Builds TOGAF® Phase C information systems architecture, data and application together, as an ArchiMate® model. Use when the user says ''run phase C'', ''model our application portfolio'', ''map applications to data'', ''which applications support which processes'', ''who owns each application'', ''run an application gap analysis'' or ''check the application architecture against ArchiMate''. The platforms, nodes, devices and networks under the applications belong to Phase D.'
 ---
 # Phase C: Information Systems Architecture
 

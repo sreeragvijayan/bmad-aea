@@ -1,6 +1,6 @@
 ---
 name: aea-preliminary
-description: 'Sets the enterprise''s architecture principles in the TOGAF® Preliminary Phase, before any one initiative is scoped, and records them as ArchiMate® Principles in the shared model. Use when the user says ''run the preliminary phase'', ''define our architecture principles'', ''set enterprise-wide principles for the architecture practice'', ''write our EA principles catalogue'' or ''check our principles against the model''.'
+description: 'Sets the enterprise''s architecture principles in the TOGAF® Preliminary Phase, before any one initiative is scoped, and records them as ArchiMate® Principles in the shared model. Use when the user says ''run the preliminary phase'', ''define our architecture principles'', ''set enterprise-wide principles for the architecture practice'', ''write our EA principles catalogue'', ''check our principles against the model'', or wants the charter of the architecture review board that applies them: its decision rights, review gates and dispensations.'
 ---
 # Preliminary Phase: Architecture Principles
 

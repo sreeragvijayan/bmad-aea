@@ -1,6 +1,6 @@
 ---
 name: aea-phase-ef-migration
-description: 'Builds TOGAF® Phases E and F, opportunities and solutions and migration planning, as an ArchiMate® model: work packages, deliverables, transition architectures (plateaus), gaps and milestones that take the enterprise from baseline to target. Use when the user says ''run phase E'', ''run phase F'', ''build the architecture roadmap'', ''plan the migration from baseline to target'', ''turn the gap analysis into work packages'', ''define our transition architectures'' or ''check the migration plan against ArchiMate''.'
+description: 'Builds TOGAF® Phases E and F, opportunities and solutions and migration planning, as an ArchiMate® model: once a gap analysis exists, the work packages, deliverables, transition architectures (plateaus) and milestones that close it, in order and with owners. Use when the user says ''run phase E'', ''run phase F'', ''build the architecture roadmap'', ''plan the migration to the target architecture'', ''turn the gap analysis into work packages'', ''define our transition architectures'' or ''check the migration plan against ArchiMate''. Not for running a baseline-to-target gap analysis itself (which belongs to the business, application or technology phase) or handing a work package off to the solution architect (which goes to Vijay, aea-agent-chief-architect).'
 ---
 # Phases E and F: Opportunities, Solutions and Migration Planning
 

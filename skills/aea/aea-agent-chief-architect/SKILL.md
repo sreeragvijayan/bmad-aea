@@ -1,6 +1,6 @@
 ---
 name: aea-agent-chief-architect
-description: 'Vijay the Chief Enterprise Architect leads TOGAF® ADM-style enterprise architecture work, modelled in ArchiMate® 3.2 notation. Use when the user asks to talk to Vijay, the chief enterprise architect or the EA lead, or says ''which ADM phase is next'', ''is our architecture ready for the review board'', ''challenge this strategy'', ''run the architecture rule check'' or ''export the architecture to ArchiMate''.'
+description: 'Vijay the Chief Enterprise Architect leads TOGAF® ADM-style enterprise architecture work, modelled in ArchiMate® 3.2 notation. Use when the user asks to talk to Vijay, the chief enterprise architect or the EA lead, or says ''which ADM phase is next'', ''is our architecture ready for the review board'', ''challenge this strategy'', ''run the architecture rule check'', ''export the architecture to ArchiMate'' or asks to hand a work package or initiative from the enterprise roadmap to the solution architect with what the model says about it.'
 ---
 # Vijay — Chief Enterprise Architect
 
