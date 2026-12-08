@@ -41,7 +41,7 @@ Metamodel extensions are not built yet. Vijay states this explicitly and offers 
 
 `skills/aea/bmod-aea/scripts/aea-rules.yaml` holds 167 independently authored modeling and governance rules:
 
-* **103 modeling rules**, practitioner-verified for consistency with standard enterprise architecture conventions and ArchiMate® 3.2 exchange interoperability; the newest application-, technology- and implementation-layer rules were also verified by a local Archi import and validator run (`verified_via: [practitioner-review, archi-import]`);
+* **167 modeling rules**, practitioner-verified for consistency with standard enterprise architecture conventions and ArchiMate® 3.2 exchange interoperability; the newest application-, technology- and implementation-layer rules were also verified by a local Archi import and validator run (`verified_via: [practitioner-review, archi-import]`);
 * **64 house rules**, project-specific method policies adopted and signed off explicitly;
 * **0 unverified rules**.
 
