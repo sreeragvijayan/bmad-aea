@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0 - unreleased
+
+Phases G (implementation governance) and H (architecture change management).
+
+- **New skill `aea-phase-g-governance`.** Coaches an Implementation Governance document (new template `aea-implementation-governance`) through `bmad-facilitate`: architecture contracts for work packages, compliance assessments, dispensations and build-time change requests. It appends contract conditions and dispensations as Requirements and Constraints to `motivation.yaml`, and review milestones or remediation work to `implementation.yaml`, with `source` `Implementation Governance, <section>, <label>`; a change request that alters the target goes back to the phase that owns it.
+- **New skill `aea-phase-h-change-mgmt`.** Coaches an Architecture Change Management review (new template `aea-change-management`): drift and value-realization observations, and each change request triaged as incremental evolution, a targeted update to the phase that owns it, or a new ADM cycle. It appends what the model must carry, with `source` `Change Management, <section>, <label>`.
+- Vijay: new `IG` and `CM` menu items; knows Phases A to H are built; `RC` and `EX` offer `IG` and `CM`; a design decision on a work package in build comes back through `IG`. `{phase}` is unchanged, since Phases G and H add no layer. Routing gains a route for each.
+- Rule pack 0.8.0 (167 rules: 103 verified, 64 house rules, 0 unverified). Phases `g` and `h` (implementation and motivation layers, Requirement and Constraint types, both append-only) with G45-G48: source tracing and question ownership for each. No new element or relationship rule. Phase A, C, D and E/F source patterns accept `Implementation Governance, <section>, <label>` and `Change Management, <section>, <label>`.
+- No checker logic or model schema change: Phases G and H are rule-pack data. Module version 0.6.0. Evals for the two skills have not been run yet.
+
 ## 0.5.0 - 2026-12-07
 
 Phases E and F (migration planning), governance and the handoff to solution design.

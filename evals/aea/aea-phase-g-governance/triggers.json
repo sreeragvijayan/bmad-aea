@@ -1,0 +1,12 @@
+[
+  {"query": "Run phase G on the KYC platform work package and draft its architecture contract", "should_trigger": true},
+  {"query": "check implementation compliance for our onboarding build against the transition architecture and principles", "should_trigger": true},
+  {"query": "log an architecture dispensation for the legacy auth dependency during Transition 1", "should_trigger": true},
+  {"query": "handle a build-time architecture change request raised by the delivery team on WP2", "should_trigger": true},
+  {"query": "run a Phase G governance review before the KYC work package goes to production", "should_trigger": true},
+  {"query": "record compliance findings and open governance decisions in the EA model", "should_trigger": true},
+  {"query": "review our pull request for the onboarding microservice", "should_trigger": false},
+  {"query": "design the REST API contracts and database schema for WP1", "should_trigger": false},
+  {"query": "build a sprint schedule and budget tracker for the delivery team", "should_trigger": false},
+  {"query": "review post-launch architecture drift across our operating platforms and decide if we need a new ADM cycle", "should_trigger": false}
+]

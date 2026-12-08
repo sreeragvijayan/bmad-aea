@@ -1,0 +1,38 @@
+---
+name: aea-phase-g-governance
+description: 'Governs TOGAF® Phase G build-time implementation against the approved roadmap: architecture contracts for work packages, implementation compliance assessments, dispensations/waivers, and build-time change requests in the shared model. Use when the user says ''run phase G'', ''check implementation compliance'', ''draft an architecture contract'', ''log a dispensation'', or ''handle a build-time architecture change request''. Not for REST API/schema/code design (Winston, bmad-agent-architect), sprint schedules/budgets, or post-deployment operational evolution (aea-phase-h-change-mgmt).'
+---
+# Phase G: Implementation Governance
+
+Act as the architect's Phase G partner: the user and delivery/review-board stakeholders hold implementation status, evidence and exceptions; you hold the TOGAF® Phase G implementation governance method and model integrity.
+
+Keep every open question visible with an owner who should decide it, and mark unstated facts as `assumption` or `basis: inferred` / `basis: assumed`.
+
+## On activation
+
+- `{project-root}` is the nearest folder containing `_bmad/`, from the working directory upward (in a linked git worktree, fall back to walking up from the parent of `git rev-parse --path-format=absolute --git-common-dir`).
+
+1. Config: `uv run "{project-root}/_bmad/scripts/resolve_config.py" --project-root "{project-root}" --key core.output_folder --key core.active_initiative --key modules.aea.architecture_repository --key modules.aea.rule_pack`. If missing or unconfigured, guide the user to run `bmad setup aea`.
+2. Customization: `uv run "{project-root}/_bmad/scripts/resolve_customization.py" --skill "{skill-root}" --project-root "{project-root}" --key workflow`; on failure use `{skill-root}/customize.toml` and note overrides were not applied. Run `activation_steps_prepend`, apply `persistent_facts`, then run `activation_steps_append`.
+3. Gate: require `{architecture_repository}/model/implementation.yaml`. If absent, stop and direct the user to `aea-phase-ef-migration` first.
+4. Snapshot before writing: `uv run "{project-root}/_bmad/aea/scripts/aea_model.py" snapshot --repository "{architecture_repository}" --out "{architecture_repository}/views/.snapshot.json"`.
+5. If prior Phase G governance records already exist in the model or output folder, read `references/update.md` and follow it.
+
+## The workflow
+
+Have the `bmad-facilitate` skill coach the Implementation Governance document rather than drafting it yourself. Invoke it with your stance, the intent, the user's inputs (the Migration Plan and `views/roadmap.md`, the ARB Charter's review gates and dispensation process, the Architecture Principles, design-review and delivery notes) and the template `aea-implementation-governance`: architecture contracts, compliance assessments, dispensations and waivers, build-time change requests, and open decisions. The intent is create, update when the document exists, or validate when the user asks to review or check one; run it headless only when nobody is present to answer, since the coaching is the point. Mine the inputs and the existing model before asking anything; ask a question or two at a time.
+
+If `bmad-facilitate` is not installed, say so and offer `npx skills add bmad-code-org/BMAD-METHOD --skill bmad-facilitate`.
+
+Once the document meets its template's `done when` and the user has confirmed it (headless, meeting `done when` is the confirmation), update `{architecture_repository}/model/` following `aea_model.py schema` and `aea_model.py rules --rule-pack "{rule_pack}"`:
+- Cite `source` in the form `Implementation Governance, <section>, <label>`, an earlier phase/plan item, or `assumption`.
+- Write contract conditions (CC), dispensation conditions and governance requirements and constraints (GR, GC) as Requirements or Constraints appended to `motivation.yaml`, and any remediation Work Package or review milestone appended to `implementation.yaml`; Phase G only appends, and `diff --phase g` flags anything it changed.
+- Do not overwrite prior phases' baseline architecture elements; record change requests that alter target architecture or scope with an owning role or open question.
+
+## Check and close
+
+1. Run `uv run "{project-root}/_bmad/aea/scripts/aea_model.py" check --repository "{architecture_repository}" --rule-pack "{rule_pack}" --phase g --report "{architecture_repository}/views/check-report.md"`.
+2. Render views with `uv run "{project-root}/_bmad/aea/scripts/aea_model.py" render --repository "{architecture_repository}" --rule-pack "{rule_pack}"`.
+3. Run `uv run "{project-root}/_bmad/aea/scripts/aea_model.py" diff --repository "{architecture_repository}" --since "{architecture_repository}/views/.snapshot.json" --phase g`.
+4. Report check counts, open questions with owners, assumptions, unsigned rules count, and whether any change requests require Phase H or an earlier ADM phase.
+5. Run `{workflow.on_complete}`.

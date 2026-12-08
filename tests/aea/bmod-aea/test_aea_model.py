@@ -21,9 +21,9 @@ aea_model = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(aea_model)
 
 # The shipped rule pack's version and rule counts by status; every phase's tests read them from here.
-PACK_VERSION = "0.7.0"
-MODULE_VERSION = "0.5.0"
-PACK_STATUS = {"unverified": 0, "verified": 103, "house-rule": 60}
+PACK_VERSION = "0.8.0"
+MODULE_VERSION = "0.6.0"
+PACK_STATUS = {"unverified": 0, "verified": 103, "house-rule": 64}
 
 
 def valid_model():
@@ -225,7 +225,7 @@ class AeaModelTest(unittest.TestCase):
         self.assertNotIn("R32", ids)
         self.assertTrue(all(e["status"] in ("verified", "house-rule") and e["verified_on"] in ("2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-07") for e in everything["entries"]))
         _, house = self.run_cli("rules", "--status", "house-rule")
-        self.assertEqual(sorted(e["id"] for e in house["entries"]), sorted(["E30", "E31"] + [f"E{i}" for i in range(32, 43)] + ["E45", "E46", "E47"] + [f"G0{i}" for i in range(1, 10)] + [f"G{i}" for i in range(10, 45)]))
+        self.assertEqual(sorted(e["id"] for e in house["entries"]), sorted(["E30", "E31"] + [f"E{i}" for i in range(32, 43)] + ["E45", "E46", "E47"] + [f"G0{i}" for i in range(1, 10)] + [f"G{i}" for i in range(10, 49)]))
 
     def test_two_owners_fail(self):
         model = valid_model()

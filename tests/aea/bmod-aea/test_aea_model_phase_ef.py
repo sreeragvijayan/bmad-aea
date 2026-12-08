@@ -130,7 +130,7 @@ class RulePackV07Test(unittest.TestCase):
         self.data = yaml.safe_load(PACK.read_text(encoding="utf-8"))
         self.pack = aea_model.RulePack(self.data, PACK)
 
-    def test_pack_is_070_with_nothing_unverified(self):
+    def test_pack_has_implementation_layer_with_nothing_unverified(self):
         self.assertEqual(self.data["version"], base.PACK_VERSION)
         self.assertIn("implementation", self.pack.layers)
         self.assertEqual([e["id"] for _, e in self.pack.entries() if e["status"] == "unverified"], [])
@@ -454,7 +454,8 @@ class PhaseEFSkillTest(unittest.TestCase):
         self.assertIn('skill = "aea-phase-ef-migration"', menu)
         routing = self.read("skills", "aea", "bmod-aea", "help", "routing.toml")
         self.assertIn('recommend = "aea-phase-ef-migration"', routing)
-        self.assertIn("Phases G and H", routing)
+        self.assertIn("Phase G (aea-phase-g-governance)", routing)
+        self.assertIn("Phase H (aea-phase-h-change-mgmt)", routing)
         self.assertNotIn("Phases E to H are not built", routing)
 
     def test_messy_memo_plan_cites_only_its_labels(self):
