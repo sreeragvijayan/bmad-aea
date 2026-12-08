@@ -15,6 +15,8 @@
 | **Phase C: Information Systems Architecture** (`aea-phase-c-info-systems`) | Data and application architecture together, on Phase B's model. It coaches the Information Systems Architecture through `bmad-facilitate`, then models Data Entities, logical and physical applications, information system services, interfaces, data access, and application ownership in the Application layer, with an application gap analysis. API, schema, and database design go to BMad's System Architect. |
 | **Phase D: Technology Architecture** (`aea-phase-d-tech-arch`) | The technology under Phase C's applications. It coaches the Technology Architecture through `bmad-facilitate`, then models technology services, system software, nodes, devices, technology functions, deployable artifacts, networks and paths in the Technology layer, and which technology services serve which applications, with a technology gap analysis. Sizing, configuration and product selection go to BMad's System Architect. |
 | **Phases E and F: Migration Planning** (`aea-phase-ef-migration`) | Turns the gap analysis of Phases B to D into the architecture roadmap. It coaches the Migration Plan through `bmad-facilitate`, then models plateaus (baseline, transition and target architectures), gaps between them, work packages, deliverables and implementation events in the Implementation layer, with who carries out each work package and in what order. Schedules and budgets stay with the programme; each work package's design goes to BMad's System Architect. |
+| **Phase G: Implementation Governance** (`aea-phase-g-governance`) | Coaches implementation governance through `bmad-facilitate` (template `aea-implementation-governance`) once a migration roadmap exists: architecture contracts for work packages, compliance assessments against transition/target architectures and principles, dispensations/waivers, and build-time change requests. |
+| **Phase H: Architecture Change Management** (`aea-phase-h-change-mgmt`) | Coaches ongoing change management through `bmad-facilitate` (template `aea-change-management`): drift and value-realization monitoring, change-request triage, and recommendations on incremental evolution versus triggering a new ADM cycle. |
 
 ### Vijay's menu
 
@@ -26,19 +28,21 @@
 | `DA` | Phase C information systems (data and application) architecture |
 | `TA` | Phase D technology architecture |
 | `MP` | Phases E and F migration plan and roadmap |
+| `IG` | Phase G implementation governance: contracts, compliance, dispensations, build-time change requests |
+| `CM` | Phase H architecture change management: drift, value realization, change triage, new ADM cycle |
 | `GA` | Gap analysis with candidate roadmap components, for the latest phase reached |
 | `RC` | Rule check for the latest phase reached |
 | `RR` | Review board readiness |
 | `EX` | ArchiMate® Model Exchange XML export |
 
-Phases G and H and metamodel extensions are not built yet. Vijay states this explicitly and offers to record the request as an open question in the model.
+Metamodel extensions are not built yet. Vijay states this explicitly and offers to record the request as an open question in the model.
 
 ## The rule pack
 
-`skills/aea/bmod-aea/scripts/aea-rules.yaml` holds 163 independently authored modeling and governance rules:
+`skills/aea/bmod-aea/scripts/aea-rules.yaml` holds 167 independently authored modeling and governance rules:
 
 * **103 modeling rules**, practitioner-verified for consistency with standard enterprise architecture conventions and ArchiMate® 3.2 exchange interoperability; the newest application-, technology- and implementation-layer rules were also verified by a local Archi import and validator run (`verified_via: [practitioner-review, archi-import]`);
-* **60 house rules**, project-specific method policies adopted and signed off explicitly;
+* **64 house rules**, project-specific method policies adopted and signed off explicitly;
 * **0 unverified rules**.
 
 Every rule has a permanent ID (`E`, `R`, or `G`), a verification status, a one-sentence `rationale` written for this project, how it was verified (`verified_via`), and a record of who verified it and when. The pack is original work: it carries no specification text and no specification section references.
@@ -47,7 +51,7 @@ The pack covers three areas:
 
 * **Entity mapping:** maps enterprise architecture concepts to ArchiMate®-compatible element types and layers (for example, an Organization Unit maps to a Business Actor, and a Data Entity maps to a Data Object).
 * **Allowed relationships:** constrains valid links between elements (for example, a Capability realizing an Outcome or serving a Value Stream Stage, or an Application Component accessing a Data Object, or an Artifact realizing the application it deploys, or a Work Package realizing a Deliverable).
-* **Per-phase rules:** enforces governance gates (for example, every objective is measured or names who owns setting the measure, every goal answers a driver, every capability and application has one owner, every Data Entity holds business information and is used by an application, every node hosts something and every application is served by a technology service, every work package delivers something and has an owner, every new or enhanced element is on the roadmap, and Phases B and C exclude detailed process flow).
+* **Per-phase rules:** enforces governance gates (for example, every objective is measured or names who owns setting the measure, every goal answers a driver, every capability and application has one owner, every Data Entity holds business information and is used by an application, every node hosts something and every application is served by a technology service, every work package delivers something and has an owner, every new or enhanced element is on the roadmap, every governance and change record is traced and every open question owned, and Phases B and C exclude detailed process flow).
 
 To tailor the rules, copy the file and point `modules.aea.rule_pack` at your copy. `aea_model.py rules --status unverified` lists any rule you add that has not yet been reviewed and signed off.
 
@@ -95,10 +99,11 @@ Then ask your agent to run `bmad setup aea`. It asks one question, where the arc
 - `examples/messy-memo/`: an unstructured CEO memo taken through Phase A, then Phase B, then a messy CIO email taken through Phase C, then infrastructure notes taken through Phase D, then the gap analysis taken through Phases E and F into a migration roadmap, with zero reformatting between them.
 - `examples/northbridge-business-architecture/`: a Phase B business architecture built from a written vision, with an Architecture Review Board Charter and a business-only capability-gap roadmap (Phases E and F on the business layer alone). It also serves as the checker's regression baseline.
 
-## Known limits (v0.5)
+## Known limits (v0.6)
 
 - `trace` matches open decisions to open questions by the label they mention and by count, not by question wording or owner.
-- The Preliminary Phase and Phases A to F are built. The Preliminary Phase sets principles (and optionally an ARB Charter document): framework tailoring and metamodel extensions are deferred, and Phases G and H are not built.
+- The Preliminary Phase and Phases A to H are built. The Preliminary Phase sets principles (and optionally an ARB Charter document): framework tailoring and metamodel extensions are deferred.
+- Phases G and H record their findings as Requirements, Constraints and open questions and only append to the model; their checks (G45-G48) are source tracing and question ownership. A change that alters an earlier phase's elements goes back to that phase, and a new ADM cycle starts again at Phase A.
 - Phases E and F plan at quarter granularity at most: schedules, budgets and resource plans are out of scope, and a Plateau's `order` is not written to the exchange file.
 - `principle_scope` is kept in the model's `attributes` but, like other attributes, is not written to the exchange file.
 - Technology Interface has an element mapping but no relationship rule yet; only the generic rules apply to it.

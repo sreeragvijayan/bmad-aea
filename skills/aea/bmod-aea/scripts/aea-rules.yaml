@@ -65,8 +65,15 @@
 # verified by practitioner review and a local Archi import of a throwaway smoke-test export with 0
 # validator errors (labels F1-F7 in each rationale); Gap association (F8) needs no new rule, as R01
 # already allows association.
+# 0.8.0 (2026-12-07, Chief Architect / project owner): Phases G and H, as phases `g` and `h`.
+# No new element or relationship rule: Phase G records contract conditions, compliance findings
+# and dispensations as Requirements and Constraints, and both phases add implementation elements
+# the pack already maps. G45-G46 (Phase G source tracing and question ownership) and G47-G48
+# (Phase H source tracing and question ownership) adopted as house rules. Phase A, C, D and E/F
+# `source_pattern` widened to accept `Implementation Governance, <section>, <label>` and
+# `Change Management, <section>, <label>` for what Phases G and H append.
 
-version: "0.7.0"
+version: "0.8.0"
 togaf: "10"
 archimate: "3.2"
 
@@ -1233,13 +1240,13 @@ phases:
     layers: [motivation, strategy]
     # A Requirement or Constraint a later phase appends to motivation cites that phase's document;
     # a Principle the Preliminary Phase wrote cites the Architecture Principles document.
-    source_pattern: '^(?:Architecture Vision, [^,]+, (?:CAP|D|G|O|P|C|S)\d+(?:\.\d+)?|(?:Information Systems Architecture|Technology Architecture|Migration Plan), [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|Architecture Principles, [^,]+, PR\d+(?:\.\d+)?|assumption)$'
-    source_hint: "the vision as `Architecture Vision, <section>, <label>` (such as `Architecture Vision, Drivers, D1`), a later phase's document for what it appended (such as `Information Systems Architecture, Requirements and constraints, RQ1` , `Technology Architecture, Requirements and constraints, TR1` or `Migration Plan, Requirements and constraints, MR1`), a Principle the Preliminary Phase wrote as `Architecture Principles, <section>, PR<n>`, or `assumption`"
+    source_pattern: '^(?:Architecture Vision, [^,]+, (?:CAP|D|G|O|P|C|S)\d+(?:\.\d+)?|(?:Information Systems Architecture|Technology Architecture|Migration Plan|Implementation Governance|Change Management), [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|Architecture Principles, [^,]+, PR\d+(?:\.\d+)?|assumption)$'
+    source_hint: "the vision as `Architecture Vision, <section>, <label>` (such as `Architecture Vision, Drivers, D1`), a later phase's document for what it appended (such as `Information Systems Architecture, Requirements and constraints, RQ1` , `Technology Architecture, Requirements and constraints, TR1` `Migration Plan, Requirements and constraints, MR1`, `Implementation Governance, Contract conditions, CC1` or `Change Management, Change requests, CR1`), a Principle the Preliminary Phase wrote as `Architecture Principles, <section>, PR<n>`, or `assumption`"
     forbidden: []
     completeness:
       - id: "G10"
         check: "source-traced"
-        rule: "Every element cites the Architecture Vision section it came from, or `assumption` (as G05); a Requirement or Constraint a later phase appended cites that phase's document (Information Systems Architecture, Technology Architecture or Migration Plan) instead, and a Principle the Preliminary Phase wrote cites Architecture Principles."
+        rule: "Every element cites the Architecture Vision section it came from, or `assumption` (as G05); a Requirement or Constraint a later phase appended cites that phase's document (Information Systems Architecture, Technology Architecture, Migration Plan, Implementation Governance or Change Management) instead, and a Principle the Preliminary Phase wrote cites Architecture Principles."
         status: "house-rule"
         rationale: "Lets reviewers trace every Phase A element back to a labelled vision item."
         verified_via: "house-rule"
@@ -1379,8 +1386,8 @@ phases:
     append_relationships:
       - {layer: business, type: association, label: owns}
     # A Requirement or Constraint Phase D appends to motivation cites the Technology Architecture.
-    source_pattern: '^(?:(?:Information Systems Architecture|Technology Architecture|Migration Plan|Architecture Vision), [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
-    source_hint: "the input as `Information Systems Architecture, <section>, <label>` (such as `Information Systems Architecture, Logical Applications, AP2`), a vision item as `Architecture Vision, <section>, <label>`, a Requirement or Constraint Phase D or Phase E/F appended as `Technology Architecture, <section>, <label>` or `Migration Plan, <section>, <label>`, or `assumption`"
+    source_pattern: '^(?:(?:Information Systems Architecture|Technology Architecture|Migration Plan|Architecture Vision|Implementation Governance|Change Management), [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
+    source_hint: "the input as `Information Systems Architecture, <section>, <label>` (such as `Information Systems Architecture, Logical Applications, AP2`), a vision item as `Architecture Vision, <section>, <label>`, a Requirement or Constraint Phase D, E/F, G or H appended as `Technology Architecture, <section>, <label>`, `Migration Plan, <section>, <label>`, `Implementation Governance, <section>, <label>` or `Change Management, <section>, <label>`, or `assumption`"
     gap_types: ["Logical Application Component", "Physical Application Component", "Information System Service", "Data Entity"]
     forbidden:
       - id: "G16"
@@ -1446,7 +1453,7 @@ phases:
     completeness:
       - id: "G18"
         check: "source-traced"
-        rule: "Every element has a `source` naming where in the input it came from, or `assumption` (as G05); a Requirement or Constraint Phase D or Phase E/F appended cites the Technology Architecture or the Migration Plan instead."
+        rule: "Every element has a `source` naming where in the input it came from, or `assumption` (as G05); a Requirement or Constraint Phase D, E/F, G or H appended cites the Technology Architecture, the Migration Plan, the Implementation Governance or the Change Management review instead."
         status: "house-rule"
         rationale: "Lets reviewers trace every Phase C element back to the input it came from."
         verified_via: "house-rule"
@@ -1558,8 +1565,8 @@ phases:
     append_only: [motivation]
     # Every Phase D relationship has a technology source, so it lives in technology.yaml.
     append_relationships: []
-    source_pattern: '^(?:(?:Technology Architecture|Information Systems Architecture|Migration Plan|Architecture Vision), [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
-    source_hint: "the input as `Technology Architecture, <section>, <label>` (such as `Technology Architecture, Technology Services, TS1`), a Phase C item as `Information Systems Architecture, <section>, <label>`, a vision item as `Architecture Vision, <section>, <label>`, a Requirement or Constraint Phase E/F appended as `Migration Plan, <section>, <label>`, or `assumption`"
+    source_pattern: '^(?:(?:Technology Architecture|Information Systems Architecture|Migration Plan|Architecture Vision|Implementation Governance|Change Management), [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
+    source_hint: "the input as `Technology Architecture, <section>, <label>` (such as `Technology Architecture, Technology Services, TS1`), a Phase C item as `Information Systems Architecture, <section>, <label>`, a vision item as `Architecture Vision, <section>, <label>`, a Requirement or Constraint Phase E/F, G or H appended as `Migration Plan, <section>, <label>`, `Implementation Governance, <section>, <label>` or `Change Management, <section>, <label>`, or `assumption`"
     gap_types: ["Technology Service", "Logical Technology Component", "Physical Technology Component", "Device", "Communication Network"]
     forbidden: []
     completeness:
@@ -1631,8 +1638,8 @@ phases:
     # Who carries out a Work Package lives with its source, a Business Actor or Role, in business.yaml.
     append_relationships:
       - {layer: business, type: assignment}
-    source_pattern: '^(?:(?:Migration Plan|Technology Architecture|Information Systems Architecture|Architecture Vision|Architecture Principles), [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
-    source_hint: "the input as `Migration Plan, <section>, <label>` (such as `Migration Plan, Work Packages, WP1`), an earlier phase's item as `Technology Architecture, <section>, <label>`, `Information Systems Architecture, <section>, <label>`, `Architecture Vision, <section>, <label>` or `Architecture Principles, <section>, PR<n>`, or `assumption`"
+    source_pattern: '^(?:(?:Migration Plan|Technology Architecture|Information Systems Architecture|Architecture Vision|Architecture Principles|Implementation Governance|Change Management), [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
+    source_hint: "the input as `Migration Plan, <section>, <label>` (such as `Migration Plan, Work Packages, WP1`), an earlier phase's item as `Technology Architecture, <section>, <label>`, `Information Systems Architecture, <section>, <label>`, `Architecture Vision, <section>, <label>` or `Architecture Principles, <section>, PR<n>`, what Phase G or H appended as `Implementation Governance, <section>, <label>` or `Change Management, <section>, <label>`, or `assumption`"
     # Implementation elements are the plan for the gaps, not subjects of the gap analysis.
     gap_types: []
     forbidden: []
@@ -1742,6 +1749,63 @@ phases:
         rule: "Every new or enhanced Phase B-D element is reached from a Work Package, through a Deliverable that realizes it or a Gap that both are associated with; none, with an open question about it, is a `change-delivered-pending` warning."
         status: "house-rule"
         rationale: "Flags target-state change that no work package delivers, so the roadmap covers the whole gap analysis."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-07"
+  g:
+    # Phase G governs the build against the roadmap: contract conditions, compliance findings and
+    # dispensations are Requirements and Constraints; a remediation Work Package or a review
+    # milestone is added to the implementation layer. It changes nothing an earlier phase wrote:
+    # a change request that alters the target or a Work Package's scope goes back to that phase.
+    layers: [implementation, motivation]
+    types: {motivation: [Requirement, Constraint]}
+    append_only: [implementation, motivation]
+    source_pattern: '^(?:(?:Implementation Governance|Change Management|Migration Plan|Technology Architecture|Information Systems Architecture|Architecture Vision|Architecture Principles), [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
+    source_hint: "the input as `Implementation Governance, <section>, <label>` (such as `Implementation Governance, Architecture contracts, AC1`), what Phase H appended as `Change Management, <section>, <label>`, an earlier phase's item as `Migration Plan, <section>, <label>`, `Technology Architecture, <section>, <label>`, `Information Systems Architecture, <section>, <label>`, `Architecture Vision, <section>, <label>` or `Architecture Principles, <section>, PR<n>`, or `assumption`"
+    gap_types: []
+    forbidden: []
+    completeness:
+      - id: "G45"
+        check: "source-traced"
+        rule: "Every element has a `source` naming where in the input it came from, or `assumption` (as G05)."
+        status: "house-rule"
+        rationale: "Lets reviewers trace every contract condition, compliance finding and dispensation back to the Implementation Governance item it came from."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-07"
+      - id: "G46"
+        check: "question-owned"
+        rule: "Every open question names an `owner`: the role that should decide it (as G14)."
+        status: "house-rule"
+        rationale: "Makes every unresolved compliance finding, dispensation or build-time change request someone's to settle."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-07"
+  h:
+    # Phase H records what operating the architecture shows: drift, value realized or not, and
+    # change requests with their disposition. It appends; a change that needs a phase's model
+    # updated, or a new ADM cycle, is routed to that phase rather than written here.
+    layers: [implementation, motivation]
+    types: {motivation: [Requirement, Constraint]}
+    append_only: [implementation, motivation]
+    source_pattern: '^(?:(?:Change Management|Implementation Governance|Migration Plan|Technology Architecture|Information Systems Architecture|Architecture Vision|Architecture Principles), [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
+    source_hint: "the input as `Change Management, <section>, <label>` (such as `Change Management, Change requests, CR1`), a Phase G item as `Implementation Governance, <section>, <label>`, an earlier phase's item as `Migration Plan, <section>, <label>`, `Technology Architecture, <section>, <label>`, `Information Systems Architecture, <section>, <label>`, `Architecture Vision, <section>, <label>` or `Architecture Principles, <section>, PR<n>`, or `assumption`"
+    gap_types: []
+    forbidden: []
+    completeness:
+      - id: "G47"
+        check: "source-traced"
+        rule: "Every element has a `source` naming where in the input it came from, or `assumption` (as G05)."
+        status: "house-rule"
+        rationale: "Lets reviewers trace every change-driven Requirement, Constraint or Work Package back to the observation or change request that raised it."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-07"
+      - id: "G48"
+        check: "question-owned"
+        rule: "Every open question names an `owner`: the role that should decide it (as G14)."
+        status: "house-rule"
+        rationale: "Makes every untriaged change request and every new-cycle decision someone's to settle."
         verified_via: "house-rule"
         verified_by: "Chief Architect / project owner"
         verified_on: "2026-12-07"

@@ -1,0 +1,13 @@
+[skill]
+bmod = "bmod-aea"
+source = "github:sreeragvijayan/bmad-aea/skills/aea"
+
+required_skills = [{ skill = "bmad-facilitate", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+recommended_skills = [{ skill = "bmad-ingest", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+
+[skill.help]
+phase = "govern"
+when = "A migration roadmap or work packages exist and the user wants implementation governance: architecture contracts for work packages, compliance assessments against transition/target architectures or principles, dispensations/waivers, or change requests raised during build."
+not_when = "Project schedules, budgets, sprints or team capacity (programme and delivery management); solution design, APIs, schemas or code choices for a work package (Winston, bmad-agent-architect); post-deployment drift/value monitoring and ADM cycle triggers (aea-phase-h-change-mgmt)."
+after = ["aea-phase-ef-migration"]
+writes = "{output_folder}/{active_initiative}/aea-implementation-governance-<slug>/; {architecture_repository}/model/implementation.yaml, motivation.yaml (Requirements and Constraints appended); views/check-report.md"

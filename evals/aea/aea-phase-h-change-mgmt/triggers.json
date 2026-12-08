@@ -1,0 +1,11 @@
+[
+  {"query": "Run phase H architecture change management on our post-release drift and value realization findings", "should_trigger": true},
+  {"query": "triage these three incoming architecture change requests: incremental update, targeted phase revision, or new ADM cycle?", "should_trigger": true},
+  {"query": "assess value realization and capability drift six months after Target architecture go-live", "should_trigger": true},
+  {"query": "review operational technology drift against our target EA model and log change dispositions", "should_trigger": true},
+  {"query": "decide whether this regulatory change requires re-running Phase A or only an incremental change in Phase H", "should_trigger": true},
+  {"query": "write a brand new architecture vision from this board memo", "should_trigger": false},
+  {"query": "draft an architecture contract and compliance check for an active Phase G work package", "should_trigger": false},
+  {"query": "design the Kafka consumer retry logic for the payments service", "should_trigger": false},
+  {"query": "turn our Phase B-D gap analysis into work packages and transition plateaus", "should_trigger": false}
+]

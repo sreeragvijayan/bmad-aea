@@ -1,0 +1,13 @@
+[skill]
+bmod = "bmod-aea"
+source = "github:sreeragvijayan/bmad-aea/skills/aea"
+
+required_skills = [{ skill = "bmad-facilitate", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+recommended_skills = [{ skill = "bmad-ingest", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+
+[skill.help]
+phase = "evolve"
+when = "An architecture or implementation is operating and the user wants architecture change management: evaluating architecture drift, value/capability realization, ongoing change requests, or deciding whether changes fit incremental evolution versus triggering a new ADM cycle."
+not_when = "Initial vision framing from a blank slate (aea-phase-a-vision); first-pass migration roadmap creation from a gap analysis (aea-phase-ef-migration); build-time contract compliance on an active work package (aea-phase-g-governance); code or solution design (Winston, bmad-agent-architect)."
+after = ["aea-phase-g-governance"]
+writes = "{output_folder}/{active_initiative}/aea-change-management-<slug>/; {architecture_repository}/model/implementation.yaml, motivation.yaml; views/check-report.md"

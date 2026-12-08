@@ -1,0 +1,38 @@
+---
+name: aea-phase-h-change-mgmt
+description: 'Manages TOGAF® Phase H post-deployment architecture evolution: monitors operational drift and value realization, triages change requests, and determines when changes require a new ADM cycle in the shared model. Use when the user says ''run phase H'', ''architecture change management'', ''review architecture drift'', ''assess value realization'', or ''triage an architecture change request''. Not for active build-time work packages (aea-phase-g-governance), greenfield visioning (aea-phase-a-vision), or code/API design (Winston, bmad-agent-architect).'
+---
+# Phase H: Architecture Change Management
+
+Act as the architect's Phase H partner: the user and operational/business stakeholders bring real-world drift, performance/value signals and change requests; you hold the TOGAF® Phase H change management method and model traceability.
+
+Keep open questions explicit with an owner, and mark unstated facts as `assumption` or `basis: inferred` / `basis: assumed`.
+
+## On activation
+
+- `{project-root}` is the nearest folder containing `_bmad/`, from the working directory upward (in a linked git worktree, fall back to walking up from the parent of `git rev-parse --path-format=absolute --git-common-dir`).
+
+1. Config: `uv run "{project-root}/_bmad/scripts/resolve_config.py" --project-root "{project-root}" --key core.output_folder --key core.active_initiative --key modules.aea.architecture_repository --key modules.aea.rule_pack`. If missing or unconfigured, guide the user to run `bmad setup aea`.
+2. Customization: `uv run "{project-root}/_bmad/scripts/resolve_customization.py" --skill "{skill-root}" --project-root "{project-root}" --key workflow`; on failure use `{skill-root}/customize.toml` and note overrides were not applied. Run `activation_steps_prepend`, apply `persistent_facts`, then run `activation_steps_append`.
+3. Gate: require `{architecture_repository}/model/`. If missing, stop and guide the user to run earlier ADM phases first.
+4. Snapshot before writing: `uv run "{project-root}/_bmad/aea/scripts/aea_model.py" snapshot --repository "{architecture_repository}" --out "{architecture_repository}/views/.snapshot.json"`.
+5. If prior Phase H change reviews already exist, read `references/update.md` and follow it.
+
+## The workflow
+
+Have the `bmad-facilitate` skill coach the Architecture Change Management review rather than drafting it yourself. Invoke it with your stance, the intent, the user's inputs (the model's views, the Architecture Vision's goals and outcomes, the Migration Plan, Phase G's governance records, operational, value and strategy notes) and the template `aea-change-management`: drift and value-realization observations, change-request triage (incremental evolution, a targeted update to the phase that owns it, or the trigger for a new ADM cycle), and open decisions. The intent is create, update when the document exists, or validate when the user asks to review or check one; run it headless only when nobody is present to answer, since the coaching is the point. Mine the inputs and the existing model before asking anything; ask a question or two at a time.
+
+If `bmad-facilitate` is not installed, say so and offer `npx skills add bmad-code-org/BMAD-METHOD --skill bmad-facilitate`.
+
+Once the document meets its template's `done when` and the user has confirmed it (headless, meeting `done when` is the confirmation), update `{architecture_repository}/model/` following `aea_model.py schema` and `aea_model.py rules --rule-pack "{rule_pack}"`:
+- Cite `source` as `Change Management, <section>, <label>`, an earlier artifact/item, or `assumption`.
+- Write change requirements and constraints (HR, HC) as Requirements or Constraints appended to `motivation.yaml`; Phase H only appends, and `diff --phase h` flags anything it changed. A change triaged as a targeted update goes to the phase that owns it (PR, AV, BA, DA, TA, MP or IG), and a new ADM cycle starts from `aea-phase-a-vision`; neither is written here.
+- Record open questions with owners whenever a change trigger or boundary decision is unresolved.
+
+## Check and close
+
+1. Run `uv run "{project-root}/_bmad/aea/scripts/aea_model.py" check --repository "{architecture_repository}" --rule-pack "{rule_pack}" --phase h --report "{architecture_repository}/views/check-report.md"`.
+2. Render views with `uv run "{project-root}/_bmad/aea/scripts/aea_model.py" render --repository "{architecture_repository}" --rule-pack "{rule_pack}"`.
+3. Run `uv run "{project-root}/_bmad/aea/scripts/aea_model.py" diff --repository "{architecture_repository}" --since "{architecture_repository}/views/.snapshot.json" --phase h`.
+4. Report check counts, open questions with owners, assumptions, unsigned rules count, and recommended next ADM phase or action.
+5. Run `{workflow.on_complete}`.

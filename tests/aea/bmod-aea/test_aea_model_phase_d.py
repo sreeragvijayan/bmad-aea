@@ -69,7 +69,7 @@ class RulePackV05Test(unittest.TestCase):
         self.assertEqual(self.data["version"], base.PACK_VERSION)
         statuses = [e["status"] for _, e in self.pack.entries()]
         self.assertEqual((statuses.count("unverified"), statuses.count("verified"), statuses.count("house-rule")), tuple(base.PACK_STATUS.values()))
-        self.assertEqual(sorted(self.pack.phases), ["a", "b", "c", "d", "ef", "preliminary"])
+        self.assertEqual(sorted(self.pack.phases), ["a", "b", "c", "d", "ef", "g", "h", "preliminary"])
 
     def test_technology_element_mappings(self):
         expected = {"Device": ("E37", "Device"), "Communication Network": ("E38", "Communication Network"), "Path": ("E39", "Path"),
