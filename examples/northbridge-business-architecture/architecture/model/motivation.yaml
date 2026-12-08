@@ -175,9 +175,13 @@ relationships:
 open_questions:
   - about: con-no-core-banking-change
     question: The constraint bounds the solution rather than a goal; which goal or principle should it be traced to, if any, or is it a Phase C/D constraint only?
+    owner: Chief Information Officer
   - about: model
     question: Which stakeholder concerns does each stakeholder hold? The Vision lists stakeholders without concerns; the associations to drivers and goals here follow their titles and need confirming.
+    owner: Chief Executive
   - about: prn-one-customer-one-identity
     question: Which goal does "One customer, one identity" chiefly serve (compliance, cost, or customer experience)? It is linked to G2 here.
+    owner: Chief Executive
   - about: prn-digital-first
     question: Which goal does "Digital first, assisted where needed" chiefly serve? It is linked to G3 here.
+    owner: Chief Executive

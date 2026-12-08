@@ -55,12 +55,22 @@
 # its links are R01-R05 and R14-R16 already. Phase A's `source_pattern` and `source_hint` (and G10)
 # accept `Architecture Principles, <section>, PR<n>`, so `check --phase a` stays clean once the
 # Preliminary Phase has written. One view added: `principles.md`. Metamodel extensions are deferred.
+# 0.7.0 (2026-12-07, Chief Architect / project owner): Phases E and F, one phase `ef`, per
+# docs/design/aea-phase-ef-model-contract.md. New layer `implementation`. E43-E44 (Work Package,
+# Gap) verified by practitioner review; E45-E47 (Plateau, Deliverable, Implementation Event, which
+# have no TOGAF® Content Metamodel entity) adopted as house rules. G37-G44 (Phase E/F checks)
+# adopted. Phase A, C and D `source_pattern` widened to accept `Migration Plan, <section>, <label>`
+# for the Requirements and Constraints Phase E/F appends. One view added: `work-packages.md`
+# (`roadmap.md` and `gaps.md` are built into the checker). R63-R73 (implementation relationships)
+# verified by practitioner review and a local Archi import of a throwaway smoke-test export with 0
+# validator errors (labels F1-F7 in each rationale); Gap association (F8) needs no new rule, as R01
+# already allows association.
 
-version: "0.6.0"
+version: "0.7.0"
 togaf: "10"
 archimate: "3.2"
 
-layers: [strategy, motivation, business, application, technology, other]
+layers: [strategy, motivation, business, application, technology, implementation, other]
 
 # TOGAF® entity name (the `type` written in the model) -> ArchiMate® element type and layer,
 # or, where no exchange-format element fits, how to model the entity (`model_as`).
@@ -460,6 +470,56 @@ elements:
     verified_via: "house-rule"
     verified_by: "Chief Architect / project owner"
     verified_on: "2026-12-02"
+  - id: "E43"
+    togaf: "Work Package"
+    archimate: "Work Package"
+    layer: "implementation"
+    note: "A unit of change with a defined result, owner and order: the unit Phases E and F plan, and the scope Vijay hands to Winston."
+    status: "verified"
+    rationale: "Writes a Work Package as a Work Package in the implementation layer, so it exports to exchange-format tools unchanged."
+    verified_via: "practitioner-review"
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-07"
+  - id: "E44"
+    togaf: "Gap"
+    archimate: "Gap"
+    layer: "implementation"
+    note: "One difference between two Plateaus, associated with both and with the elements it concerns; not the same as an element's `gap` field."
+    status: "verified"
+    rationale: "Writes a Gap as a Gap in the implementation layer, so the differences a Work Package closes are elements reviewers can point at."
+    verified_via: "practitioner-review"
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-07"
+  - id: "E45"
+    togaf: "Plateau"
+    archimate: "Plateau"
+    layer: "implementation"
+    note: "An ArchiMate® element type with no separate TOGAF® Content Metamodel entity. A stable state of the architecture, baseline, transition or target, aggregating the elements it holds."
+    status: "house-rule"
+    rationale: "Writes a Plateau as a Plateau in the implementation layer, so transition architectures export to exchange-format tools unchanged."
+    verified_via: "house-rule"
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-07"
+  - id: "E46"
+    togaf: "Deliverable"
+    archimate: "Deliverable"
+    layer: "implementation"
+    note: "An ArchiMate® element type with no separate TOGAF® Content Metamodel entity. The result of a Work Package, realizing the target elements it brings about."
+    status: "house-rule"
+    rationale: "Writes a Deliverable as a Deliverable in the implementation layer, so what each Work Package produces exports unchanged."
+    verified_via: "house-rule"
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-07"
+  - id: "E47"
+    togaf: "Implementation Event"
+    archimate: "Implementation Event"
+    layer: "implementation"
+    note: "An ArchiMate® element type with no separate TOGAF® Content Metamodel entity. A milestone or external event that starts or follows a Work Package, such as a contract signature or a regulatory deadline."
+    status: "house-rule"
+    rationale: "Writes an Implementation Event as an Implementation Event in the implementation layer, so migration milestones export unchanged."
+    verified_via: "house-rule"
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-07"
 
 # Allowed relationships. `source`/`target` are ArchiMate® element types or `any`; `type` may
 # list several relationship types. Conditions on an `any` rule: `same_type`, `source_layers`,
@@ -1028,6 +1088,106 @@ relationships:
     verified_via: ["practitioner-review", "archi-import"]
     verified_by: "Chief Architect / project owner"
     verified_on: "2026-12-02"
+  - id: "R63"
+    source: "Work Package"
+    type: "realization"
+    target: ["Deliverable"]
+    status: "verified"
+    rationale: "Records what a work package produces, which G39 and G40 hold every work package and deliverable to (F1)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-07"
+  - id: "R64"
+    source: "Deliverable"
+    type: "realization"
+    target: ["Capability", "Business Service", "Business Process", "Application Component", "Application Service", "Data Object", "Technology Service", "Node", "System Software", "Artifact"]
+    status: "verified"
+    rationale: "Ties a deliverable to the target-state element it brings about, so the roadmap traces to Phases B-D (F2a-F2j)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-07"
+  - id: "R65"
+    source: "Deliverable"
+    type: "realization"
+    target: ["Plateau"]
+    status: "verified"
+    rationale: "Lets a deliverable stand for reaching a whole transition state when it brings about no single element (F2k)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-07"
+  - id: "R66"
+    source: "Plateau"
+    type: ["aggregation", "composition"]
+    target: ["Capability", "Business Service", "Business Process", "Application Component", "Application Service", "Data Object", "Technology Service", "Node", "System Software", "Artifact"]
+    note: "Prefer aggregation: an element usually belongs to more than one plateau."
+    status: "verified"
+    rationale: "Records which elements make up a baseline, transition or target state (F3a-F3t)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-07"
+  - id: "R67"
+    source: "Plateau"
+    type: "triggering"
+    target: ["Plateau"]
+    status: "verified"
+    rationale: "Sequences the transition states, which `roadmap.md` and `gaps.md` follow (F4)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-07"
+  - id: "R68"
+    source: "Work Package"
+    type: "triggering"
+    target: ["Work Package", "Implementation Event"]
+    status: "verified"
+    rationale: "Sequences work packages, and the milestones they lead to (F5a, F5c)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-07"
+  - id: "R69"
+    source: "Implementation Event"
+    type: "triggering"
+    target: ["Work Package", "Plateau"]
+    status: "verified"
+    rationale: "Records the milestone or external event that starts a work package or marks a plateau reached (F5b, F5d)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-07"
+  - id: "R70"
+    source: "Business Actor"
+    type: "assignment"
+    target: ["Work Package"]
+    status: "verified"
+    rationale: "Names the organization unit or actor that carries out a work package, which G43 checks (F6a)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-07"
+  - id: "R71"
+    source: "Business Role"
+    type: "assignment"
+    target: ["Work Package"]
+    status: "verified"
+    rationale: "Names the role that carries out a work package, which G43 checks (F6b)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-07"
+  - id: "R72"
+    source: "Work Package"
+    type: "realization"
+    target: ["Requirement", "Constraint"]
+    status: "verified"
+    rationale: "Ties a work package to a migration requirement or constraint it satisfies, such as no outage at cutover (F7a, F7b)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-07"
+  - id: "R73"
+    source: "Deliverable"
+    type: "realization"
+    target: ["Requirement", "Constraint"]
+    status: "verified"
+    rationale: "Ties a deliverable to the requirement or constraint it satisfies (F7c, F7d)."
+    verified_via: ["practitioner-review", "archi-import"]
+    verified_by: "Chief Architect / project owner"
+    verified_on: "2026-12-07"
 
 # Per ADM phase: the layers it writes (`types` narrows a layer to some TOGAF types;
 # `append_only` layers may gain elements but not change existing ones, as `diff --phase`
@@ -1041,7 +1201,7 @@ relationships:
 # configured here entirely. `pending: true` makes a failure with an open question `about` the
 # element a `<check>-pending` warning. Type lists name TOGAF® entity names or ArchiMate® element types.
 # G10–G15 (Phase A) were adopted as house rules on 2026-11-30 by the Chief Architect / project owner;
-# G30–G34 (Phase D) on 2026-12-02; G35–G36 (Preliminary) on 2026-12-03.
+# G30–G34 (Phase D) on 2026-12-02; G35–G36 (Preliminary) on 2026-12-03; G37–G44 (Phase E/F) on 2026-12-07.
 phases:
   preliminary:
     # Principles only. It may refine any Principle, but the skill leaves Phase A's vision
@@ -1073,13 +1233,13 @@ phases:
     layers: [motivation, strategy]
     # A Requirement or Constraint a later phase appends to motivation cites that phase's document;
     # a Principle the Preliminary Phase wrote cites the Architecture Principles document.
-    source_pattern: '^(?:Architecture Vision, [^,]+, (?:CAP|D|G|O|P|C|S)\d+(?:\.\d+)?|(?:Information Systems|Technology) Architecture, [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|Architecture Principles, [^,]+, PR\d+(?:\.\d+)?|assumption)$'
-    source_hint: "the vision as `Architecture Vision, <section>, <label>` (such as `Architecture Vision, Drivers, D1`), a later phase's document for what it appended (such as `Information Systems Architecture, Requirements and constraints, RQ1` or `Technology Architecture, Requirements and constraints, TR1`), a Principle the Preliminary Phase wrote as `Architecture Principles, <section>, PR<n>`, or `assumption`"
+    source_pattern: '^(?:Architecture Vision, [^,]+, (?:CAP|D|G|O|P|C|S)\d+(?:\.\d+)?|(?:Information Systems Architecture|Technology Architecture|Migration Plan), [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|Architecture Principles, [^,]+, PR\d+(?:\.\d+)?|assumption)$'
+    source_hint: "the vision as `Architecture Vision, <section>, <label>` (such as `Architecture Vision, Drivers, D1`), a later phase's document for what it appended (such as `Information Systems Architecture, Requirements and constraints, RQ1` , `Technology Architecture, Requirements and constraints, TR1` or `Migration Plan, Requirements and constraints, MR1`), a Principle the Preliminary Phase wrote as `Architecture Principles, <section>, PR<n>`, or `assumption`"
     forbidden: []
     completeness:
       - id: "G10"
         check: "source-traced"
-        rule: "Every element cites the Architecture Vision section it came from, or `assumption` (as G05); a Requirement or Constraint a later phase appended cites that phase's document (Information Systems Architecture or Technology Architecture) instead, and a Principle the Preliminary Phase wrote cites Architecture Principles."
+        rule: "Every element cites the Architecture Vision section it came from, or `assumption` (as G05); a Requirement or Constraint a later phase appended cites that phase's document (Information Systems Architecture, Technology Architecture or Migration Plan) instead, and a Principle the Preliminary Phase wrote cites Architecture Principles."
         status: "house-rule"
         rationale: "Lets reviewers trace every Phase A element back to a labelled vision item."
         verified_via: "house-rule"
@@ -1219,8 +1379,8 @@ phases:
     append_relationships:
       - {layer: business, type: association, label: owns}
     # A Requirement or Constraint Phase D appends to motivation cites the Technology Architecture.
-    source_pattern: '^(?:(?:Information Systems Architecture|Technology Architecture|Architecture Vision), [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
-    source_hint: "the input as `Information Systems Architecture, <section>, <label>` (such as `Information Systems Architecture, Logical Applications, AP2`), a vision item as `Architecture Vision, <section>, <label>`, a Requirement or Constraint Phase D appended as `Technology Architecture, <section>, <label>`, or `assumption`"
+    source_pattern: '^(?:(?:Information Systems Architecture|Technology Architecture|Migration Plan|Architecture Vision), [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
+    source_hint: "the input as `Information Systems Architecture, <section>, <label>` (such as `Information Systems Architecture, Logical Applications, AP2`), a vision item as `Architecture Vision, <section>, <label>`, a Requirement or Constraint Phase D or Phase E/F appended as `Technology Architecture, <section>, <label>` or `Migration Plan, <section>, <label>`, or `assumption`"
     gap_types: ["Logical Application Component", "Physical Application Component", "Information System Service", "Data Entity"]
     forbidden:
       - id: "G16"
@@ -1286,7 +1446,7 @@ phases:
     completeness:
       - id: "G18"
         check: "source-traced"
-        rule: "Every element has a `source` naming where in the input it came from, or `assumption` (as G05); a Requirement or Constraint Phase D appended cites the Technology Architecture instead."
+        rule: "Every element has a `source` naming where in the input it came from, or `assumption` (as G05); a Requirement or Constraint Phase D or Phase E/F appended cites the Technology Architecture or the Migration Plan instead."
         status: "house-rule"
         rationale: "Lets reviewers trace every Phase C element back to the input it came from."
         verified_via: "house-rule"
@@ -1398,8 +1558,8 @@ phases:
     append_only: [motivation]
     # Every Phase D relationship has a technology source, so it lives in technology.yaml.
     append_relationships: []
-    source_pattern: '^(?:(?:Technology Architecture|Information Systems Architecture|Architecture Vision), [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
-    source_hint: "the input as `Technology Architecture, <section>, <label>` (such as `Technology Architecture, Technology Services, TS1`), a Phase C item as `Information Systems Architecture, <section>, <label>`, a vision item as `Architecture Vision, <section>, <label>`, or `assumption`"
+    source_pattern: '^(?:(?:Technology Architecture|Information Systems Architecture|Migration Plan|Architecture Vision), [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
+    source_hint: "the input as `Technology Architecture, <section>, <label>` (such as `Technology Architecture, Technology Services, TS1`), a Phase C item as `Information Systems Architecture, <section>, <label>`, a vision item as `Architecture Vision, <section>, <label>`, a Requirement or Constraint Phase E/F appended as `Migration Plan, <section>, <label>`, or `assumption`"
     gap_types: ["Technology Service", "Logical Technology Component", "Physical Technology Component", "Device", "Communication Network"]
     forbidden: []
     completeness:
@@ -1464,6 +1624,127 @@ phases:
         verified_via: "house-rule"
         verified_by: "Chief Architect / project owner"
         verified_on: "2026-12-02"
+  ef:
+    layers: [implementation, motivation]
+    types: {motivation: [Requirement, Constraint]}
+    append_only: [motivation]
+    # Who carries out a Work Package lives with its source, a Business Actor or Role, in business.yaml.
+    append_relationships:
+      - {layer: business, type: assignment}
+    source_pattern: '^(?:(?:Migration Plan|Technology Architecture|Information Systems Architecture|Architecture Vision|Architecture Principles), [^,]+, [A-Z]{1,3}\d+(?:\.\d+)?|assumption)$'
+    source_hint: "the input as `Migration Plan, <section>, <label>` (such as `Migration Plan, Work Packages, WP1`), an earlier phase's item as `Technology Architecture, <section>, <label>`, `Information Systems Architecture, <section>, <label>`, `Architecture Vision, <section>, <label>` or `Architecture Principles, <section>, PR<n>`, or `assumption`"
+    # Implementation elements are the plan for the gaps, not subjects of the gap analysis.
+    gap_types: []
+    forbidden: []
+    completeness:
+      - id: "G37"
+        check: "source-traced"
+        rule: "Every element has a `source` naming where in the input it came from, or `assumption` (as G05)."
+        status: "house-rule"
+        rationale: "Lets reviewers trace every Phase E/F element back to the Migration Plan item it came from."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-07"
+      - id: "G38"
+        check: "question-owned"
+        rule: "Every open question names an `owner`: the role that should decide it (as G14)."
+        status: "house-rule"
+        rationale: "Makes every open migration decision someone's to settle."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-07"
+      - id: "G39"
+        check: "work-package-delivers"
+        kind: "related"
+        subject: ["Work Package"]
+        direction: "out"
+        relationship: "realization"
+        other: ["Deliverable"]
+        min: 1
+        rule: "Every Work Package realizes at least one Deliverable."
+        status: "house-rule"
+        rationale: "A work package with no stated result cannot be scoped, funded or handed to solution design."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-07"
+      - id: "G40"
+        check: "deliverable-produced"
+        kind: "related"
+        subject: ["Deliverable"]
+        direction: "in"
+        relationship: "realization"
+        other: ["Work Package"]
+        min: 1
+        max: 1
+        rule: "Every Deliverable is realized by exactly one Work Package."
+        status: "house-rule"
+        rationale: "Gives every deliverable one accountable unit of work, so nothing is produced by nobody or by two teams at once."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-07"
+      - id: "G41"
+        check: "deliverable-realizes"
+        kind: "related"
+        subject: ["Deliverable"]
+        direction: "out"
+        relationship: "realization"
+        other: ["Capability", "Business Service", "Business Process", "Application Component", "Application Service", "Data Object", "Technology Service", "Node", "System Software", "Artifact", "Plateau", "Requirement", "Constraint"]
+        min: 1
+        pending: true
+        rule: "Every Deliverable realizes at least one target element, Plateau, Requirement or Constraint; none, with an open question about it, is a `deliverable-realizes-pending` warning."
+        status: "house-rule"
+        rationale: "Ties each deliverable to the part of the target architecture it brings about, so the roadmap traces to Phases B-D."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-07"
+      - id: "G42"
+        check: "gap-between-plateaus"
+        kind: "related"
+        subject: ["Gap"]
+        direction: "out"
+        relationship: "association"
+        other: ["Plateau"]
+        min: 2
+        max: 2
+        rule: "Every Gap is associated with exactly two Plateaus: the one it starts from and the one it reaches."
+        status: "house-rule"
+        rationale: "A gap is a difference between two states; with one or three plateaus it cannot be read."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-07"
+      - id: "G43"
+        check: "work-package-owned"
+        kind: "related"
+        subject: ["Work Package"]
+        direction: "in"
+        relationship: "assignment"
+        other: ["Organization Unit", "Actor", "Role"]
+        min: 1
+        pending: true
+        rule: "Every Work Package has an Organization Unit, Actor or Role assigned to it; none, with an open question about it, is a `work-package-owned-pending` warning."
+        status: "house-rule"
+        rationale: "Makes every work package someone's to deliver before the board approves the roadmap."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-07"
+      - id: "G44"
+        check: "change-delivered"
+        kind: "reaches"
+        subject: ["Business Capability", "Value Stream", "Organization Unit", "Business Service", "Function", "Process", "Logical Application Component", "Physical Application Component", "Information System Service", "Data Entity", "Technology Service", "Logical Technology Component", "Physical Technology Component", "Device", "Communication Network"]
+        subject_gap: [new, enhanced]
+        along:
+          - {relationship: realization, direction: in}
+          - {relationship: association, direction: in}
+          - {relationship: association, direction: out}
+        anchors: ["Work Package"]
+        max_steps: 2
+        pending: true
+        rule: "Every new or enhanced Phase B-D element is reached from a Work Package, through a Deliverable that realizes it or a Gap that both are associated with; none, with an open question about it, is a `change-delivered-pending` warning."
+        status: "house-rule"
+        rationale: "Flags target-state change that no work package delivers, so the roadmap covers the whole gap analysis."
+        verified_via: "house-rule"
+        verified_by: "Chief Architect / project owner"
+        verified_on: "2026-12-07"
 
 # Generated views: configuration for `aea_model.py render`, kept apart from the rules above (no
 # ids, no status). Each is written to views/<file> only when the model holds an element of a
@@ -1565,3 +1846,16 @@ views:
       - {heading: "Source", field: "source"}
       - {heading: "Protects", relationship: "realization", direction: "out", other: ["Goal", "Outcome"]}
       - {heading: "Served by", relationship: "realization", direction: "in", other: ["Requirement", "Constraint"]}
+  - file: "work-packages.md"
+    title: "Work packages"
+    intro: "Every Work Package, with who carries it out, what it delivers and what starts it. `roadmap.md` puts them in sequence."
+    kind: "catalog"
+    rows: ["Work Package"]
+    columns:
+      - {heading: "Work package", field: "name"}
+      - {heading: "Id", field: "id"}
+      - {heading: "Carried out by", relationship: "assignment", direction: "in", other: ["Organization Unit", "Actor", "Role"]}
+      - {heading: "Deliverables", relationship: "realization", direction: "out", other: ["Deliverable"]}
+      - {heading: "Triggered by", relationship: "triggering", direction: "in", other: ["Work Package", "Implementation Event"]}
+      - {heading: "Triggers", relationship: "triggering", direction: "out", other: ["Work Package", "Implementation Event"]}
+      - {heading: "Source", field: "source"}

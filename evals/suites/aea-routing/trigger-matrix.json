@@ -487,5 +487,66 @@
   "also_ok": [
    "aea-preliminary"
   ]
+ },
+ {
+  "query": "Run phases E and F on our gap analysis and build the architecture roadmap",
+  "expect": "aea-phase-ef-migration",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "turn the candidate roadmap components into work packages with deliverables and owners",
+  "expect": "aea-phase-ef-migration",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "define the transition architectures between our baseline and target and sequence the work",
+  "expect": "aea-phase-ef-migration",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "plan the migration from baseline to target architecture with milestones for the regulator's deadline",
+  "expect": "aea-phase-ef-migration",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
+ },
+ {
+  "query": "Vijay, the technology architecture is done; let's plan the migration",
+  "expect": "aea-agent-chief-architect",
+  "also_ok": [
+   "aea-phase-ef-migration"
+  ]
+ },
+ {
+  "query": "hand the KYC evidence store work package to the solution architect with everything the EA model says about it",
+  "expect": "aea-agent-chief-architect",
+  "also_ok": [
+   "bmad-agent-architect"
+  ]
+ },
+ {
+  "query": "design the cutover runbook for the KYC evidence store work package",
+  "expect": "bmad-agent-architect",
+  "also_ok": []
+ },
+ {
+  "query": "build a Gantt chart with dates and budgets for the onboarding programme",
+  "expect": null,
+  "also_ok": [
+   "bmad-agent-pm"
+  ]
+ },
+ {
+  "query": "draft an architecture review board charter with decision rights and review gates",
+  "expect": "aea-preliminary",
+  "also_ok": [
+   "aea-agent-chief-architect"
+  ]
  }
 ]

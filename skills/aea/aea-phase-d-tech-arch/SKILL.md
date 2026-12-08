@@ -1,6 +1,6 @@
 ---
 name: aea-phase-d-tech-arch
-description: 'Builds TOGAF® Phase D technology architecture as an ArchiMate® model: the platforms, technology services, devices, networks and deployable artifacts the applications run on. Use when the user says ''run phase D'', ''model our technology architecture'', ''what do our applications run on'', ''map applications to platforms'', ''model our hosting and networks'', ''run a technology gap analysis'' or ''check the technology architecture against ArchiMate''.'
+description: 'Builds TOGAF® Phase D technology architecture as an ArchiMate® model: the platforms, technology services, nodes, devices, networks and deployable artifacts the applications run on, in the data centre or the cloud. Use when the user says ''run phase D'', ''model our technology architecture'', ''what do our applications run on'', ''map applications to platforms'', ''model our hosting and networks'', ''run a technology gap analysis'' or ''check the technology architecture against ArchiMate''.'
 ---
 # Phase D: Technology Architecture
 

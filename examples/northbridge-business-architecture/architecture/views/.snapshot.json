@@ -4,413 +4,1257 @@
       "name": "Retail Banking",
       "type": "Organization Unit",
       "file": "model/business.yaml",
-      "layer": "business"
+      "layer": "business",
+      "gap": "unchanged",
+      "digest": "81f19a9e3d3a58be"
     },
     "ou-sme-banking": {
       "name": "SME Banking",
       "type": "Organization Unit",
       "file": "model/business.yaml",
-      "layer": "business"
+      "layer": "business",
+      "gap": "unchanged",
+      "digest": "7b27e8049fef24ea"
     },
     "ou-wealth-management": {
       "name": "Wealth Management",
       "type": "Organization Unit",
       "file": "model/business.yaml",
-      "layer": "business"
+      "layer": "business",
+      "gap": "unchanged",
+      "digest": "4cdb6a43ee4eb2a0"
     },
     "ou-group-operations": {
       "name": "Group Operations",
       "type": "Organization Unit",
       "file": "model/business.yaml",
-      "layer": "business"
+      "layer": "business",
+      "gap": null,
+      "digest": "bd8cd4dfe9b88c1f"
     },
     "ou-financial-crime-compliance": {
       "name": "Financial Crime Compliance",
       "type": "Organization Unit",
       "file": "model/business.yaml",
-      "layer": "business"
+      "layer": "business",
+      "gap": null,
+      "digest": "623b25de7845d22f"
     },
     "ou-digital-channels": {
       "name": "Digital Channels",
       "type": "Organization Unit",
       "file": "model/business.yaml",
-      "layer": "business"
+      "layer": "business",
+      "gap": "unchanged",
+      "digest": "fd2173a1208af1fa"
     },
     "fn-retail-acquisition": {
       "name": "Retail Customer Acquisition",
       "type": "Function",
       "file": "model/business.yaml",
-      "layer": "business"
+      "layer": "business",
+      "gap": null,
+      "digest": "0c1e6e6de8b38dbc"
     },
     "fn-wealth-client-acquisition": {
       "name": "Wealth Client Acquisition",
       "type": "Function",
       "file": "model/business.yaml",
-      "layer": "business"
+      "layer": "business",
+      "gap": null,
+      "digest": "1ee04cc31a09c415"
     },
     "fn-sme-relationship-management": {
       "name": "SME Relationship Management",
       "type": "Function",
       "file": "model/business.yaml",
-      "layer": "business"
+      "layer": "business",
+      "gap": null,
+      "digest": "c9e287b0507fadf3"
     },
     "fn-digital-channel-operation": {
       "name": "Digital Channel Operation",
       "type": "Function",
       "file": "model/business.yaml",
-      "layer": "business"
+      "layer": "business",
+      "gap": "enhanced",
+      "digest": "6fe5afd74cb74ed4"
     },
     "proc-verify-customer-identity": {
       "name": "Verify Customer Identity",
       "type": "Process",
       "file": "model/business.yaml",
-      "layer": "business"
+      "layer": "business",
+      "gap": "enhanced",
+      "digest": "da27c9945890d42c"
     },
     "proc-screen-customer": {
       "name": "Screen Customer for KYC/AML",
       "type": "Process",
       "file": "model/business.yaml",
-      "layer": "business"
+      "layer": "business",
+      "gap": "enhanced",
+      "digest": "5938d572bce07a55"
     },
     "proc-onboard-sme-customer": {
       "name": "Onboard SME Customer",
       "type": "Process",
       "file": "model/business.yaml",
-      "layer": "business"
+      "layer": "business",
+      "gap": "enhanced",
+      "digest": "cb5c53d3605faaf4"
     },
     "proc-provision-account": {
       "name": "Provision Account",
       "type": "Process",
       "file": "model/business.yaml",
-      "layer": "business"
+      "layer": "business",
+      "gap": "enhanced",
+      "digest": "90a65be93558a9a6"
     },
     "bi-verified-customer-record": {
       "name": "Verified Customer Record",
       "type": "Business Information",
       "file": "model/business.yaml",
-      "layer": "business"
+      "layer": "business",
+      "gap": null,
+      "digest": "2aa1938f1494a209"
     },
     "drv-onboarding-attrition": {
       "name": "Customer attrition at onboarding",
       "type": "Driver",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "dfc51a0fc28ad70d"
     },
     "drv-regulatory-pressure": {
       "name": "Regulatory pressure on KYC",
       "type": "Driver",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "db21cf304aec3327"
     },
     "drv-cost-to-serve": {
       "name": "Cost to serve",
       "type": "Driver",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "9def104e0dfddee8"
     },
     "goal-grow-customer-base": {
       "name": "Grow the customer base profitably",
       "type": "Goal",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "a2ae2d24f44c40c1"
     },
     "goal-compliant-by-design": {
       "name": "Be compliant by design",
       "type": "Goal",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "6454399bbf109bbb"
     },
     "goal-reduce-cost-to-serve": {
       "name": "Reduce cost to serve",
       "type": "Goal",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "6974de7162275da1"
     },
     "obj-onboarding-completion": {
       "name": "Raise onboarding completion rate",
       "type": "Objective",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "7ba7360188902412"
     },
     "obj-fast-account-opening": {
       "name": "Open a standard retail account in under 10 minutes",
       "type": "Objective",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "83e4e0fca55754a2"
     },
     "obj-kyc-reinspection": {
       "name": "Pass the KYC re-inspection",
       "type": "Objective",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "ece1a76a3a6060db"
     },
     "obj-reduce-manual-review": {
       "name": "Cut manual review of applications",
       "type": "Objective",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "94521ad877addb44"
     },
     "prn-one-customer-one-identity": {
       "name": "One customer, one identity",
       "type": "Principle",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "81520e376c9b1cd6"
     },
     "prn-digital-first": {
       "name": "Digital first, assisted where needed",
       "type": "Principle",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "9f06b22abba81d81"
     },
     "con-aml-ctf-act": {
       "name": "KYC and AML checks meet the national AML/CTF Act",
       "type": "Constraint",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "6b88b67afd61e7a3"
     },
     "con-identity-data-in-country": {
       "name": "Customer identity data stays in-country",
       "type": "Constraint",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "3f06e222fa924b40"
     },
     "con-no-core-banking-change": {
       "name": "No change to the core banking platform",
       "type": "Constraint",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "45d9967ce03651a9"
     },
     "req-identity-verification-service": {
       "name": "Identity verification with document and biometric checks",
       "type": "Requirement",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "1a09d241f8fb1ef8"
     },
     "req-e-signature": {
       "name": "E-signature of account agreements",
       "type": "Requirement",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "7a94898db1a084b2"
     },
     "req-customer-master-record": {
       "name": "Single verified customer record held in a customer master",
       "type": "Requirement",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "a70f8bf521eca117"
     },
     "stk-chief-executive": {
       "name": "Chief Executive (sponsor)",
       "type": "Stakeholder",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "9b159623c5024bee"
     },
     "stk-chief-risk-officer": {
       "name": "Chief Risk Officer",
       "type": "Stakeholder",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "b44234626d3d63e3"
     },
     "stk-head-retail-banking": {
       "name": "Head of Retail Banking",
       "type": "Stakeholder",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "783357eb8b187799"
     },
     "stk-head-sme-banking": {
       "name": "Head of SME Banking",
       "type": "Stakeholder",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "1f5954d311befe82"
     },
     "stk-head-wealth": {
       "name": "Head of Wealth",
       "type": "Stakeholder",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "b88a98e27f81d1f5"
     },
     "stk-head-group-operations": {
       "name": "Head of Group Operations",
       "type": "Stakeholder",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "95a32b22414f8506"
     },
     "stk-chief-information-officer": {
       "name": "Chief Information Officer",
       "type": "Stakeholder",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "2009d79c6c7ec598"
     },
     "stk-regulator": {
       "name": "The regulator",
       "type": "Stakeholder",
       "file": "model/motivation.yaml",
-      "layer": "motivation"
+      "layer": "motivation",
+      "gap": null,
+      "digest": "f8a88a60fc37ff9c"
     },
     "cap-customer-acquisition": {
       "name": "Customer Acquisition",
       "type": "Business Capability",
       "file": "model/strategy.yaml",
-      "layer": "strategy"
+      "layer": "strategy",
+      "gap": null,
+      "digest": "225a37ae263c5597"
     },
     "cap-lead-management": {
       "name": "Lead Management",
       "type": "Business Capability",
       "file": "model/strategy.yaml",
-      "layer": "strategy"
+      "layer": "strategy",
+      "gap": null,
+      "digest": "60b8c2a4b268ad39"
     },
     "cap-product-selection-offer": {
       "name": "Product Selection & Offer",
       "type": "Business Capability",
       "file": "model/strategy.yaml",
-      "layer": "strategy"
+      "layer": "strategy",
+      "gap": null,
+      "digest": "f1608eb537068784"
     },
     "cap-customer-onboarding": {
       "name": "Customer Onboarding",
       "type": "Business Capability",
       "file": "model/strategy.yaml",
-      "layer": "strategy"
+      "layer": "strategy",
+      "gap": "enhanced",
+      "digest": "80570d743a49f115"
     },
     "cap-application-capture": {
       "name": "Application Capture",
       "type": "Business Capability",
       "file": "model/strategy.yaml",
-      "layer": "strategy"
+      "layer": "strategy",
+      "gap": "enhanced",
+      "digest": "536a70d6e0821b73"
     },
     "cap-identity-verification": {
       "name": "Identity Verification",
       "type": "Business Capability",
       "file": "model/strategy.yaml",
-      "layer": "strategy"
+      "layer": "strategy",
+      "gap": "enhanced",
+      "digest": "660cfea7707340de"
     },
     "cap-customer-due-diligence": {
       "name": "Customer Due Diligence",
       "type": "Business Capability",
       "file": "model/strategy.yaml",
-      "layer": "strategy"
+      "layer": "strategy",
+      "gap": "enhanced",
+      "digest": "7ac878947e8c4fb9"
     },
     "cap-account-provisioning": {
       "name": "Account Provisioning",
       "type": "Business Capability",
       "file": "model/strategy.yaml",
-      "layer": "strategy"
+      "layer": "strategy",
+      "gap": "enhanced",
+      "digest": "4cab489e684d869b"
     },
     "cap-customer-information-management": {
       "name": "Customer Information Management",
       "type": "Business Capability",
       "file": "model/strategy.yaml",
-      "layer": "strategy"
+      "layer": "strategy",
+      "gap": null,
+      "digest": "0456dc66f8830e13"
     },
     "cap-compliance-management": {
       "name": "Compliance Management",
       "type": "Business Capability",
       "file": "model/strategy.yaml",
-      "layer": "strategy"
+      "layer": "strategy",
+      "gap": "enhanced",
+      "digest": "71e00da0464cee77"
     },
     "vs-onboard-customer": {
       "name": "Onboard Customer",
       "type": "Value Stream",
       "file": "model/strategy.yaml",
-      "layer": "strategy"
+      "layer": "strategy",
+      "gap": "enhanced",
+      "digest": "d14a0006b4d427e7"
     },
     "vs-onboard-customer-discover-choose": {
       "name": "Discover & Choose",
       "type": "Value Stream",
       "file": "model/strategy.yaml",
-      "layer": "strategy"
+      "layer": "strategy",
+      "gap": null,
+      "digest": "52596f3d56bbf83c"
     },
     "vs-onboard-customer-apply": {
       "name": "Apply",
       "type": "Value Stream",
       "file": "model/strategy.yaml",
-      "layer": "strategy"
+      "layer": "strategy",
+      "gap": "enhanced",
+      "digest": "d1acdc31a59d8370"
     },
     "vs-onboard-customer-verify": {
       "name": "Verify",
       "type": "Value Stream",
       "file": "model/strategy.yaml",
-      "layer": "strategy"
+      "layer": "strategy",
+      "gap": "enhanced",
+      "digest": "949212373d8877ab"
     },
     "vs-onboard-customer-approve": {
       "name": "Approve",
       "type": "Value Stream",
       "file": "model/strategy.yaml",
-      "layer": "strategy"
+      "layer": "strategy",
+      "gap": "enhanced",
+      "digest": "bc7e20333a800076"
     },
     "vs-onboard-customer-activate": {
       "name": "Activate",
       "type": "Value Stream",
       "file": "model/strategy.yaml",
-      "layer": "strategy"
+      "layer": "strategy",
+      "gap": "enhanced",
+      "digest": "7fde3d996b880b29"
     }
   },
   "open_questions": [
     {
       "about": "model",
-      "question": "The Vision names parent units \"Risk\" (over Financial Crime Compliance) and \"Technology\" (over Digital Channels); should they be modelled as Organization Units composing these?"
+      "question": "The Vision names parent units \"Risk\" (over Financial Crime Compliance) and \"Technology\" (over Digital Channels); should they be modelled as Organization Units composing these?",
+      "owner": "Chief Executive"
     },
     {
       "about": "model",
-      "question": "Should the branch, contact centre and broker channels, and the external broker, be modelled as Actors or Roles in this phase?"
+      "question": "Should the branch, contact centre and broker channels, and the external broker, be modelled as Actors or Roles in this phase?",
+      "owner": "Head of Retail Banking"
     },
     {
       "about": "fn-sme-relationship-management",
-      "question": "Does SME Banking's relationship management take part in Customer Acquisition (as modelled) for SME customers, or only in onboarding?"
+      "question": "Does SME Banking's relationship management take part in Customer Acquisition (as modelled) for SME customers, or only in onboarding?",
+      "owner": "Head of SME Banking"
+    },
+    {
+      "about": "ou-group-operations",
+      "question": "Gap not assessed: Group Operations performs identity checks and part of SME onboarding today (\u00a78). Whether its remit is unchanged or reduced depends on the open ownership questions on Identity Verification and Customer Onboarding.",
+      "owner": "Head of Group Operations"
+    },
+    {
+      "about": "ou-financial-crime-compliance",
+      "question": "Gap not assessed: whether Financial Crime Compliance's remit is unchanged or enhanced depends on whether it takes ownership of Identity Verification end to end (\u00a78).",
+      "owner": "Chief Risk Officer"
+    },
+    {
+      "about": "fn-retail-acquisition",
+      "question": "Gap not assessed for the acquisition functions (Retail Customer Acquisition, Wealth Client Acquisition, SME Relationship Management): they exist today (\u00a78) but the Vision does not say whether they change; follows the Customer Acquisition gap question.",
+      "owner": "Head of Retail Banking"
+    },
+    {
+      "about": "ou-sme-banking",
+      "question": "Confirm the gap: SME Banking, Retail Banking, Wealth Management and Digital Channels are marked unchanged as units because the Vision proposes no organisational change; confirm no change to their remit is intended (for example SME relationship managers moving to an assisting role under \u00a73).",
+      "owner": "Chief Executive"
     },
     {
       "about": "con-no-core-banking-change",
-      "question": "The constraint bounds the solution rather than a goal; which goal or principle should it be traced to, if any, or is it a Phase C/D constraint only?"
+      "question": "The constraint bounds the solution rather than a goal; which goal or principle should it be traced to, if any, or is it a Phase C/D constraint only?",
+      "owner": "Chief Information Officer"
     },
     {
       "about": "model",
-      "question": "Which stakeholder concerns does each stakeholder hold? The Vision lists stakeholders without concerns; the associations to drivers and goals here follow their titles and need confirming."
+      "question": "Which stakeholder concerns does each stakeholder hold? The Vision lists stakeholders without concerns; the associations to drivers and goals here follow their titles and need confirming.",
+      "owner": "Chief Executive"
     },
     {
       "about": "prn-one-customer-one-identity",
-      "question": "Which goal does \"One customer, one identity\" chiefly serve (compliance, cost, or customer experience)? It is linked to G2 here."
+      "question": "Which goal does \"One customer, one identity\" chiefly serve (compliance, cost, or customer experience)? It is linked to G2 here.",
+      "owner": "Chief Executive"
     },
     {
       "about": "prn-digital-first",
-      "question": "Which goal does \"Digital first, assisted where needed\" chiefly serve? It is linked to G3 here."
+      "question": "Which goal does \"Digital first, assisted where needed\" chiefly serve? It is linked to G3 here.",
+      "owner": "Chief Executive"
     },
     {
       "about": "cap-identity-verification",
-      "question": "Who owns Identity Verification? Group Operations performs the checks today; Financial Crime Compliance argues it should own the capability end to end (Vision \u00a78). Left unowned pending the review board."
+      "question": "Who owns Identity Verification? Group Operations performs the checks today; Financial Crime Compliance argues it should own the capability end to end (Vision \u00a78). Left unowned pending the review board.",
+      "owner": "Chief Executive"
     },
     {
       "about": "cap-customer-onboarding",
-      "question": "Who owns Customer Onboarding end to end, across retail, SME and wealth? SME onboarding is split between SME Banking relationship managers and Group Operations (Vision \u00a78)."
+      "question": "Who owns Customer Onboarding end to end, across retail, SME and wealth? SME onboarding is split between SME Banking relationship managers and Group Operations (Vision \u00a78).",
+      "owner": "Chief Executive"
     },
     {
       "about": "cap-customer-acquisition",
-      "question": "Who owns Customer Acquisition? Retail Banking runs retail acquisition and Wealth Management runs wealth client acquisition (Vision \u00a78); one owner across business lines is not named."
+      "question": "Who owns Customer Acquisition? Retail Banking runs retail acquisition and Wealth Management runs wealth client acquisition (Vision \u00a78); one owner across business lines is not named.",
+      "owner": "Chief Executive"
     },
     {
       "about": "cap-lead-management",
-      "question": "Who owns Lead Management? The Vision does not say."
+      "question": "Who owns Lead Management? The Vision does not say.",
+      "owner": "Head of Retail Banking"
     },
     {
       "about": "cap-product-selection-offer",
-      "question": "Retail Banking runs product offers for retail (Vision \u00a78); does it own Product Selection & Offer for SME and wealth products too? Assigned to Retail Banking pending confirmation."
+      "question": "Retail Banking runs product offers for retail (Vision \u00a78); does it own Product Selection & Offer for SME and wealth products too? Assigned to Retail Banking pending confirmation.",
+      "owner": "Head of Retail Banking"
     },
     {
       "about": "cap-application-capture",
-      "question": "Who owns Application Capture? Digital Channels runs the website and app, but the digital-first principle says channels assist rather than own the journey, and branch and broker channels also capture applications."
+      "question": "Who owns Application Capture? Digital Channels runs the website and app, but the digital-first principle says channels assist rather than own the journey, and branch and broker channels also capture applications.",
+      "owner": "Chief Executive"
     },
     {
       "about": "cap-customer-information-management",
-      "question": "Who owns Customer Information Management (the single verified customer record)? The Vision does not say."
+      "question": "Who owns Customer Information Management (the single verified customer record)? The Vision does not say.",
+      "owner": "Chief Information Officer"
     },
     {
       "about": "cap-compliance-management",
-      "question": "Confirm Financial Crime Compliance owns Compliance Management (evidencing KYC for audit and regulators); it is inferred from FCC setting KYC/AML policy."
+      "question": "Confirm Financial Crime Compliance owns Compliance Management (evidencing KYC for audit and regulators); it is inferred from FCC setting KYC/AML policy.",
+      "owner": "Chief Risk Officer"
     },
     {
       "about": "vs-onboard-customer-approve",
-      "question": "Which capability makes the accept-or-refer decision at the Approve stage? Only Customer Due Diligence (risk rating) is mapped; is a separate application decisioning capability in scope, given credit decisioning is out of scope?"
+      "question": "Which capability makes the accept-or-refer decision at the Approve stage? Only Customer Due Diligence (risk rating) is mapped; is a separate application decisioning capability in scope, given credit decisioning is out of scope?",
+      "owner": "Chief Risk Officer"
     },
     {
       "about": "cap-account-provisioning",
-      "question": "Is agreement signing (e-signature, Vision \u00a79) part of Account Provisioning, or a separate capability?"
+      "question": "Is agreement signing (e-signature, Vision \u00a79) part of Account Provisioning, or a separate capability?",
+      "owner": "Head of Group Operations"
+    },
+    {
+      "about": "cap-customer-acquisition",
+      "question": "Gap not assessed: the Vision says Retail Banking and Wealth Management run acquisition today (\u00a78) but not whether acquisition changes in this initiative. Is Customer Acquisition unchanged, or enhanced under the digital-first principle that every journey can be completed digitally (\u00a73)?",
+      "owner": "Head of Retail Banking"
+    },
+    {
+      "about": "cap-product-selection-offer",
+      "question": "Gap not assessed: Retail Banking runs product offers today (\u00a78); does Product Selection & Offer change in the target (for example digital product selection for SME and wealth), or stay unchanged?",
+      "owner": "Head of Retail Banking"
+    },
+    {
+      "about": "cap-lead-management",
+      "question": "Gap not assessed: the Vision does not describe lead management today. Is Lead Management an existing capability (unchanged or enhanced) or new?",
+      "owner": "Head of Retail Banking"
+    },
+    {
+      "about": "cap-customer-information-management",
+      "question": "Gap not assessed: the Vision implies customers are verified separately per business line today (\u00a73 principle, D2) but does not describe today's customer records. Is the single verified customer record a new capability, or an enhancement of existing customer information management?",
+      "owner": "Chief Information Officer"
+    },
+    {
+      "about": "vs-onboard-customer-discover-choose",
+      "question": "Gap not assessed: the baseline process note (\u00a77) starts at the web form and does not describe how prospects discover and choose products today. Is Discover & Choose unchanged or enhanced?",
+      "owner": "Head of Retail Banking"
+    },
+    {
+      "about": "cap-account-provisioning",
+      "question": "Confirm the gap: Account Provisioning, the Activate stage and Provision Account are marked enhanced by inference from the <10-minute end-to-end objective (O1.2); the Vision does not describe provisioning today beyond Group Operations running it.",
+      "owner": "Head of Group Operations"
+    },
+    {
+      "about": "model",
+      "question": "The baseline process note (\u00a77) describes a back-office queue, a supervisor sign-off and email hand-offs. Should any of these be modelled as Processes marked eliminated in the target, or are they process design left to process tooling?",
+      "owner": "Head of Group Operations"
+    }
+  ],
+  "relationships": [
+    {
+      "source": "cap-account-provisioning",
+      "type": "realization",
+      "target": "obj-fast-account-opening",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-account-provisioning",
+      "type": "realization",
+      "target": "req-e-signature",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-account-provisioning",
+      "type": "serving",
+      "target": "vs-onboard-customer-activate",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-application-capture",
+      "type": "serving",
+      "target": "vs-onboard-customer-apply",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-compliance-management",
+      "type": "realization",
+      "target": "obj-kyc-reinspection",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-compliance-management",
+      "type": "serving",
+      "target": "vs-onboard-customer-verify",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-acquisition",
+      "type": "composition",
+      "target": "cap-lead-management",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-acquisition",
+      "type": "composition",
+      "target": "cap-product-selection-offer",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-acquisition",
+      "type": "realization",
+      "target": "obj-onboarding-completion",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-due-diligence",
+      "type": "realization",
+      "target": "obj-kyc-reinspection",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-due-diligence",
+      "type": "realization",
+      "target": "obj-reduce-manual-review",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-due-diligence",
+      "type": "serving",
+      "target": "vs-onboard-customer-approve",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-due-diligence",
+      "type": "serving",
+      "target": "vs-onboard-customer-verify",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-information-management",
+      "type": "realization",
+      "target": "obj-kyc-reinspection",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-information-management",
+      "type": "realization",
+      "target": "req-customer-master-record",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-information-management",
+      "type": "serving",
+      "target": "vs-onboard-customer-activate",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-onboarding",
+      "type": "composition",
+      "target": "cap-account-provisioning",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-onboarding",
+      "type": "composition",
+      "target": "cap-application-capture",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-onboarding",
+      "type": "composition",
+      "target": "cap-customer-due-diligence",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-onboarding",
+      "type": "composition",
+      "target": "cap-identity-verification",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-onboarding",
+      "type": "realization",
+      "target": "obj-fast-account-opening",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-customer-onboarding",
+      "type": "realization",
+      "target": "obj-onboarding-completion",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-identity-verification",
+      "type": "realization",
+      "target": "obj-kyc-reinspection",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-identity-verification",
+      "type": "realization",
+      "target": "req-identity-verification-service",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-identity-verification",
+      "type": "serving",
+      "target": "vs-onboard-customer-verify",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-lead-management",
+      "type": "serving",
+      "target": "vs-onboard-customer-discover-choose",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "cap-product-selection-offer",
+      "type": "serving",
+      "target": "vs-onboard-customer-discover-choose",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "con-aml-ctf-act",
+      "type": "realization",
+      "target": "goal-compliant-by-design",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "con-identity-data-in-country",
+      "type": "realization",
+      "target": "goal-compliant-by-design",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "drv-cost-to-serve",
+      "type": "influence",
+      "target": "goal-reduce-cost-to-serve",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "drv-onboarding-attrition",
+      "type": "influence",
+      "target": "goal-grow-customer-base",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "drv-regulatory-pressure",
+      "type": "influence",
+      "target": "goal-compliant-by-design",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "fn-digital-channel-operation",
+      "type": "realization",
+      "target": "cap-application-capture",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "fn-retail-acquisition",
+      "type": "realization",
+      "target": "cap-customer-acquisition",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "fn-sme-relationship-management",
+      "type": "realization",
+      "target": "cap-customer-acquisition",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "fn-wealth-client-acquisition",
+      "type": "realization",
+      "target": "cap-customer-acquisition",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "obj-fast-account-opening",
+      "type": "realization",
+      "target": "goal-grow-customer-base",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "obj-kyc-reinspection",
+      "type": "realization",
+      "target": "goal-compliant-by-design",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "obj-onboarding-completion",
+      "type": "realization",
+      "target": "goal-grow-customer-base",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "obj-reduce-manual-review",
+      "type": "realization",
+      "target": "goal-reduce-cost-to-serve",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "ou-digital-channels",
+      "type": "assignment",
+      "target": "fn-digital-channel-operation",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "ou-financial-crime-compliance",
+      "type": "assignment",
+      "target": "proc-screen-customer",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "ou-financial-crime-compliance",
+      "type": "association",
+      "target": "cap-compliance-management",
+      "label": "owns",
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "ou-financial-crime-compliance",
+      "type": "association",
+      "target": "cap-customer-due-diligence",
+      "label": "owns",
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "ou-group-operations",
+      "type": "assignment",
+      "target": "proc-onboard-sme-customer",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "ou-group-operations",
+      "type": "assignment",
+      "target": "proc-provision-account",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "ou-group-operations",
+      "type": "assignment",
+      "target": "proc-verify-customer-identity",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "ou-group-operations",
+      "type": "association",
+      "target": "cap-account-provisioning",
+      "label": "owns",
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "ou-retail-banking",
+      "type": "assignment",
+      "target": "fn-retail-acquisition",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "ou-retail-banking",
+      "type": "association",
+      "target": "cap-product-selection-offer",
+      "label": "owns",
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "ou-sme-banking",
+      "type": "assignment",
+      "target": "fn-sme-relationship-management",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "ou-sme-banking",
+      "type": "assignment",
+      "target": "proc-onboard-sme-customer",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "ou-wealth-management",
+      "type": "assignment",
+      "target": "fn-wealth-client-acquisition",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "prn-digital-first",
+      "type": "realization",
+      "target": "goal-reduce-cost-to-serve",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "prn-one-customer-one-identity",
+      "type": "realization",
+      "target": "goal-compliant-by-design",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "proc-onboard-sme-customer",
+      "type": "realization",
+      "target": "cap-customer-onboarding",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "proc-provision-account",
+      "type": "realization",
+      "target": "cap-account-provisioning",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "proc-screen-customer",
+      "type": "realization",
+      "target": "cap-customer-due-diligence",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "proc-verify-customer-identity",
+      "type": "access",
+      "target": "bi-verified-customer-record",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "proc-verify-customer-identity",
+      "type": "realization",
+      "target": "cap-identity-verification",
+      "label": null,
+      "access": null,
+      "layer": "business"
+    },
+    {
+      "source": "req-customer-master-record",
+      "type": "realization",
+      "target": "prn-one-customer-one-identity",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "req-e-signature",
+      "type": "realization",
+      "target": "obj-fast-account-opening",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "req-identity-verification-service",
+      "type": "realization",
+      "target": "obj-fast-account-opening",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "stk-chief-executive",
+      "type": "association",
+      "target": "goal-grow-customer-base",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "stk-chief-information-officer",
+      "type": "association",
+      "target": "goal-reduce-cost-to-serve",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "stk-chief-risk-officer",
+      "type": "association",
+      "target": "drv-regulatory-pressure",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "stk-head-group-operations",
+      "type": "association",
+      "target": "drv-cost-to-serve",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "stk-head-retail-banking",
+      "type": "association",
+      "target": "goal-grow-customer-base",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "stk-head-sme-banking",
+      "type": "association",
+      "target": "goal-grow-customer-base",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "stk-head-wealth",
+      "type": "association",
+      "target": "goal-grow-customer-base",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "stk-regulator",
+      "type": "association",
+      "target": "drv-regulatory-pressure",
+      "label": null,
+      "access": null,
+      "layer": "motivation"
+    },
+    {
+      "source": "vs-onboard-customer",
+      "type": "composition",
+      "target": "vs-onboard-customer-activate",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "vs-onboard-customer",
+      "type": "composition",
+      "target": "vs-onboard-customer-apply",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "vs-onboard-customer",
+      "type": "composition",
+      "target": "vs-onboard-customer-approve",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "vs-onboard-customer",
+      "type": "composition",
+      "target": "vs-onboard-customer-discover-choose",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "vs-onboard-customer",
+      "type": "composition",
+      "target": "vs-onboard-customer-verify",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "vs-onboard-customer",
+      "type": "realization",
+      "target": "obj-fast-account-opening",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "vs-onboard-customer",
+      "type": "realization",
+      "target": "obj-onboarding-completion",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "vs-onboard-customer-apply",
+      "type": "flow",
+      "target": "vs-onboard-customer-verify",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "vs-onboard-customer-approve",
+      "type": "flow",
+      "target": "vs-onboard-customer-activate",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "vs-onboard-customer-discover-choose",
+      "type": "flow",
+      "target": "vs-onboard-customer-apply",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
+    },
+    {
+      "source": "vs-onboard-customer-verify",
+      "type": "flow",
+      "target": "vs-onboard-customer-approve",
+      "label": null,
+      "access": null,
+      "layer": "strategy"
     }
   ]
 }

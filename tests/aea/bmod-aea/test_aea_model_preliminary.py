@@ -60,9 +60,9 @@ class RulePackV06Test(unittest.TestCase):
         self.pack = aea_model.RulePack(self.data, PACK)
 
     def test_pack_is_060_with_nothing_unverified(self):
-        self.assertEqual(self.data["version"], "0.6.0")
+        self.assertEqual(self.data["version"], base.PACK_VERSION)
         statuses = [e["status"] for _, e in self.pack.entries()]
-        self.assertEqual((len(statuses), statuses.count("unverified"), statuses.count("verified"), statuses.count("house-rule")), (139, 0, 90, 49))
+        self.assertEqual((len(statuses), statuses.count("unverified"), statuses.count("verified"), statuses.count("house-rule")), (sum(base.PACK_STATUS.values()), *base.PACK_STATUS.values()))
 
     def test_preliminary_configuration(self):
         p = self.pack.phases["preliminary"]
@@ -75,8 +75,8 @@ class RulePackV06Test(unittest.TestCase):
 
     def test_no_new_element_or_relationship_rule(self):
         ids = [e["id"] for _, e in self.pack.entries()]
-        self.assertNotIn("E43", ids)
-        self.assertFalse(any(i.startswith("R") and int(i[1:]) > 62 for i in ids))
+        # E43 onward belong to Phase E/F (v0.5.0) and map only implementation-layer types.
+        self.assertTrue(all(e["layer"] == "implementation" for e in self.pack.elements.values() if e["id"] >= "E43"))
         self.assertNotIn("Capability Instance", self.pack.elements)
         self.assertNotIn("Policy", self.pack.elements)
         self.assertEqual((self.pack.elements["Principle"]["id"], self.pack.elements["Principle"]["layer"]), ("E08", "motivation"))
@@ -103,7 +103,7 @@ class RulePackV06Test(unittest.TestCase):
         self.assertIn(AP, self.pack.completeness("a")["source-traced"]["rule"])
 
     def test_principles_view(self):
-        view = self.pack.views[-1]
+        view = next(v for v in self.pack.views if v["file"] == "principles.md")
         self.assertEqual((view["file"], view["kind"], view["rows"]), ("principles.md", "catalog", ["Principle"]))
 
     def test_pack_without_preliminary_still_loads(self):
@@ -133,7 +133,7 @@ class PreliminaryTest(unittest.TestCase):
         self.assertEqual(code, 0, result["findings"])
         self.assertEqual(result["phase"], "preliminary")
         self.assertEqual(result["counts"]["unverified_rules_in_pack"], 0)
-        self.assertEqual(result["rules_by_status"], {"unverified": 0, "verified": 90, "house-rule": 49})
+        self.assertEqual(result["rules_by_status"], base.PACK_STATUS)
 
     def test_source_form_is_enforced(self):
         model = preliminary_model()
@@ -270,7 +270,7 @@ class PreliminarySkillTest(unittest.TestCase):
 
     def test_module_and_menu_register_it(self):
         self.assertIn('"aea-preliminary"', self.read("skills", "aea", "bmod-aea", "bmod.toml"))
-        self.assertIn('version = "0.4.0"', self.read("skills", "aea", "bmod-aea", "bmod.toml"))
+        self.assertIn(f'version = "{base.MODULE_VERSION}"', self.read("skills", "aea", "bmod-aea", "bmod.toml"))
         menu = self.read("skills", "aea", "aea-agent-chief-architect", "customize.toml")
         self.assertIn('code = "PR"\ndescription = ', menu)
         self.assertIn('skill = "aea-preliminary"', menu)

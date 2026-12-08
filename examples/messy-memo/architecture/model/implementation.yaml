@@ -1,0 +1,246 @@
+layer: implementation
+
+elements:
+  # Plateaus
+  - id: pl-baseline
+    type: Plateau
+    name: Baseline
+    description: Onboarding as today, with manual handling, checks per line, KYC evidence split across the IDV product, a spreadsheet and each line's copies, and the Wealth tool.
+    source: "Migration Plan, Plateaus, PL1"
+    order: 1
+  - id: pl-one-kyc-record
+    type: Plateau
+    name: One KYC record
+    description: The onboarding platform is live, every line reads KYC evidence from one store and identity is verified once. The bank could stop here and meet the regulator.
+    source: "Migration Plan, Plateaus, PL2"
+    order: 2
+  - id: pl-digital-onboarding
+    type: Plateau
+    name: Digital onboarding
+    description: Applicants complete onboarding on their phone end to end, branches and brokers assist, and the Wealth tool is switched off.
+    source: "Migration Plan, Plateaus, PL3"
+    order: 3
+
+  # Gaps
+  - id: gap-kyc-evidence
+    type: Gap
+    name: Scattered KYC evidence to one record
+    description: KYC evidence moves from the IDV product, the Operations spreadsheet and each line's copies into one store every line reads.
+    source: "Migration Plan, Gaps consolidated, GAP1"
+  - id: gap-identity-checking
+    type: Gap
+    name: Checks per line to one verification
+    description: Each line's own identity checks become one verification, to one KYC standard, reused everywhere.
+    source: "Migration Plan, Gaps consolidated, GAP2"
+  - id: gap-application-platform
+    type: Gap
+    name: No in-house application platform to the onboarding platform
+    description: A bank-hosted platform for the onboarding application and the KYC evidence.
+    source: "Migration Plan, Gaps consolidated, GAP3"
+  - id: gap-digital-onboarding
+    type: Gap
+    name: Manual onboarding to digital onboarding
+    description: From mostly manual handling that takes days to onboarding on the phone end to end.
+    source: "Migration Plan, Gaps consolidated, GAP4"
+
+  # Work packages
+  - id: wp-onboarding-platform
+    type: Work Package
+    name: Onboarding platform
+    description: Stand up the bank-hosted platform the KYC store and the digital journey need.
+    source: "Migration Plan, Work packages, WP1"
+  - id: wp-kyc-evidence-store
+    type: Work Package
+    name: KYC evidence store
+    description: Create one KYC evidence store, migrate the evidence into it and retire the Operations spreadsheet.
+    source: "Migration Plan, Work packages, WP2"
+  - id: wp-single-identity-verification
+    type: Work Package
+    name: Single identity verification
+    description: Verify each customer once and reuse the result across retail, business banking and wealth.
+    source: "Migration Plan, Work packages, WP3"
+  - id: wp-digital-onboarding-journey
+    type: Work Package
+    name: Digital onboarding journey
+    description: The end-to-end onboarding journey on the phone, using the shared identity check.
+    source: "Migration Plan, Work packages, WP4"
+  - id: wp-wealth-tool-retirement
+    type: Work Package
+    name: Wealth tool retirement
+    description: Switch off the Wealth onboarding tool once the journey covers wealth customers.
+    source: "Migration Plan, Work packages, WP5"
+
+  # Deliverables
+  - id: dlv-onboarding-platform-live
+    type: Deliverable
+    name: Onboarding platform live
+    source: "Migration Plan, Deliverables, DL1"
+  - id: dlv-kyc-store-live
+    type: Deliverable
+    name: KYC evidence store live
+    source: "Migration Plan, Deliverables, DL2"
+  - id: dlv-identity-verified-once
+    type: Deliverable
+    name: Identity verified once
+    source: "Migration Plan, Deliverables, DL3"
+  - id: dlv-digital-onboarding-live
+    type: Deliverable
+    name: Digital onboarding live
+    source: "Migration Plan, Deliverables, DL4"
+  - id: dlv-wealth-tool-off
+    type: Deliverable
+    name: Wealth tool switched off
+    source: "Migration Plan, Deliverables, DL5"
+
+  # Implementation events
+  - id: iev-board-approval
+    type: Implementation Event
+    name: Board approves the roadmap (Q1)
+    source: "Migration Plan, Sequencing and milestones, IE1"
+  - id: iev-kyc-remediation-complete
+    type: Implementation Event
+    name: KYC remediation complete
+    description: Due by the end of next financial year (MC1).
+    source: "Migration Plan, Sequencing and milestones, IE2"
+  - id: iev-wealth-contract-end
+    type: Implementation Event
+    name: Wealth vendor contract ends
+    source: "Migration Plan, Sequencing and milestones, IE3"
+
+relationships:
+  # Plateau sequence and contents
+  - {source: pl-baseline, type: triggering, target: pl-one-kyc-record}
+  - {source: pl-one-kyc-record, type: triggering, target: pl-digital-onboarding}
+  - {source: pl-baseline, type: aggregation, target: dcmp-kyc-spreadsheet}
+  - {source: pl-baseline, type: aggregation, target: app-wealth-onboarding-tool}
+  - {source: pl-baseline, type: aggregation, target: app-idv-product}
+  - {source: pl-baseline, type: aggregation, target: app-online-banking}
+  - {source: pl-baseline, type: aggregation, target: proc-manual-application-handling}
+  - {source: pl-baseline, type: aggregation, target: app-core-banking}
+  - {source: pl-one-kyc-record, type: aggregation, target: tsvc-application-hosting}
+  - {source: pl-one-kyc-record, type: aggregation, target: tsvc-relational-data}
+  - {source: pl-one-kyc-record, type: aggregation, target: node-onboarding-platform}
+  - {source: pl-one-kyc-record, type: aggregation, target: dcmp-kyc-store}
+  - {source: pl-one-kyc-record, type: aggregation, target: data-kyc-evidence-record}
+  - {source: pl-one-kyc-record, type: aggregation, target: asvc-kyc-evidence-retrieval}
+  - {source: pl-one-kyc-record, type: aggregation, target: app-identity-verification}
+  - {source: pl-one-kyc-record, type: aggregation, target: asvc-identity-check}
+  - {source: pl-one-kyc-record, type: aggregation, target: app-idv-product}
+  - {source: pl-one-kyc-record, type: aggregation, target: cap-identity-verification}
+  - {source: pl-one-kyc-record, type: aggregation, target: cap-customer-identity-management}
+  - {source: pl-one-kyc-record, type: aggregation, target: app-online-banking}
+  - {source: pl-one-kyc-record, type: aggregation, target: app-wealth-onboarding-tool}
+  - {source: pl-one-kyc-record, type: aggregation, target: app-core-banking}
+  - {source: pl-digital-onboarding, type: aggregation, target: app-digital-onboarding}
+  - {source: pl-digital-onboarding, type: aggregation, target: asvc-application-capture}
+  - {source: pl-digital-onboarding, type: aggregation, target: proc-digital-self-service-onboarding}
+  - {source: pl-digital-onboarding, type: aggregation, target: app-online-banking}
+  - {source: pl-digital-onboarding, type: aggregation, target: bsvc-account-opening}
+  - {source: pl-digital-onboarding, type: aggregation, target: cap-customer-onboarding}
+  - {source: pl-digital-onboarding, type: aggregation, target: app-identity-verification}
+  - {source: pl-digital-onboarding, type: aggregation, target: dcmp-kyc-store}
+  - {source: pl-digital-onboarding, type: aggregation, target: tsvc-application-hosting}
+  - {source: pl-digital-onboarding, type: aggregation, target: app-core-banking}
+
+  # Gaps: between two plateaus, and the elements each concerns
+  - {source: gap-kyc-evidence, type: association, target: pl-baseline}
+  - {source: gap-kyc-evidence, type: association, target: pl-one-kyc-record}
+  - {source: gap-kyc-evidence, type: association, target: data-kyc-evidence-record}
+  - {source: gap-kyc-evidence, type: association, target: dcmp-kyc-store}
+  - {source: gap-kyc-evidence, type: association, target: dcmp-kyc-spreadsheet}
+  - {source: gap-kyc-evidence, type: association, target: fn-kyc-evidence-keeping}
+  - {source: gap-kyc-evidence, type: association, target: app-idv-product}
+  - {source: gap-kyc-evidence, type: association, target: cap-customer-identity-management}
+  - {source: gap-kyc-evidence, type: association, target: vs-onboard-customer-verify-identity}
+  - {source: gap-kyc-evidence, type: association, target: asvc-kyc-evidence-retrieval}
+  - {source: gap-identity-checking, type: association, target: pl-baseline}
+  - {source: gap-identity-checking, type: association, target: pl-one-kyc-record}
+  - {source: gap-identity-checking, type: association, target: cap-identity-verification}
+  - {source: gap-identity-checking, type: association, target: fn-identity-checking}
+  - {source: gap-identity-checking, type: association, target: bsvc-identity-verification}
+  - {source: gap-identity-checking, type: association, target: asvc-identity-check}
+  - {source: gap-identity-checking, type: association, target: app-identity-verification}
+  - {source: gap-identity-checking, type: association, target: ou-operations}
+  - {source: gap-application-platform, type: association, target: pl-baseline}
+  - {source: gap-application-platform, type: association, target: pl-one-kyc-record}
+  - {source: gap-application-platform, type: association, target: tsvc-application-hosting}
+  - {source: gap-application-platform, type: association, target: tsvc-relational-data}
+  - {source: gap-application-platform, type: association, target: sys-container-runtime}
+  - {source: gap-application-platform, type: association, target: node-onboarding-platform}
+  - {source: gap-application-platform, type: association, target: dev-rack-server}
+  - {source: gap-digital-onboarding, type: association, target: pl-one-kyc-record}
+  - {source: gap-digital-onboarding, type: association, target: pl-digital-onboarding}
+  - {source: gap-digital-onboarding, type: association, target: cap-customer-onboarding}
+  - {source: gap-digital-onboarding, type: association, target: proc-digital-self-service-onboarding}
+  - {source: gap-digital-onboarding, type: association, target: proc-manual-application-handling}
+  - {source: gap-digital-onboarding, type: association, target: app-digital-onboarding}
+  - {source: gap-digital-onboarding, type: association, target: asvc-application-capture}
+  - {source: gap-digital-onboarding, type: association, target: app-online-banking}
+  - {source: gap-digital-onboarding, type: association, target: bsvc-account-opening}
+  - {source: gap-digital-onboarding, type: association, target: vs-onboard-customer-start-application}
+  - {source: gap-digital-onboarding, type: association, target: vs-onboard-customer-open-account}
+  - {source: gap-digital-onboarding, type: association, target: app-wealth-onboarding-tool}
+
+  # Work packages: what each delivers and which gaps it closes
+  - {source: wp-onboarding-platform, type: realization, target: dlv-onboarding-platform-live}
+  - {source: wp-kyc-evidence-store, type: realization, target: dlv-kyc-store-live}
+  - {source: wp-single-identity-verification, type: realization, target: dlv-identity-verified-once}
+  - {source: wp-digital-onboarding-journey, type: realization, target: dlv-digital-onboarding-live}
+  - {source: wp-wealth-tool-retirement, type: realization, target: dlv-wealth-tool-off}
+  - {source: wp-onboarding-platform, type: association, target: gap-application-platform}
+  - {source: wp-kyc-evidence-store, type: association, target: gap-kyc-evidence}
+  - {source: wp-single-identity-verification, type: association, target: gap-identity-checking}
+  - {source: wp-digital-onboarding-journey, type: association, target: gap-digital-onboarding}
+  - {source: wp-wealth-tool-retirement, type: association, target: gap-digital-onboarding}
+  - {source: wp-kyc-evidence-store, type: realization, target: con-mc-kyc-remediation-deadline}
+  - {source: wp-single-identity-verification, type: realization, target: con-mc-kyc-remediation-deadline}
+
+  # Deliverables: what each brings about
+  - {source: dlv-onboarding-platform-live, type: realization, target: tsvc-application-hosting}
+  - {source: dlv-onboarding-platform-live, type: realization, target: tsvc-relational-data}
+  - {source: dlv-onboarding-platform-live, type: realization, target: sys-container-runtime}
+  - {source: dlv-onboarding-platform-live, type: realization, target: node-onboarding-platform}
+  - {source: dlv-kyc-store-live, type: realization, target: dcmp-kyc-store}
+  - {source: dlv-kyc-store-live, type: realization, target: data-kyc-evidence-record}
+  - {source: dlv-kyc-store-live, type: realization, target: asvc-kyc-evidence-retrieval}
+  - {source: dlv-kyc-store-live, type: realization, target: cap-customer-identity-management}
+  - {source: dlv-kyc-store-live, type: realization, target: req-single-kyc-store}
+  - {source: dlv-identity-verified-once, type: realization, target: app-identity-verification}
+  - {source: dlv-identity-verified-once, type: realization, target: app-idv-product}
+  - {source: dlv-identity-verified-once, type: realization, target: asvc-identity-check}
+  - {source: dlv-identity-verified-once, type: realization, target: bsvc-identity-verification}
+  - {source: dlv-identity-verified-once, type: realization, target: cap-identity-verification}
+  - {source: dlv-digital-onboarding-live, type: realization, target: app-digital-onboarding}
+  - {source: dlv-digital-onboarding-live, type: realization, target: asvc-application-capture}
+  - {source: dlv-digital-onboarding-live, type: realization, target: app-online-banking}
+  - {source: dlv-digital-onboarding-live, type: realization, target: proc-digital-self-service-onboarding}
+  - {source: dlv-digital-onboarding-live, type: realization, target: proc-manual-application-handling}
+  - {source: dlv-digital-onboarding-live, type: realization, target: bsvc-account-opening}
+  - {source: dlv-digital-onboarding-live, type: realization, target: cap-customer-onboarding}
+  - {source: dlv-digital-onboarding-live, type: realization, target: req-onboard-end-to-end-on-phone}
+  - {source: dlv-wealth-tool-off, type: realization, target: pl-digital-onboarding}
+
+  # Sequencing
+  - {source: iev-board-approval, type: triggering, target: wp-onboarding-platform}
+  - {source: wp-onboarding-platform, type: triggering, target: wp-kyc-evidence-store}
+  - {source: wp-onboarding-platform, type: triggering, target: wp-digital-onboarding-journey}
+  - {source: wp-kyc-evidence-store, type: triggering, target: wp-single-identity-verification}
+  - {source: wp-single-identity-verification, type: triggering, target: iev-kyc-remediation-complete}
+  - {source: iev-kyc-remediation-complete, type: triggering, target: pl-one-kyc-record}
+  - {source: wp-single-identity-verification, type: triggering, target: wp-digital-onboarding-journey}
+  - {source: wp-digital-onboarding-journey, type: triggering, target: wp-wealth-tool-retirement}
+  - {source: iev-wealth-contract-end, type: triggering, target: wp-wealth-tool-retirement}
+
+open_questions:
+  - about: wp-onboarding-platform
+    question: Which unit builds and runs the onboarding platform? The platform team is not its own unit in the model.
+    owner: CIO
+  - about: wp-single-identity-verification
+    question: Does Risk or Operations carry out single identity verification? It follows the open question on who owns identity checks.
+    owner: CEO
+  - about: iev-board-approval
+    question: Does the board approve the roadmap in Q1 before Finance has set the cost targets?
+    owner: Chief Financial Officer
+  - about: wp-wealth-tool-retirement
+    question: Can the Wealth tool go when the contract ends, if the digital journey does not yet cover wealth customers by then?
+    owner: Head of Wealth

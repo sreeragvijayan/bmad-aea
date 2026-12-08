@@ -66,10 +66,10 @@ class RulePackV05Test(unittest.TestCase):
         self.pack = aea_model.RulePack(self.data, PACK)
 
     def test_pack_is_050_with_nothing_unverified(self):
-        self.assertEqual(self.data["version"], "0.6.0")
+        self.assertEqual(self.data["version"], base.PACK_VERSION)
         statuses = [e["status"] for _, e in self.pack.entries()]
-        self.assertEqual((statuses.count("unverified"), statuses.count("verified"), statuses.count("house-rule")), (0, 90, 49))
-        self.assertEqual(sorted(self.pack.phases), ["a", "b", "c", "d", "preliminary"])
+        self.assertEqual((statuses.count("unverified"), statuses.count("verified"), statuses.count("house-rule")), tuple(base.PACK_STATUS.values()))
+        self.assertEqual(sorted(self.pack.phases), ["a", "b", "c", "d", "ef", "preliminary"])
 
     def test_technology_element_mappings(self):
         expected = {"Device": ("E37", "Device"), "Communication Network": ("E38", "Communication Network"), "Path": ("E39", "Path"),
@@ -142,7 +142,7 @@ class RulePackV05Test(unittest.TestCase):
 
     def test_phase_d_views(self):
         files = [v["file"] for v in self.pack.views]
-        self.assertEqual(files[-4:-1], ["technology-portfolio.md", "technology-application.md", "deployment.md"])  # principles.md (v0.4) follows
+        self.assertEqual(files[-5:-2], ["technology-portfolio.md", "technology-application.md", "deployment.md"])  # principles.md (v0.4) and work-packages.md (v0.5) follow
 
 
 class PhaseDTest(unittest.TestCase):
@@ -311,14 +311,15 @@ class MessyMemoExampleTest(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_every_phase_check_has_no_errors(self):
-        for phase in ("a", "b", "c", "d"):
+        for phase in ("a", "b", "c", "d", "ef"):
             code, result = self.run_cli("check", "--repository", str(self.repo), "--phase", phase)
             self.assertEqual(code, 0, (phase, [f for f in result["findings"] if f["severity"] == "error"]))
-        self.assertEqual((result["counts"]["elements"], result["counts"]["relationships"]), (94, 138))
+        self.assertEqual((result["counts"]["elements"], result["counts"]["relationships"]), (115, 254))  # through Phases E and F (v0.5)
 
-    def test_diff_phase_d_stays_in_phase(self):
-        _, result = self.run_cli("diff", "--repository", str(self.repo), "--since", str(self.repo / "views" / ".snapshot.json"), "--phase", "d")
-        self.assertEqual((len(result["added"]), len(result["relationships_added"])), (16, 26))
+    def test_diff_phase_ef_stays_in_phase(self):
+        """The committed snapshot is the model before Phases E and F (v0.5); before v0.5 it was the model before Phase D."""
+        _, result = self.run_cli("diff", "--repository", str(self.repo), "--since", str(self.repo / "views" / ".snapshot.json"), "--phase", "ef")
+        self.assertEqual((len(result["added"]), len(result["relationships_added"]), len(result["changed"])), (21, 116, 0))
         self.assertEqual((result["added_outside_phase"], result["changed_outside_phase"], result["relationships_outside_phase"]), ([], [], []))
 
     def test_committed_export_and_views_are_current(self):
@@ -326,7 +327,7 @@ class MessyMemoExampleTest(unittest.TestCase):
         self.run_cli("export", "--repository", str(self.repo), "--format", "archimate-xml", "--out", str(out))
         self.assertEqual(out.read_bytes(), (EXAMPLE / "exports" / "archimate-model.xml").read_bytes())
         self.run_cli("render", "--repository", str(self.repo))
-        for file in ("technology-portfolio.md", "technology-application.md", "deployment.md", "gap-analysis.md"):
+        for file in ("capability-map.md", "motivation-trace.md", "technology-portfolio.md", "technology-application.md", "deployment.md", "gap-analysis.md", "roadmap.md", "gaps.md", "work-packages.md"):
             self.assertEqual((self.repo / "views" / file).read_bytes(), (EXAMPLE / "views" / file).read_bytes(), file)
 
 
