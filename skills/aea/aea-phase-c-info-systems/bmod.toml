@@ -1,6 +1,6 @@
 [skill]
 bmod = "bmod-aea"
-source = "github:sreeragvijayan/bmad-aea/skills/aea"
+source = "github:sreeragvijayan/bmad-enterprise-architect-aea/skills/aea"
 
 # bmad-facilitate coaches the Information Systems Architecture document; the checker and rule
 # pack it runs ship with the module record into _bmad/aea/scripts.

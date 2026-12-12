@@ -267,7 +267,7 @@ class PhaseGHSkillTest(unittest.TestCase):
     def test_skill_bmod_and_customize_are_valid(self):
         for skill in self.SKILLS:
             meta = tomllib.loads(self.read("skills", "aea", skill, "bmod.toml"))
-            self.assertEqual((meta["skill"]["bmod"], meta["skill"]["source"]), ("bmod-aea", "github:sreeragvijayan/bmad-aea/skills/aea"))
+            self.assertEqual((meta["skill"]["bmod"], meta["skill"]["source"]), ("bmod-aea", "github:sreeragvijayan/bmad-enterprise-architect-aea/skills/aea"))
             self.assertIn("bmad-facilitate", [s["skill"] for s in meta["skill"]["required_skills"]])
             self.assertTrue({"phase", "when", "not_when", "after", "writes"} <= set(meta["skill"]["help"]), skill)
             workflow = tomllib.loads(self.read("skills", "aea", skill, "customize.toml"))["workflow"]

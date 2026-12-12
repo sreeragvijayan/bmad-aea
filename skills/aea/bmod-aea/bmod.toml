@@ -3,7 +3,7 @@
 [bmod]
 code = "aea"
 version = "1.0.0"
-update_source = "github:sreeragvijayan/bmad-aea/skills/aea"
+update_source = "github:sreeragvijayan/bmad-enterprise-architect-aea/skills/aea"
 skills = ["aea-phase-b-biz-arch", "aea-agent-chief-architect", "aea-phase-a-vision", "aea-phase-c-info-systems", "aea-phase-d-tech-arch", "aea-preliminary", "aea-phase-ef-migration", "aea-phase-g-governance", "aea-phase-h-change-mgmt"]
 required_skills = [
   { skill = "bmad", version = "7.1.0", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },

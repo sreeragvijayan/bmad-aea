@@ -75,7 +75,7 @@ It requires only Python 3.11+ and `pyyaml`; `uv run` resolves both.
 You need BMad 7.1.0 or later (with `bmad-facilitate`) and `uv`.
 
 ```bash
-npx skills add sreeragvijayan/bmad-aea/skills/aea --skill '*' -y
+npx skills add sreeragvijayan/bmad-enterprise-architect-aea/skills/aea --skill '*' -y
 ```
 
 Then ask your agent to run `bmad setup aea`. It asks one question, where the architecture repository lives (default `{project-root}/architecture`), and installs the checker and rule pack into `_bmad/aea/scripts/`.

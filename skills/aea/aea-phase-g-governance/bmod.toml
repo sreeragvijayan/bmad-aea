@@ -1,6 +1,6 @@
 [skill]
 bmod = "bmod-aea"
-source = "github:sreeragvijayan/bmad-aea/skills/aea"
+source = "github:sreeragvijayan/bmad-enterprise-architect-aea/skills/aea"
 
 required_skills = [{ skill = "bmad-facilitate", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
 recommended_skills = [{ skill = "bmad-ingest", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
